@@ -1,0 +1,31 @@
+id: prov-2026-8933a3df
+version: 1
+content_hash: sha256:54cf932931403af086e24fe21c72ffc9c5eee349a3c8dea7b2c3c9acfb839532
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-01T13:44:09Z"
+spec_hashes:
+  - sha256:d65694586e1338ff359cf567bf5048a3fe4d6e9b9113bd1f440c92e6a2241784
+content:
+  id: prov-2026-8933a3df
+  title: recordBodySize
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: the recordBodySize function returns the size in bytes of a record's body.
+  constraints:
+    - The function is an unexported top-level function of package lint named recordBodySize
+    - The function receives one argument, a pointer to a record.Record
+    - The function returns an int
+    - The function takes the record's GenInput method result, a record.GenInput value holding the intent, constraints, affected scope, forbidden scope and shape
+    - The function passes that value to record.GenCanonical, which takes a record.GenInput and returns the canonical encoding as a string
+    - The returned number is the length of that string in bytes, not in characters
+    - The function does not change the record
+    - The function adds the value import of the package github.com/livecodelife/provenance/record, the only import of lint/size.go
+  affected_scope:
+    - lint/size.go
+  implements: prov-2026-db4064ab
+  implements_version: 1
+  associated_specs:
+    - path: lint/size_test.go
