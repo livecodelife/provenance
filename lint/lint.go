@@ -120,6 +120,10 @@ type Options struct {
 	// just as it does without Focus. Result.Records and PassedCount keep
 	// their full-run meaning only when Focus is nil.
 	Focus map[string]bool
+	// ManifestIDs, when non-nil, restricts the manifest check to these record
+	// ids, in both directions: expected lines are built only for them and
+	// manifest lines for other ids are ignored. Nil checks every record.
+	ManifestIDs map[string]bool
 	// MaxBodyBytes is the largest record body allowed (PROV035); 0 means
 	// DefaultMaxBodyBytes and a negative value turns the limit off.
 	MaxBodyBytes int
@@ -148,6 +152,7 @@ func (l *linter) focused(r *record.Record) bool {
 
 // Lint validates every record in store, plus the shared records in opts.
 func Lint(store record.Store, opts Options) (*Result, error) {
+	defer record.FlushIndexCaches()
 	ids, err := store.List()
 	if err != nil {
 		return nil, err
@@ -161,8 +166,17 @@ func Lint(store record.Store, opts Options) (*Result, error) {
 	// failing id wins, as in a sequential loop.
 	loaded := make([]*record.Record, len(ids))
 	loadErrs := make([]error, len(ids))
+	load := func(id string) (*record.Record, error) {
+		r, _, err := store.Load(id)
+		return r, err
+	}
+	if rl, ok := store.(interface {
+		LoadRecord(id string) (*record.Record, error)
+	}); ok {
+		load = rl.LoadRecord
+	}
 	forEach(len(ids), workers, func(i int) {
-		loaded[i], _, loadErrs[i] = store.Load(ids[i])
+		loaded[i], loadErrs[i] = load(ids[i])
 	})
 	var records []*record.Record
 	for i := range ids {
@@ -898,8 +912,39 @@ func sortedKeys[V any](m map[string]V) []string {
 
 // checkManifest compares the version manifest with the snapshots (PROV026).
 // Repo-level problems carry an empty record id.
+// expectedManifest is the manifest the snapshots call for: every record's, or
+// only those in Options.ManifestIDs when it is set.
+func (l *linter) expectedManifest() ([]record.ManifestLine, error) {
+	if l.opts.ManifestIDs == nil {
+		return record.BuildManifest(l.store)
+	}
+	ids, err := l.store.List()
+	if err != nil {
+		return nil, err
+	}
+	var out []record.ManifestLine
+	for _, id := range ids {
+		if !l.opts.ManifestIDs[id] {
+			continue
+		}
+		vs, err := l.store.Versions(id)
+		if err != nil {
+			return nil, err
+		}
+		if len(vs) == 0 {
+			continue
+		}
+		snap, err := l.store.Snapshot(id, vs[len(vs)-1])
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, record.ManifestLine{ID: id, Version: snap.Version, ContentHash: snap.ContentHash})
+	}
+	return out, nil
+}
+
 func (l *linter) checkManifest() error {
-	want, err := record.BuildManifest(l.store)
+	want, err := l.expectedManifest()
 	if err != nil {
 		return err
 	}
@@ -919,6 +964,15 @@ func (l *linter) checkManifest() error {
 	if err != nil {
 		l.add(RuleVersionSnapshots, repo, "manifest", SeverityError, "Version manifest %s is malformed: %v", l.opts.ManifestPath, err)
 		return nil
+	}
+	if l.opts.ManifestIDs != nil {
+		var kept []record.ManifestLine
+		for _, g := range got {
+			if l.opts.ManifestIDs[g.ID] {
+				kept = append(kept, g)
+			}
+		}
+		got = kept
 	}
 	have := map[string]record.ManifestLine{}
 	for _, g := range got {
