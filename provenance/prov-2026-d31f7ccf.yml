@@ -2,8 +2,8 @@ id: prov-2026-d31f7ccf
 title: 'go: repo.gitEnv in cmd/provenance/common_run.go'
 type: imprint
 status: open
-version: 1
-reason: ""
+version: 2
+reason: Add GIT_WORK_TREE only when the hook exports GIT_DIR without a work tree
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: 'The gitEnv method of repo returns the environment git subprocesses run with: a hook''s inherited GIT_ variables are kept only when the hooked repository is r.Root''s own repository, and then a missing GIT_WORK_TREE is supplied; otherwise they are dropped.'
@@ -26,8 +26,6 @@ constraints:
   - samePath is a package-level function in the same file taking two strings and returning a bool.
   - gitEnv calls samePath with the own git dir first and the hooked git dir second.
   - When gitEnv does not keep the inherited environment, it returns the cleaned environment.
-  - When gitEnv keeps the inherited environment and no inherited entry is named GIT_WORK_TREE, it asks toplevelOf for the top level of r.Root.
-  - When toplevelOf returns a non-empty string in that case, gitEnv adds exactly one entry GIT_WORK_TREE=<that string> to the inherited environment.
   - toplevelOf is a package-level function in the same file taking a directory string then an environment slice of strings and returning a string.
   - gitEnv calls toplevelOf with r.Root as a string and the cleaned environment as a slice of strings.
   - When toplevelOf returns an empty string, gitEnv adds no GIT_WORK_TREE entry.
@@ -50,6 +48,9 @@ constraints:
   - gitEnv takes no arguments.
   - When an inherited entry named GIT_WORK_TREE is present, gitEnv adds no GIT_WORK_TREE entry.
   - When an inherited entry named GIT_WORK_TREE is present, gitEnv keeps that entry as inherited.
+  - When gitEnv keeps the inherited environment, an inherited entry named GIT_DIR is present and no inherited entry is named GIT_WORK_TREE, it asks toplevelOf for the top level of r.Root.
+  - When gitEnv asks toplevelOf and it returns a non-empty string, gitEnv adds exactly one entry GIT_WORK_TREE=<that string> to the inherited environment.
+  - When no inherited entry is named GIT_DIR, gitEnv adds no GIT_WORK_TREE entry.
 affected_scope:
   - cmd/provenance/common_run.go
   - cmd/provenance/hooks_nested_pack_test.go

@@ -1,0 +1,66 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-d31f7ccf",
+      "gen": "sha256:e32eacef4a2d4fad529553e5664c542e448db53cd6d418f402a4f9a298f7c99d",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/common_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "common_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setMethod",
+              "kwargs": {
+                "code": "func (r *repo) gitEnv() []string {\n\tif r.env != nil {\n\t\treturn r.env\n\t}\n\tinherited := os.Environ()\n\tcleaned := make([]string, 0, len(inherited))\n\thasGitDir := false\n\thasWorkTree := false\n\tfor _, kv := range inherited {\n\t\tif strings.HasPrefix(kv, \"GIT_\") {\n\t\t\tif strings.HasPrefix(kv, \"GIT_DIR=\") {\n\t\t\t\thasGitDir = true\n\t\t\t}\n\t\t\tif strings.HasPrefix(kv, \"GIT_WORK_TREE=\") {\n\t\t\t\thasWorkTree = true\n\t\t\t}\n\t\t\tcontinue\n\t\t}\n\t\tcleaned = append(cleaned, kv)\n\t}\n\tcwd, err := os.Getwd()\n\tif err != nil {\n\t\tcwd = \"\"\n\t}\n\tvar hooked string\n\tif gd := os.Getenv(\"GIT_DIR\"); gd == \"\" {\n\t\thooked = gitDirOf(cwd, cleaned)\n\t} else if filepath.IsAbs(gd) {\n\t\thooked = gd\n\t} else {\n\t\thooked = filepath.Join(cwd, gd)\n\t}\n\town := gitDirOf(r.Root, cleaned)\n\tenv := cleaned\n\tif own != \"\" \u0026\u0026 samePath(own, hooked) {\n\t\tenv = make([]string, len(inherited))\n\t\tcopy(env, inherited)\n\t\tif hasGitDir \u0026\u0026 !hasWorkTree {\n\t\t\tif top := toplevelOf(r.Root, cleaned); top != \"\" {\n\t\t\t\tenv = append(env, \"GIT_WORK_TREE=\"+top)\n\t\t\t}\n\t\t}\n\t}\n\tr.env = env\n\treturn env\n}",
+                "file": "cmd/provenance/common_run.go",
+                "name": "gitEnv",
+                "receiver": "repo"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/common_run.go",
+          "action": "setMethod",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:8ea07fc52bbc260836983438ef08ad02746b86a1028c8b1a51b60eeb7b83cc2b",
+          "id": {
+            "file": "cmd/provenance/common_run.go",
+            "name": "gitEnv",
+            "receiver": "repo"
+          },
+          "kwargs": {
+            "code": "func (r *repo) gitEnv() []string {\n\tif r.env != nil {\n\t\treturn r.env\n\t}\n\tinherited := os.Environ()\n\tcleaned := make([]string, 0, len(inherited))\n\thasGitDir := false\n\thasWorkTree := false\n\tfor _, kv := range inherited {\n\t\tif strings.HasPrefix(kv, \"GIT_\") {\n\t\t\tif strings.HasPrefix(kv, \"GIT_DIR=\") {\n\t\t\t\thasGitDir = true\n\t\t\t}\n\t\t\tif strings.HasPrefix(kv, \"GIT_WORK_TREE=\") {\n\t\t\t\thasWorkTree = true\n\t\t\t}\n\t\t\tcontinue\n\t\t}\n\t\tcleaned = append(cleaned, kv)\n\t}\n\tcwd, err := os.Getwd()\n\tif err != nil {\n\t\tcwd = \"\"\n\t}\n\tvar hooked string\n\tif gd := os.Getenv(\"GIT_DIR\"); gd == \"\" {\n\t\thooked = gitDirOf(cwd, cleaned)\n\t} else if filepath.IsAbs(gd) {\n\t\thooked = gd\n\t} else {\n\t\thooked = filepath.Join(cwd, gd)\n\t}\n\town := gitDirOf(r.Root, cleaned)\n\tenv := cleaned\n\tif own != \"\" \u0026\u0026 samePath(own, hooked) {\n\t\tenv = make([]string, len(inherited))\n\t\tcopy(env, inherited)\n\t\tif hasGitDir \u0026\u0026 !hasWorkTree {\n\t\t\tif top := toplevelOf(r.Root, cleaned); top != \"\" {\n\t\t\t\tenv = append(env, \"GIT_WORK_TREE=\"+top)\n\t\t\t}\n\t\t}\n\t}\n\tr.env = env\n\treturn env\n}",
+            "file": "cmd/provenance/common_run.go",
+            "name": "gitEnv",
+            "receiver": "repo"
+          },
+          "kwargs_hash": "sha256:14b826fa86a5650c216225015faf4b8aba565894c4a025db33c9d97831633d8c",
+          "body": "sha256:9296df667f02ddaddd45907650b314708951a690f86bb4667de3670c55ad2b0b"
+        }
+      ]
+    }
+  ]
+}

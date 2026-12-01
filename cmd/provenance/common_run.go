@@ -232,48 +232,6 @@ func (r *repo) versionsDir(id string) string {
 }
 
 // /sedum:setMethod
-// sedum:setMethod {"v":2,"tier":"owned","record":"prov-2026-be1d9ebc","gen":"sha256:a243e44a3f79afc172e90ceb422c9a848eb1a4449f242778aaae7bd91011b758","pkg":"sha256:8ea07fc52bbc260836983438ef08ad02746b86a1028c8b1a51b60eeb7b83cc2b","id":{"file":"cmd/provenance/common_run.go","name":"gitEnv","receiver":"repo"},"kwargs":"sha256:61679ddcf4ef8c0448d398de56deb4a1cc69a0a20e693d10303d92c7fbc76ad7","body":"sha256:84858f95f02dea7b328973c4cdc967426e9ac0b6a02abe3f00406991ca5d09e1"}
-// gitEnv is the environment for git commands on r.Root. A hook exports
-// GIT_DIR, GIT_INDEX_FILE and friends for the repository being committed.
-// They are kept when that repository is r.Root's own, because check --staged
-// must read the index being committed (git commit -a and git commit <paths>
-// use a temporary one), and dropped otherwise, so a command acting on another
-// repository never reads or writes the hooked one (the 2026-10-15 incident:
-// fixture git commands rewrote the real .git/config).
-func (r *repo) gitEnv() []string {
-	if r.env != nil {
-		return r.env
-	}
-	env := os.Environ()
-	var clean []string
-	inherited := false
-	for _, kv := range env {
-		if strings.HasPrefix(kv, "GIT_") {
-			inherited = true
-			continue
-		}
-		clean = append(clean, kv)
-	}
-	r.env = clean
-	if !inherited {
-		r.env = env
-		return r.env
-	}
-	hooked := os.Getenv("GIT_DIR")
-	if hooked == "" {
-		wd, _ := os.Getwd()
-		hooked = gitDirOf(wd, clean)
-	} else if !filepath.IsAbs(hooked) {
-		wd, _ := os.Getwd()
-		hooked = filepath.Join(wd, hooked)
-	}
-	if own := gitDirOf(r.Root, clean); own != "" && samePath(own, hooked) {
-		r.env = env
-	}
-	return r.env
-}
-
-// /sedum:setMethod
 // sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-be1d9ebc","gen":"sha256:a243e44a3f79afc172e90ceb422c9a848eb1a4449f242778aaae7bd91011b758","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/common_run.go","name":"gitDirOf"},"kwargs":"sha256:2ae328398f9063c06d1b750f4ab664114d72cc17b1d016c7c33b0a30111e11bb","body":"sha256:7bb39b2ebc8309e1cd0f478c34a83b77787935a04fd19e181fc8ad861523d7b5"}
 // gitDirOf is the absolute git dir of the repository holding dir, found with
 // env (which carries no GIT_* variables), or "" when there is none.
@@ -404,3 +362,64 @@ const (
 )
 
 // /sedum:setConst
+// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-4e8b1325","gen":"sha256:e49721d1aff3548d63c803f65007276c7eb62717dad86f6a4793e4d333ccabc1","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/common_run.go","name":"toplevelOf"},"kwargs":"sha256:50895f1940ef9dac66987bebb639d4ae6e0ea048e44b50ba73d0761aaa8a33a7","body":"sha256:6e06460b1d793622279e13800589c62c544a7a498b73224c96650dbdc5db353f"}
+func toplevelOf(dir string, env []string) string {
+	cmd := exec.Command("git", "-C", dir, "rev-parse", "--show-toplevel")
+	cmd.Env = env
+	out, err := cmd.Output()
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSpace(string(out))
+}
+
+// /sedum:setFunction
+// sedum:setMethod {"v":2,"tier":"owned","record":"prov-2026-d31f7ccf","gen":"sha256:e32eacef4a2d4fad529553e5664c542e448db53cd6d418f402a4f9a298f7c99d","pkg":"sha256:8ea07fc52bbc260836983438ef08ad02746b86a1028c8b1a51b60eeb7b83cc2b","id":{"file":"cmd/provenance/common_run.go","name":"gitEnv","receiver":"repo"},"kwargs":"sha256:14b826fa86a5650c216225015faf4b8aba565894c4a025db33c9d97831633d8c","body":"sha256:9296df667f02ddaddd45907650b314708951a690f86bb4667de3670c55ad2b0b"}
+func (r *repo) gitEnv() []string {
+	if r.env != nil {
+		return r.env
+	}
+	inherited := os.Environ()
+	cleaned := make([]string, 0, len(inherited))
+	hasGitDir := false
+	hasWorkTree := false
+	for _, kv := range inherited {
+		if strings.HasPrefix(kv, "GIT_") {
+			if strings.HasPrefix(kv, "GIT_DIR=") {
+				hasGitDir = true
+			}
+			if strings.HasPrefix(kv, "GIT_WORK_TREE=") {
+				hasWorkTree = true
+			}
+			continue
+		}
+		cleaned = append(cleaned, kv)
+	}
+	cwd, err := os.Getwd()
+	if err != nil {
+		cwd = ""
+	}
+	var hooked string
+	if gd := os.Getenv("GIT_DIR"); gd == "" {
+		hooked = gitDirOf(cwd, cleaned)
+	} else if filepath.IsAbs(gd) {
+		hooked = gd
+	} else {
+		hooked = filepath.Join(cwd, gd)
+	}
+	own := gitDirOf(r.Root, cleaned)
+	env := cleaned
+	if own != "" && samePath(own, hooked) {
+		env = make([]string, len(inherited))
+		copy(env, inherited)
+		if hasGitDir && !hasWorkTree {
+			if top := toplevelOf(r.Root, cleaned); top != "" {
+				env = append(env, "GIT_WORK_TREE="+top)
+			}
+		}
+	}
+	r.env = env
+	return env
+}
+
+// /sedum:setMethod

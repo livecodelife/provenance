@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-4e8b1325",
+      "gen": "sha256:e49721d1aff3548d63c803f65007276c7eb62717dad86f6a4793e4d333ccabc1",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/common_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "common_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func toplevelOf(dir string, env []string) string {\n\tcmd := exec.Command(\"git\", \"-C\", dir, \"rev-parse\", \"--show-toplevel\")\n\tcmd.Env = env\n\tout, err := cmd.Output()\n\tif err != nil {\n\t\treturn \"\"\n\t}\n\treturn strings.TrimSpace(string(out))\n}",
+                "file": "cmd/provenance/common_run.go",
+                "name": "toplevelOf"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/common_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/common_run.go",
+            "name": "toplevelOf"
+          },
+          "kwargs": {
+            "code": "func toplevelOf(dir string, env []string) string {\n\tcmd := exec.Command(\"git\", \"-C\", dir, \"rev-parse\", \"--show-toplevel\")\n\tcmd.Env = env\n\tout, err := cmd.Output()\n\tif err != nil {\n\t\treturn \"\"\n\t}\n\treturn strings.TrimSpace(string(out))\n}",
+            "file": "cmd/provenance/common_run.go",
+            "name": "toplevelOf"
+          },
+          "kwargs_hash": "sha256:50895f1940ef9dac66987bebb639d4ae6e0ea048e44b50ba73d0761aaa8a33a7",
+          "body": "sha256:6e06460b1d793622279e13800589c62c544a7a498b73224c96650dbdc5db353f"
+        }
+      ]
+    }
+  ]
+}
