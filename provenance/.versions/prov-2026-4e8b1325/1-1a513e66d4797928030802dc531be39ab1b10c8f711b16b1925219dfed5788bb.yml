@@ -1,0 +1,33 @@
+id: prov-2026-4e8b1325
+version: 1
+content_hash: sha256:1a513e66d4797928030802dc531be39ab1b10c8f711b16b1925219dfed5788bb
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-01T05:38:43Z"
+spec_hashes:
+  - sha256:cdc6cfa4702ffdfedc518fd9faecce44d43a42b41fe5e8b5100cc0507dd7f4ea
+content:
+  id: prov-2026-4e8b1325
+  title: 'go: toplevelOf in cmd/provenance/common_run.go'
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The toplevelOf function returns the absolute top level directory of the git repository holding a directory, or an empty string when there is none.
+  constraints:
+    - toplevelOf is a package-level function receiving a directory string then an environment slice of strings, and returning a string.
+    - toplevelOf runs git with the arguments -C, the directory, rev-parse and --show-toplevel.
+    - toplevelOf runs the git command with its environment set to the given slice.
+    - toplevelOf returns the command's standard output with surrounding whitespace trimmed.
+    - toplevelOf returns an empty string when the git command fails.
+    - toplevelOf adds no imports.
+    - exec.Command comes from the os/exec package.
+    - strings.TrimSpace comes from the strings package.
+  affected_scope:
+    - cmd/provenance/common_run.go
+  implements: prov-2026-70c7ab3b
+  implements_version: 12
+  associated_specs:
+    - path: cmd/provenance/hooks_nested_pack_test.go
+  tags:
+    - cli
