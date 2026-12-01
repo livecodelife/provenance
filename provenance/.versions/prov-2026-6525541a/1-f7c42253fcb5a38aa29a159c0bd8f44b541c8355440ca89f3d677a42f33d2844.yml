@@ -1,0 +1,30 @@
+id: prov-2026-6525541a
+version: 1
+content_hash: sha256:f7c42253fcb5a38aa29a159c0bd8f44b541c8355440ca89f3d677a42f33d2844
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-01T20:48:10Z"
+spec_hashes:
+  - sha256:719daf4151dba8e5fa63926afbfc0e688f8de8989445291cf14a0dd1fca24aa5
+content:
+  id: prov-2026-6525541a
+  title: indexFile type
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The indexFile type is the stored form of a parse cache.
+  constraints:
+    - The declaration adds no imports
+    - indexFile is an unexported struct type
+    - 'indexFile has a field Format of type int: the stored format number'
+    - 'indexFile has a field Paths of type map from string to pathEntry: the path entries, keyed by repository-relative path with forward slashes'
+    - 'indexFile has a field Values of type map from string to byte slice: the encoded parsed values, keyed by content key'
+    - indexFile has no other fields
+    - A value in Values is the encoding/json encoding of a Record value or of a Snapshot value, so empty and nil slices stay distinct
+  affected_scope:
+    - record/indexcache.go
+  implements: prov-2026-5f281eb1
+  implements_version: 1
+  associated_specs:
+    - path: record/indexcache_test.go
