@@ -1,7 +1,7 @@
 id: prov-2026-9975d3b5
 title: storeValue method of IndexCache
 type: imprint
-status: open
+status: implemented
 version: 2
 reason: The cache test stores JSON values
 created_at: "2026-12-01"
@@ -30,7 +30,7 @@ forbidden_scope: []
 implements: prov-2026-5f281eb1
 implements_version: 1
 related: []
-sealed_at_sha: ""
+sealed_at_sha: e271821c9834e66023452a363f51c754e64bec4d
 associated_specs:
   - path: record/indexcache_test.go
     run_command: go test ./record -count=1 -race -run 'TestIndexCache|TestSharedIndexCache'
