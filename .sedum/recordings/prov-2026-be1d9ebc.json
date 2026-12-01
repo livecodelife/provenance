@@ -10,7 +10,7 @@
   "records": [
     {
       "record_id": "prov-2026-be1d9ebc",
-      "gen": "sha256:a243e44a3f79afc172e90ceb422c9a848eb1a4449f242778aaae7bd91011b758",
+      "gen": "sha256:8799c99d08beec3a43dd2245cda31fd8545c5ddb0a02f5b6a7264550340442ea",
       "created_at": "2026-10-15",
       "files": [
         {
@@ -108,14 +108,6 @@
             {
               "action": "setType",
               "kwargs": {
-                "code": "// config is the provenance configuration: the top level of .provenance.yml,\n// or the provenance block of .linespec.yml before a repo is migrated.\ntype config struct {\n\tEnforcement                  string       `yaml:\"enforcement\"`\n\tDir                          string       `yaml:\"dir\"`\n\tExcludePaths                 []string     `yaml:\"exclude_paths\"`\n\tSharedRepos                  []sharedRepo `yaml:\"shared_repos\"`\n\tCacheTTLMinutes              int          `yaml:\"cache_ttl_minutes\"`\n\tCommitTagRequired            bool         `yaml:\"commit_tag_required\"`\n\tAutoAffectedScope            bool         `yaml:\"auto_affected_scope\"`\n\tRunAssociatedSpecsOnComplete bool         `yaml:\"run_associated_specs_on_complete\"`\n\tOverlapSpecsOnComplete       string       `yaml:\"overlap_specs_on_complete\"`\n\tCommitOnStatusChange         bool         `yaml:\"commit_on_status_change\"`\n\tWriteRestriction             *bool        `yaml:\"write_restriction,omitempty\"`\n\tPrePushCommand               string       `yaml:\"pre_push_command\"`\n}",
-                "file": "cmd/provenance/common_run.go",
-                "name": "config"
-              }
-            },
-            {
-              "action": "setType",
-              "kwargs": {
                 "code": "// repo is the repository a command acts on.\ntype repo struct {\n\tRoot   string\n\tConfig config\n\t// ConfigPath is the file the config came from; empty when defaults apply.\n\tConfigPath string\n\t// Legacy is set when the config came from .linespec.yml.\n\tLegacy bool\n\tStore  *record.FilesStore\n\tout    *os.File\n\t// env caches gitEnv.\n\tenv []string\n}",
                 "file": "cmd/provenance/common_run.go",
                 "name": "repo"
@@ -186,15 +178,6 @@
                 "code": "// versionsDir is a record's snapshot directory relative to the repo root.\nfunc (r *repo) versionsDir(id string) string {\n\treturn filepath.Join(r.Config.Dir, \".versions\", id)\n}",
                 "file": "cmd/provenance/common_run.go",
                 "name": "versionsDir",
-                "receiver": "repo"
-              }
-            },
-            {
-              "action": "setMethod",
-              "kwargs": {
-                "code": "// gitEnv is the environment for git commands on r.Root. A hook exports\n// GIT_DIR, GIT_INDEX_FILE and friends for the repository being committed.\n// They are kept when that repository is r.Root's own, because check --staged\n// must read the index being committed (git commit -a and git commit \u003cpaths\u003e\n// use a temporary one), and dropped otherwise, so a command acting on another\n// repository never reads or writes the hooked one (the 2026-10-15 incident:\n// fixture git commands rewrote the real .git/config).\nfunc (r *repo) gitEnv() []string {\n\tif r.env != nil {\n\t\treturn r.env\n\t}\n\tenv := os.Environ()\n\tvar clean []string\n\tinherited := false\n\tfor _, kv := range env {\n\t\tif strings.HasPrefix(kv, \"GIT_\") {\n\t\t\tinherited = true\n\t\t\tcontinue\n\t\t}\n\t\tclean = append(clean, kv)\n\t}\n\tr.env = clean\n\tif !inherited {\n\t\tr.env = env\n\t\treturn r.env\n\t}\n\thooked := os.Getenv(\"GIT_DIR\")\n\tif hooked == \"\" {\n\t\twd, _ := os.Getwd()\n\t\thooked = gitDirOf(wd, clean)\n\t} else if !filepath.IsAbs(hooked) {\n\t\twd, _ := os.Getwd()\n\t\thooked = filepath.Join(wd, hooked)\n\t}\n\tif own := gitDirOf(r.Root, clean); own != \"\" \u0026\u0026 samePath(own, hooked) {\n\t\tr.env = env\n\t}\n\treturn r.env\n}",
-                "file": "cmd/provenance/common_run.go",
-                "name": "gitEnv",
                 "receiver": "repo"
               }
             },

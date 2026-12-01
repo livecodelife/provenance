@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-8a91a6a5",
+      "gen": "sha256:f41dde10d92348332a9f7c8fa074c12d42560b328d1dbb633a65cfb63ec85bf1",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/common_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "common_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setType",
+              "kwargs": {
+                "code": "// config is the provenance configuration: the top level of .provenance.yml, or the provenance block of .linespec.yml before a repo is migrated.\ntype config struct {\n\tEnforcement                  string       `yaml:\"enforcement\"`\n\tDir                          string       `yaml:\"dir\"`\n\tExcludePaths                 []string     `yaml:\"exclude_paths\"`\n\tSharedRepos                  []sharedRepo `yaml:\"shared_repos\"`\n\tCacheTTLMinutes              int          `yaml:\"cache_ttl_minutes\"`\n\tCommitTagRequired            bool         `yaml:\"commit_tag_required\"`\n\tAutoAffectedScope            bool         `yaml:\"auto_affected_scope\"`\n\tRunAssociatedSpecsOnComplete bool         `yaml:\"run_associated_specs_on_complete\"`\n\tOverlapSpecsOnComplete       string       `yaml:\"overlap_specs_on_complete\"`\n\tCommitOnStatusChange         bool         `yaml:\"commit_on_status_change\"`\n\tWriteRestriction             *bool        `yaml:\"write_restriction,omitempty\"`\n\tPrePushCommand               string       `yaml:\"pre_push_command\"`\n\tMaxRecordBytes               int          `yaml:\"max_record_bytes\"`\n\tRecordGrowthWarnPercent      int          `yaml:\"record_growth_warn_percent\"`\n}",
+                "file": "cmd/provenance/common_run.go",
+                "name": "config"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/common_run.go",
+          "action": "setType",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:ebb283283a745fdc09f0294b6e79bd879a830829cb964550ec6b4432fee5bb72",
+          "id": {
+            "file": "cmd/provenance/common_run.go",
+            "name": "config"
+          },
+          "kwargs": {
+            "code": "// config is the provenance configuration: the top level of .provenance.yml, or the provenance block of .linespec.yml before a repo is migrated.\ntype config struct {\n\tEnforcement                  string       `yaml:\"enforcement\"`\n\tDir                          string       `yaml:\"dir\"`\n\tExcludePaths                 []string     `yaml:\"exclude_paths\"`\n\tSharedRepos                  []sharedRepo `yaml:\"shared_repos\"`\n\tCacheTTLMinutes              int          `yaml:\"cache_ttl_minutes\"`\n\tCommitTagRequired            bool         `yaml:\"commit_tag_required\"`\n\tAutoAffectedScope            bool         `yaml:\"auto_affected_scope\"`\n\tRunAssociatedSpecsOnComplete bool         `yaml:\"run_associated_specs_on_complete\"`\n\tOverlapSpecsOnComplete       string       `yaml:\"overlap_specs_on_complete\"`\n\tCommitOnStatusChange         bool         `yaml:\"commit_on_status_change\"`\n\tWriteRestriction             *bool        `yaml:\"write_restriction,omitempty\"`\n\tPrePushCommand               string       `yaml:\"pre_push_command\"`\n\tMaxRecordBytes               int          `yaml:\"max_record_bytes\"`\n\tRecordGrowthWarnPercent      int          `yaml:\"record_growth_warn_percent\"`\n}",
+            "file": "cmd/provenance/common_run.go",
+            "name": "config"
+          },
+          "kwargs_hash": "sha256:b6f0eba5c572701d578660f98faa7218efbd138ddc9d4ab8dae93a2d04deb1f3",
+          "body": "sha256:f0c6da72b8710ebdc40a854cccfaf0ddf88a1bd22e2689c86893d6e3ab673f4a"
+        }
+      ]
+    }
+  ]
+}
