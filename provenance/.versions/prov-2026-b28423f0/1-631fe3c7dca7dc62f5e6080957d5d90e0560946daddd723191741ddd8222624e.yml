@@ -1,0 +1,69 @@
+id: prov-2026-b28423f0
+version: 1
+content_hash: sha256:631fe3c7dca7dc62f5e6080957d5d90e0560946daddd723191741ddd8222624e
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-01T13:44:10Z"
+spec_hashes:
+  - sha256:7acb41a86b2acdb72f718a72406ea3e15cd5ddcc4372677d85ac3d478ed0573b
+  - sha256:aa7ab86850060bf7a3def038be3b669de5c8f924b0966dd5749d3a71f134a005
+content:
+  id: prov-2026-b28423f0
+  title: sarifCatalog
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: the sarifCatalog variable lists the rules a SARIF document declares.
+  constraints:
+    - sarifCatalog is an unexported package-level variable of package main in cmd/provenance/sarif_run.go
+    - sarifCatalog is a slice of sarifRule
+    - sarifRule is a struct type of cmd/provenance/sarif_run.go with the fields, in order, ID (string), Name (string), ShortDescription (sarifMessage) and DefaultConfiguration (sarifRuleConfig)
+    - sarifMessage is a struct type of cmd/provenance/sarif_run.go with one string field, Text
+    - sarifRuleConfig is a struct type of cmd/provenance/sarif_run.go with one string field, Level
+    - The variable declaration does not declare sarifRule, sarifMessage or sarifRuleConfig
+    - The variable declaration adds no imports
+    - The slice holds exactly the 35 rules listed in the following constraints, in the order listed
+    - Rule 1 has ID "PROV002", Name "RequiredField", description text "A required record field is missing" and level "error"
+    - Rule 2 has ID "PROV003", Name "Status", description text "The record status is not valid" and level "error"
+    - Rule 3 has ID "PROV004", Name "ID", description text "The record id is not in the prov-YYYY-XXXXXXXX form" and level "error"
+    - Rule 4 has ID "PROV005", Name "Date", description text "A date field is not in the expected format" and level "error"
+    - Rule 5 has ID "PROV008", Name "Related", description text "related names a record that does not exist" and level "warning"
+    - Rule 6 has ID "PROV009", Name "ScopeConflict", description text "A pattern is in both affected_scope and forbidden_scope" and level "error"
+    - Rule 7 has ID "PROV010", Name "SpecsMissing", description text "An open record has no associated specs" and level "error"
+    - Rule 8 has ID "PROV011", Name "ConstraintsNoSpecs", description text "A record has constraints but no associated specs" and level "warning"
+    - Rule 9 has ID "PROV012", Name "IntentNoConstraints", description text "A record has an intent but no constraints" and level "warning"
+    - Rule 10 has ID "PROV013", Name "TitleLength", description text "The title is too long" and level "warning"
+    - Rule 11 has ID "PROV015", Name "ScopeOverlap", description text "Open records share scope" and level "warning"
+    - Rule 12 has ID "PROV016", Name "DeadRecord", description text "Every file a record governs has been deleted" and level "warning"
+    - Rule 13 has ID "PROV018", Name "SpecFile", description text "An associated spec file does not exist" and level "error"
+    - Rule 14 has ID "PROV019", Name "InvalidPattern", description text "A scope pattern is not a valid pattern" and level "error"
+    - Rule 15 has ID "PROV021", Name "ImplementsType", description text "implements points at the wrong tier" and level "error"
+    - Rule 16 has ID "PROV022", Name "ImplementsUnknown", description text "implements names a record that cannot be found" and level "error"
+    - Rule 17 has ID "PROV023", Name "ImprintContainment", description text "An imprint's scope exceeds its blueprint's scope" and level "error"
+    - Rule 18 has ID "PROV024", Name "UnbumpedChange", description text "Content changed without a version bump" and level "error"
+    - Rule 19 has ID "PROV025", Name "BumpWithoutReason", description text "A version was written without a reason" and level "error"
+    - Rule 20 has ID "PROV026", Name "VersionSnapshots", description text "The version manifest and the snapshots disagree" and level "error"
+    - Rule 21 has ID "PROV027", Name "ImplementsPin", description text "The implements_version pin is not valid" and level "error"
+    - Rule 22 has ID "PROV028", Name "NotMigrated", description text "The record is still on the v1 schema" and level "warning"
+    - Rule 23 has ID "PROV029", Name "ScopePath", description text "A scope path does not exist" and level "warning"
+    - Rule 24 has ID "PROV030", Name "Type", description text "The record type is missing or not valid" and level "note"
+    - Rule 25 has ID "PROV031", Name "NotApplicable", description text "A field is not applicable to this tier" and level "warning"
+    - Rule 26 has ID "PROV032", Name "SealedAtSHA", description text "sealed_at_sha does not match the record status" and level "warning"
+    - Rule 27 has ID "PROV033", Name "LockedScope", description text "An open record's scope conflicts with a locked record" and level "error"
+    - Rule 28 has ID "PROV035", Name "RecordSize", description text "A record body is over the size limit" and level "error"
+    - Rule 29 has ID "PROV036", Name "RecordGrowth", description text "A record grew sharply since its previous version" and level "warning"
+    - Rule 30 has ID "SCOPE001", Name "ScopeViolation", description text "A changed file is outside, or forbidden by, the tagged record's scope" and level "error"
+    - Rule 31 has ID "TAG001", Name "CommitTag", description text "The commit tag is missing or names the wrong record version" and level "error"
+    - Rule 32 has ID "STATE001", Name "RecordState", description text "A snapshot was rewritten or a status transition is not allowed" and level "error"
+    - Rule 33 has ID "REVISE001", Name "ImplementedRecordChanged", description text "An implemented record was changed without a revise" and level "error"
+    - Rule 34 has ID "EVID001", Name "EvidenceStale", description text "An implemented record's evidence is stale" and level "error"
+    - Rule 35 has ID "EVID002", Name "EvidenceFailing", description text "An implemented record's latest evidence is a failing run" and level "error"
+  affected_scope:
+    - cmd/provenance/sarif_run.go
+    - cmd/provenance/lint_size_test.go
+  implements: prov-2026-339d7e99
+  implements_version: 8
+  associated_specs:
+    - path: cmd/provenance/sarif_test.go
+    - path: cmd/provenance/lint_size_test.go
