@@ -2,8 +2,8 @@ id: prov-2026-0d50445a
 title: OpenIndexCache
 type: imprint
 status: open
-version: 1
-reason: ""
+version: 2
+reason: State the types of the empty idx maps
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: The OpenIndexCache function opens the parse cache of a repository root.
@@ -28,6 +28,8 @@ constraints:
   - An empty idx has its Format field set to indexFormat
   - An empty idx has its Paths field set to an empty, non-nil map
   - An empty idx has its Values field set to an empty, non-nil map
+  - The empty idx's Values field is an empty, non-nil map from string to byte slice
+  - The empty idx's Paths field is an empty, non-nil map from string to pathEntry
 affected_scope:
   - record/indexcache.go
 forbidden_scope: []
