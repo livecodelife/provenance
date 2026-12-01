@@ -1,0 +1,36 @@
+id: prov-2026-1b8648e8
+title: stagedGrepIDs
+type: imprint
+status: draft
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The stagedGrepIDs function lists the ids of the records in the git index whose files match a git grep search.
+constraints:
+  - The function receives a pointer to a repo and the search arguments as a slice of strings
+  - The function returns the record ids as a slice of strings and an error, in that order
+  - 'The function owns two value imports: the standard library errors and os/exec; it uses strings, imported once by another declaration in this file'
+  - 'The function runs the repo''s git method (defined in common_run.go of package main; parameters: a variadic list of string arguments; returns the trimmed standard output as a string and an error) with grep, --cached, -l, the search arguments, -- and the repo''s Config.Dir'
+  - The search reads the git index, never the working tree
+  - When the git method returns an error that wraps an *exec.ExitError (found with errors.As) whose ExitCode is 1, the function returns an empty slice and a nil error
+  - An exit code of 1 from git grep means no file matched
+  - When the git method returns any other error the function returns a nil slice and that error
+  - The function splits the output at newlines
+  - 'The function turns each line into a record id with recordFileID (defined in check_run.go; parameters: a pointer to a repo and a path string; returns a string, empty when the path is not a record file of the records directory)'
+  - The function skips lines whose record id is empty
+  - The function returns the ids in output order
+affected_scope:
+  - cmd/provenance/check_sparse_run.go
+  - cmd/provenance/check_sparse_test.go
+forbidden_scope: []
+implements: prov-2026-409e803e
+implements_version: 14
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: cmd/provenance/check_sparse_test.go
+    run_command: go test ./cmd/provenance -count=1 -run TestStagedGrepIDs
+associated_traces: []
+monitors: []
+tags: []
