@@ -1,7 +1,7 @@
 id: prov-2026-8933a3df
 title: recordBodySize
 type: imprint
-status: open
+status: implemented
 version: 1
 reason: ""
 created_at: "2026-12-01"
@@ -22,7 +22,7 @@ forbidden_scope: []
 implements: prov-2026-db4064ab
 implements_version: 1
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 902d175d9966f748f59944efb20b95f4010ba7a3
 associated_specs:
   - path: lint/size_test.go
     run_command: go test ./lint/ -count=1 -run TestBody
