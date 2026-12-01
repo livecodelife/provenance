@@ -1,0 +1,36 @@
+id: prov-2026-16629e33
+version: 1
+content_hash: sha256:af14f45cc85e98f35b2ea3a3163b1e0b81e1ef25dafd9ccb2f3734063f5d92d3
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-01T20:48:00Z"
+spec_hashes:
+  - sha256:9f4e1d624fc8a97cecb1d4f175f18b53820cd238c758b49302672cb6df5cc23c
+content:
+  id: prov-2026-16629e33
+  title: FilesStore LoadRecord method
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The LoadRecord method of FilesStore returns a record read through the parse cache, without its document.
+  constraints:
+    - The method is exported and declared on the pointer receiver *FilesStore, defined in package record
+    - The method receives a record id as a string
+    - The method returns a pointer to Record and an error, in that order
+    - The method adds no imports
+    - The method returns the record only, not the Document
+    - 'The method builds the file path with the store''s recordPath method (parameter: the id; returns the file path as a string)'
+    - The method takes the cache root from the CacheRoot field, or from the Root field when CacheRoot is empty
+    - 'The method gets the cache with sharedIndexCache (defined in record/indexcache.go; parameter: the cache root as a string; returns a pointer to IndexCache)'
+    - 'The method calls the cache''s LoadRecord method (parameter: the file path as a string; returns a pointer to Record and an error) and returns its results'
+    - The method never writes the record file
+    - The returned record is equal to the first result of the store's Load method for the same id, where Load takes a record id as a string and returns a pointer to Record, a pointer to Document and an error
+    - The error for a file that does not parse has the same text as the error the Load method returns for it
+  affected_scope:
+    - record/store.go
+    - record/store_cache_test.go
+  implements: prov-2026-20c3360e
+  implements_version: 14
+  associated_specs:
+    - path: record/store_cache_test.go
