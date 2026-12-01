@@ -1,7 +1,7 @@
 id: prov-2026-b28423f0
 title: sarifCatalog
 type: imprint
-status: open
+status: implemented
 version: 1
 reason: ""
 created_at: "2026-12-01"
@@ -58,7 +58,7 @@ forbidden_scope: []
 implements: prov-2026-339d7e99
 implements_version: 8
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 8472a17b2dc0023b4e39a3c50e645caf08783b07
 associated_specs:
   - path: cmd/provenance/sarif_test.go
     run_command: go test ./cmd/provenance/ -run Sarif -count=1
