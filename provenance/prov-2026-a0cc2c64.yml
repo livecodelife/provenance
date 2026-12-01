@@ -1,7 +1,7 @@
 id: prov-2026-a0cc2c64
 title: setPath method of IndexCache
 type: imprint
-status: open
+status: implemented
 version: 3
 reason: The cache test stores JSON values
 created_at: "2026-12-01"
@@ -31,7 +31,7 @@ forbidden_scope: []
 implements: prov-2026-5f281eb1
 implements_version: 1
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 1e578cb7bd26eee56bfa83b8ba0e09fdef43aea8
 associated_specs:
   - path: record/indexcache_test.go
     run_command: go test ./record -count=1 -race -run 'TestIndexCache|TestSharedIndexCache'
