@@ -1,7 +1,7 @@
 id: prov-2026-d31f7ccf
 title: 'go: repo.gitEnv in cmd/provenance/common_run.go'
 type: imprint
-status: open
+status: implemented
 version: 2
 reason: Add GIT_WORK_TREE only when the hook exports GIT_DIR without a work tree
 created_at: "2026-12-01"
@@ -58,7 +58,7 @@ forbidden_scope: []
 implements: prov-2026-70c7ab3b
 implements_version: 12
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 398f730689b29683edf137588a9d4fdcce5bd50b
 associated_specs:
   - path: cmd/provenance/common_test.go
     run_command: go test ./cmd/provenance/ -run GitEnv -count=1
