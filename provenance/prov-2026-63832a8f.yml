@@ -1,0 +1,46 @@
+id: prov-2026-63832a8f
+title: runVersion
+type: imprint
+status: draft
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The runVersion function prints the program's version, and with --build or --json the build id.
+constraints:
+  - The function is declared in cmd/provenance/version_run.go, package main
+  - The function receives, in order, an io.Writer, a pointer to cobra.Command and a slice of string
+  - The function returns an error
+  - 'The file imports as values: encoding/json, fmt, io and strings from the standard library, github.com/spf13/cobra and github.com/livecodelife/provenance/version'
+  - The function reads the flag build from the command's flags as a boolean with GetBool
+  - The function reads the flag json from the command's flags as a boolean with GetBool
+  - The function returns the error when reading either flag fails
+  - Without --build and --json the function prints version.Version (a string constant of package version) followed by a newline, and nothing else
+  - The function calls version.BuildID (package version; no parameters; returns two strings, the commit and the date) only when --build or --json is given
+  - With --build and without --json the first line printed is the version string
+  - With --build and without --json the second line is the word build, a space, the abbreviated commit, a space, the date and a newline
+  - The abbreviated commit is the first 12 characters of the commit, or the whole commit when it is shorter
+  - When the commit ends with -dirty, the abbreviated commit is the first 12 characters of the commit without that suffix, followed by -dirty
+  - The abbreviated commit of the commit unknown is unknown
+  - With --json the function prints one JSON object on one line followed by a newline
+  - With --json the function prints nothing besides that object, whether or not --build is given
+  - The JSON object has the keys version, commit and date, in that order
+  - The JSON value of version is the version string
+  - The JSON value of commit is the full commit returned by version.BuildID, not abbreviated
+  - The JSON value of date is the date returned by version.BuildID
+  - The function returns the error of the write when writing the output fails
+  - The function returns nil after a successful write
+affected_scope:
+  - cmd/provenance/version_run.go
+  - cmd/provenance/version_build_test.go
+forbidden_scope: []
+implements: prov-2026-c8efa14f
+implements_version: 7
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: cmd/provenance/version_build_test.go
+    run_command: go test ./cmd/provenance -count=1 -run TestVersionBuild
+associated_traces: []
+monitors: []
+tags: []
