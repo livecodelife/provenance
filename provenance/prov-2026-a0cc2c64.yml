@@ -2,8 +2,8 @@ id: prov-2026-a0cc2c64
 title: setPath method of IndexCache
 type: imprint
 status: open
-version: 1
-reason: ""
+version: 2
+reason: State the fields of the stored pathEntry
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: The setPath method records the path key of a file that was parsed or found by content.
@@ -24,6 +24,7 @@ constraints:
   - dirty is the IndexCache field of type bool
   - mu is the IndexCache field of type sync.Mutex
   - path is the IndexCache field of type string, empty when the cache is disabled
+  - The stored pathEntry has the fields MTime (int64), Size (int64) and Key (string); its Key is set from the content key parameter, and it has no field named Content
 affected_scope:
   - record/indexcache.go
 forbidden_scope: []
