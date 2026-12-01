@@ -1,7 +1,7 @@
 id: prov-2026-d9fe9625
 title: relPath method of IndexCache
 type: imprint
-status: open
+status: implemented
 version: 2
 reason: The cache test stores JSON values
 created_at: "2026-12-01"
@@ -25,7 +25,7 @@ forbidden_scope: []
 implements: prov-2026-5f281eb1
 implements_version: 1
 related: []
-sealed_at_sha: ""
+sealed_at_sha: faead45b299b395e538a015335a06927eda320a9
 associated_specs:
   - path: record/indexcache_test.go
     run_command: go test ./record -count=1 -race -run 'TestIndexCache|TestSharedIndexCache'
