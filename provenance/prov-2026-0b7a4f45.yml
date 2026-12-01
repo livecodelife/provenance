@@ -136,7 +136,7 @@ affected_scope:
   - cmd/provenance/check_sarif_test.go
 forbidden_scope: []
 implements: prov-2026-339d7e99
-implements_version: 7
+implements_version: 8
 related: []
 sealed_at_sha: 9b075522308eb9a2e6934b1c38559618ddc2f49a
 associated_specs:
