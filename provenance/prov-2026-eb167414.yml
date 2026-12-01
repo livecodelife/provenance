@@ -1,7 +1,7 @@
 id: prov-2026-eb167414
 title: FlushIndexCaches
 type: imprint
-status: open
+status: implemented
 version: 2
 reason: The cache test stores JSON values
 created_at: "2026-12-01"
@@ -26,7 +26,7 @@ forbidden_scope: []
 implements: prov-2026-5f281eb1
 implements_version: 1
 related: []
-sealed_at_sha: ""
+sealed_at_sha: d5bfe4f8f3a56792447cdac420f2e76412fb7e3f
 associated_specs:
   - path: record/indexcache_test.go
     run_command: go test ./record -count=1 -race -run 'TestIndexCache|TestSharedIndexCache'
