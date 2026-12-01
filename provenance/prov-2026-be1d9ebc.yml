@@ -1,7 +1,7 @@
 id: prov-2026-be1d9ebc
 title: 'go: cmd/provenance/common_run.go converted from the bridge file'
 type: imprint
-status: open
+status: implemented
 version: 7
 reason: 'Narrow to the remaining declarations: gitEnv and toplevelOf move to their own imprints; drop process-text preamble and the suite-wide constraint'
 created_at: "2026-10-15"
@@ -294,7 +294,7 @@ forbidden_scope: []
 implements: prov-2026-70c7ab3b
 implements_version: 12
 related: []
-sealed_at_sha: ""
+sealed_at_sha: be8f7e0ef8165fa77bef0cc1bc97254862b485b0
 associated_specs:
   - path: cmd/provenance/common_test.go
     run_command: go test ./cmd/provenance/ -run GitEnv -count=1
