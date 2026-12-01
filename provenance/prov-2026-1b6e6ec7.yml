@@ -2,8 +2,8 @@ id: prov-2026-1b6e6ec7
 title: readIndexFile
 type: imprint
 status: open
-version: 2
-reason: State the types of the maps readIndexFile fills in
+version: 3
+reason: The cache test stores JSON values
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: The readIndexFile function reads and decodes a cache file, and reports failure with a boolean rather than an error.

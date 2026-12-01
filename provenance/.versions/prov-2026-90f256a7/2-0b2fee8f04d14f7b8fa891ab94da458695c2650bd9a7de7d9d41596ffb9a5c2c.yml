@@ -1,0 +1,29 @@
+id: prov-2026-90f256a7
+version: 2
+content_hash: sha256:0b2fee8f04d14f7b8fa891ab94da458695c2650bd9a7de7d9d41596ffb9a5c2c
+parent_hash: sha256:86914373418b2541868cdf1857ced68bcdaf91119d906949285e6f9e10520e80
+reason: The cache test stores JSON values
+author: calebcowen@gmail.com
+created_at: "2026-12-01T21:14:06Z"
+spec_hashes:
+  - sha256:64e125a392a118d84593e9a511a3ad5e341f21d444a898028b625c0fe8c9ba87
+content:
+  id: prov-2026-90f256a7
+  title: contentKey
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The contentKey function computes the content key of a file's bytes.
+  constraints:
+    - The function receives a byte slice and a boolean that is true for a snapshot and false for a record
+    - The function returns a string
+    - The function adds no imports; crypto/sha256 and encoding/hex are imported once by another declaration in this file
+    - The string starts with the letter s for a snapshot and the letter r for a record
+    - The letter is followed by a colon
+    - The colon is followed by the lowercase hexadecimal SHA-256 of the bytes
+  affected_scope:
+    - record/indexcache.go
+  implements: prov-2026-5f281eb1
+  implements_version: 1
+  associated_specs:
+    - path: record/indexcache_test.go

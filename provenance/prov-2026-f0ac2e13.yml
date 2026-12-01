@@ -2,8 +2,8 @@ id: prov-2026-f0ac2e13
 title: LoadSnapshot method of IndexCache
 type: imprint
 status: open
-version: 1
-reason: ""
+version: 2
+reason: The cache test stores JSON values
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: The LoadSnapshot method returns the parsed snapshot in a file, using the cache.

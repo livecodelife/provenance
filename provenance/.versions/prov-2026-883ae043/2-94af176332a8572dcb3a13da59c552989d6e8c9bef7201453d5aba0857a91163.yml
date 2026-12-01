@@ -1,0 +1,32 @@
+id: prov-2026-883ae043
+version: 2
+content_hash: sha256:94af176332a8572dcb3a13da59c552989d6e8c9bef7201453d5aba0857a91163
+parent_hash: sha256:61c3f2df9c6aa9934b382fa74aa15ad306448b6f1db77a1b2f4daa74763a9479
+reason: The cache test stores JSON values
+author: calebcowen@gmail.com
+created_at: "2026-12-01T21:14:06Z"
+spec_hashes:
+  - sha256:64e125a392a118d84593e9a511a3ad5e341f21d444a898028b625c0fe8c9ba87
+content:
+  id: prov-2026-883ae043
+  title: parseFile
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The parseFile function parses a record file's or a snapshot file's bytes.
+  constraints:
+    - The function receives the file path as a string, the file's bytes as a byte slice and a boolean that is true for a snapshot
+    - The function returns a value of type any and an error, in that order
+    - 'The function owns one value import: the standard library fmt'
+    - 'For a snapshot the function calls UnmarshalSnapshot (parameter: the bytes; returns a pointer to Snapshot and an error)'
+    - 'For a record the function calls Parse (parameter: the bytes; returns a pointer to Document and an error)'
+    - For a record the function returns a nil value and an error built with fmt.Errorf from the path, a colon, a space and the Parse error, with the Parse error wrapped using %w, on failure
+    - For a record the function returns the Document's Record method result (no parameters; returns a pointer to Record) as the value on success
+    - For a snapshot the function returns the *Snapshot that UnmarshalSnapshot returned as the value, on success
+    - For a snapshot the function returns a nil value and the error UnmarshalSnapshot returned, on failure
+  affected_scope:
+    - record/indexcache.go
+  implements: prov-2026-5f281eb1
+  implements_version: 1
+  associated_specs:
+    - path: record/indexcache_test.go

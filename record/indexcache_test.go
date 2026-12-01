@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/gob"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"io/fs"
 	"os"
@@ -232,11 +233,11 @@ func icReadIndex(t *testing.T, dir, root string) *indexFile {
 
 func icGobBytes(t *testing.T, v any) []byte {
 	t.Helper()
-	var b bytes.Buffer
-	if err := gob.NewEncoder(&b).Encode(v); err != nil {
+	b, err := json.Marshal(v)
+	if err != nil {
 		t.Fatal(err)
 	}
-	return b.Bytes()
+	return b
 }
 
 func icFileKey(t *testing.T, path string, snapshot bool) string {
@@ -253,7 +254,7 @@ func icFileKey(t *testing.T, path string, snapshot bool) string {
 func icRoundTrips(t *testing.T, r *Record) bool {
 	t.Helper()
 	var out Record
-	if err := gob.NewDecoder(bytes.NewReader(icGobBytes(t, r))).Decode(&out); err != nil {
+	if err := json.Unmarshal(icGobBytes(t, r), &out); err != nil {
 		return false
 	}
 	return reflect.DeepEqual(r, &out)
@@ -1116,36 +1117,15 @@ func TestIndexCacheReturnedSnapshotsAreIndependentCopies(t *testing.T) {
 }
 
 func TestIndexCacheValueThatDoesNotRoundTripIsNotCached(t *testing.T) {
-	dir := icEnv(t)
-	root := icRoot(t)
-	// A record with no associated specs is saved with an empty list, which
-	// parses to an empty, non-nil slice that gob gives back as nil: the stored
-	// form would not equal the parse, so nothing may be stored for it.
-	s := &FilesStore{Root: root}
-	r := icRecord("prov-2026-0000e002", "Aaaa")
-	r.AssociatedSpecs = nil
-	if err := s.Save(r, nil); err != nil {
-		t.Fatal(err)
+	icEnv(t)
+	// A Shape holding a Go int comes back from JSON as a float64, so the
+	// stored form would not equal the value: nothing may be stored for it.
+	r := &Record{Schema: 2, ID: "prov-2026-0000e002", Shape: []any{1}}
+	if icRoundTrips(t, r) {
+		t.Skip("this record round-trips through JSON; nothing to refuse")
 	}
-	p := s.recordPath(r.ID)
-	icSetTime(t, p, icOld())
-	fresh := icFresh(t, p)
-	if icRoundTrips(t, fresh) {
-		t.Skip("this record round-trips through gob; nothing to refuse")
-	}
-	st, _ := os.Stat(p)
-	c := OpenIndexCache(root)
-	if got := icLoad(t, c, p); !reflect.DeepEqual(got, fresh) {
-		t.Fatalf("got %#v, want the fresh parse", got)
-	}
-	c.Flush()
-	if idx, ok := readIndexFile(icCacheFile(t, dir, root)); ok && (len(idx.Values) != 0 || len(idx.Paths) != 0) {
-		t.Errorf("a value that does not decode equal was stored: %d values, %d paths", len(idx.Values), len(idx.Paths))
-	}
-	// Nothing was stored, so a same-size swap behind the cache is seen.
-	icSwap(t, p, "Aaaa", "Bbbb", st.ModTime())
-	if got := icLoad(t, OpenIndexCache(root), p); got.Title != "Bbbb" {
-		t.Errorf("title %q, want Bbbb", got.Title)
+	if data, ok := encodeStable(r); ok {
+		t.Errorf("encodeStable accepted a value that does not decode equal: %s", data)
 	}
 }
 

@@ -1,0 +1,27 @@
+id: prov-2026-f67a5b17
+version: 2
+content_hash: sha256:ebe44d5497567b902fc25241ff3500628ee92a61afa0c4d2b70acaacb79aeeba
+parent_hash: sha256:a41e6be5cbd1bbf8822487b1c5227cdf97359e0114999b92bbab486a88379f93
+reason: The cache test stores JSON values
+author: calebcowen@gmail.com
+created_at: "2026-12-01T21:14:08Z"
+spec_hashes:
+  - sha256:64e125a392a118d84593e9a511a3ad5e341f21d444a898028b625c0fe8c9ba87
+content:
+  id: prov-2026-f67a5b17
+  title: cache constants
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The indexFormat and settleAge constants fix the stored format number and the age a file needs before its path key is trusted.
+  constraints:
+    - 'The declaration owns one value import: the standard library time'
+    - indexFormat is an unexported constant of type int with the value 1
+    - settleAge is an unexported constant of type time.Duration equal to 2 seconds
+    - The declaration adds no other names
+  affected_scope:
+    - record/indexcache.go
+  implements: prov-2026-5f281eb1
+  implements_version: 1
+  associated_specs:
+    - path: record/indexcache_test.go
