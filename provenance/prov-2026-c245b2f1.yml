@@ -1,0 +1,33 @@
+id: prov-2026-c245b2f1
+title: stagedLocked
+type: imprint
+status: draft
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The stagedLocked function lists the ids of the locked records in the git index.
+constraints:
+  - The function receives a pointer to a repo
+  - The function returns the locked record ids as a slice of strings and an error, in that order
+  - The function adds no imports
+  - 'The function calls stagedGrepIDs (parameters: a pointer to a repo and a slice of string search arguments; returns a slice of id strings and an error) with the arguments -F, -e and locked:'
+  - The function returns a nil slice and the error when stagedGrepIDs fails
+  - 'The function reads each candidate with stagedRecord (parameters: a pointer to a repo and a record id string; returns a pointer to record.Record and a boolean)'
+  - The function skips a candidate that stagedRecord cannot read
+  - The function keeps a candidate only when its Locked field is true
+  - The function returns the kept ids in the order stagedGrepIDs returned them
+affected_scope:
+  - cmd/provenance/check_sparse_run.go
+  - cmd/provenance/check_sparse_test.go
+forbidden_scope: []
+implements: prov-2026-409e803e
+implements_version: 14
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: cmd/provenance/check_sparse_test.go
+    run_command: go test ./cmd/provenance -count=1 -run TestStagedLocked
+associated_traces: []
+monitors: []
+tags: []
