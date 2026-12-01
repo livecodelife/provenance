@@ -1,7 +1,7 @@
 id: prov-2026-a69fab85
 title: body size rule ids and default limit
 type: imprint
-status: open
+status: implemented
 version: 1
 reason: ""
 created_at: "2026-12-01"
@@ -19,7 +19,7 @@ forbidden_scope: []
 implements: prov-2026-db4064ab
 implements_version: 1
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 72c6988b71f8a05c038641999a57e93ceba96a3c
 associated_specs:
   - path: lint/size_test.go
     run_command: go test ./lint/ -count=1 -run TestBody
