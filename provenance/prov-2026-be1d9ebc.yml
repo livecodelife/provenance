@@ -1,15 +1,15 @@
 id: prov-2026-be1d9ebc
 title: 'go: cmd/provenance/common_run.go converted from the bridge file'
 type: imprint
-status: implemented
-version: 5
-reason: Restore the full intent with the nested-config warning call; split the collaboration constraint
+status: open
+version: 7
+reason: 'Narrow to the remaining declarations: gitEnv and toplevelOf move to their own imprints; drop process-text preamble and the suite-wide constraint'
 created_at: "2026-10-15"
 author: calebcowen@gmail.com
 intent: |-
-  The Go logic of cmd/provenance/common_run.go (go package, package main), converted from the hand-written bridge file of the same name; behaviour must not change. Imports, each its own addImport, exactly these: bytes, errors, fmt, os, os/exec, path/filepath, strings, github.com/spf13/cobra, gopkg.in/yaml.v3, github.com/livecodelife/provenance/record.
+  The Go logic of cmd/provenance/common_run.go (go package, package main), converted from the hand-written bridge file of the same name. Imports, each its own addImport, exactly these: bytes, errors, fmt, os, os/exec, path/filepath, strings, github.com/spf13/cobra, gopkg.in/yaml.v3, github.com/livecodelife/provenance/record.
 
-  Declarations, in this order, each exactly one set* call whose code kwarg is the code below verbatim (gofmt-formatted, comments kept). Do not alter, reorder or add anything. The const group is one setConst.
+  Declarations of this record, in this order, each one set* call whose code kwarg is the code below (gofmt-formatted, comments kept). The const group is one setConst.
 
     - setConst name consts, code exactly:
         const (
@@ -185,46 +185,6 @@ intent: |-
         func (r *repo) versionsDir(id string) string {
         	return filepath.Join(r.Config.Dir, ".versions", id)
         }
-    - setMethod receiver repo name gitEnv, code exactly:
-        // gitEnv is the environment for git commands on r.Root. A hook exports
-        // GIT_DIR, GIT_INDEX_FILE and friends for the repository being committed.
-        // They are kept when that repository is r.Root's own, because check --staged
-        // must read the index being committed (git commit -a and git commit <paths>
-        // use a temporary one), and dropped otherwise, so a command acting on another
-        // repository never reads or writes the hooked one (the 2026-10-15 incident:
-        // fixture git commands rewrote the real .git/config).
-        func (r *repo) gitEnv() []string {
-        	if r.env != nil {
-        		return r.env
-        	}
-        	env := os.Environ()
-        	var clean []string
-        	inherited := false
-        	for _, kv := range env {
-        		if strings.HasPrefix(kv, "GIT_") {
-        			inherited = true
-        			continue
-        		}
-        		clean = append(clean, kv)
-        	}
-        	r.env = clean
-        	if !inherited {
-        		r.env = env
-        		return r.env
-        	}
-        	hooked := os.Getenv("GIT_DIR")
-        	if hooked == "" {
-        		wd, _ := os.Getwd()
-        		hooked = gitDirOf(wd, clean)
-        	} else if !filepath.IsAbs(hooked) {
-        		wd, _ := os.Getwd()
-        		hooked = filepath.Join(wd, hooked)
-        	}
-        	if own := gitDirOf(r.Root, clean); own != "" && samePath(own, hooked) {
-        		r.env = env
-        	}
-        	return r.env
-        }
     - setFunction name gitDirOf, code exactly:
         // gitDirOf is the absolute git dir of the repository holding dir, found with
         // env (which carries no GIT_* variables), or "" when there is none.
@@ -325,7 +285,6 @@ intent: |-
         	return fmt.Sprintf("[%s@%d]", id, version)
         }
 constraints:
-  - 'Behaviour unchanged: the whole cmd/provenance test suite and testdata/e2e.sh pass on the grown file, and a second grow makes no model call and changes no file.'
   - openRepo calls warnNestedConfigs, defined in cmd/provenance/config_warn_run.go, with the repo pointer first and os.Stderr second.
   - openRepo calls warnNestedConfigs only when no config path was found at the root and none was given with -c/--config.
   - openRepo adds no imports for warnNestedConfigs.
@@ -335,7 +294,7 @@ forbidden_scope: []
 implements: prov-2026-70c7ab3b
 implements_version: 12
 related: []
-sealed_at_sha: 5df69a9c1dc15e6e7653c1746fdc7177ee626fb1
+sealed_at_sha: ""
 associated_specs:
   - path: cmd/provenance/common_test.go
     run_command: go test ./cmd/provenance/ -run GitEnv -count=1

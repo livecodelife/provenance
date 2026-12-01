@@ -1,0 +1,330 @@
+id: prov-2026-be1d9ebc
+version: 6
+content_hash: sha256:f73bc107b46c9ea076308c1e2fcc561801f38b11287371ea594a047e6f60bd0c
+parent_hash: sha256:f46df4a8e15590b0391d83222f6b19f394ce612dc8c302ca0755103c65bf65ab
+reason: 'Fix nested-pack hook: gitEnv adds GIT_WORK_TREE (the repository top level) when it keeps inherited GIT_ variables without one; new toplevelOf helper; gitEnv rewritten at behaviour level'
+author: calebcowen@gmail.com
+created_at: "2026-11-30T17:08:59Z"
+spec_hashes:
+  - sha256:d8df98c3c0fd53a9943c567d06063108b6178e282c0343a2a9848d652292fce0
+  - sha256:cdc6cfa4702ffdfedc518fd9faecce44d43a42b41fe5e8b5100cc0507dd7f4ea
+content:
+  id: prov-2026-be1d9ebc
+  title: 'go: cmd/provenance/common_run.go converted from the bridge file'
+  type: imprint
+  created_at: "2026-10-15"
+  author: calebcowen@gmail.com
+  intent: |-
+    The Go logic of cmd/provenance/common_run.go (go package, package main), converted from the hand-written bridge file of the same name; behaviour must not change. Imports, each its own addImport, exactly these: bytes, errors, fmt, os, os/exec, path/filepath, strings, github.com/spf13/cobra, gopkg.in/yaml.v3, github.com/livecodelife/provenance/record.
+
+    Declarations, in this order, each exactly one set* call whose code kwarg is the code below verbatim (gofmt-formatted, comments kept). Do not alter, reorder or add anything. The const group is one setConst.
+
+      - setConst name consts, code exactly:
+          const (
+          	configFile       = ".provenance.yml"
+          	legacyConfigFile = ".linespec.yml"
+          	manifestPath     = ".provenance/versions.jsonl"
+          	legacyManifest   = ".linespec/hash_manifest.json"
+          )
+      - setType name sharedRepo, code exactly:
+          // sharedRepo is one entry of shared_repos.
+          type sharedRepo struct {
+          	Name string `yaml:"name"`
+          	URL  string `yaml:"url"`
+          	Ref  string `yaml:"ref"`
+          	Dir  string `yaml:"dir"`
+          }
+      - setType name config, code exactly:
+          // config is the provenance configuration: the top level of .provenance.yml,
+          // or the provenance block of .linespec.yml before a repo is migrated.
+          type config struct {
+          	Enforcement                  string       `yaml:"enforcement"`
+          	Dir                          string       `yaml:"dir"`
+          	ExcludePaths                 []string     `yaml:"exclude_paths"`
+          	SharedRepos                  []sharedRepo `yaml:"shared_repos"`
+          	CacheTTLMinutes              int          `yaml:"cache_ttl_minutes"`
+          	CommitTagRequired            bool         `yaml:"commit_tag_required"`
+          	AutoAffectedScope            bool         `yaml:"auto_affected_scope"`
+          	RunAssociatedSpecsOnComplete bool         `yaml:"run_associated_specs_on_complete"`
+          	OverlapSpecsOnComplete       string       `yaml:"overlap_specs_on_complete"`
+          	CommitOnStatusChange         bool         `yaml:"commit_on_status_change"`
+          	WriteRestriction             *bool        `yaml:"write_restriction,omitempty"`
+          	PrePushCommand               string       `yaml:"pre_push_command"`
+          }
+      - setType name repo, code exactly:
+          // repo is the repository a command acts on.
+          type repo struct {
+          	Root   string
+          	Config config
+          	// ConfigPath is the file the config came from; empty when defaults apply.
+          	ConfigPath string
+          	// Legacy is set when the config came from .linespec.yml.
+          	Legacy bool
+          	Store  *record.FilesStore
+          	out    *os.File
+          	// env caches gitEnv.
+          	env []string
+          }
+      - setFunction name openRepo, code exactly:
+          // openRepo finds the repository and its config. -c/--config names the file;
+          // otherwise the repo root is git's top level (or the working directory) and
+          // .provenance.yml wins over .linespec.yml's provenance block.
+          func openRepo(cmd *cobra.Command) (*repo, error) {
+          	r := &repo{out: os.Stdout}
+          	explicit, _ := cmd.Flags().GetString("config")
+          	if explicit != "" {
+          		abs, err := filepath.Abs(explicit)
+          		if err != nil {
+          			return nil, err
+          		}
+          		r.Root = filepath.Dir(abs)
+          		r.ConfigPath = abs
+          		r.Legacy = filepath.Base(abs) == legacyConfigFile
+          	} else {
+          		r.Root = repoRoot()
+          		for _, name := range []string{configFile, legacyConfigFile} {
+          			p := filepath.Join(r.Root, name)
+          			if _, err := os.Stat(p); err == nil {
+          				r.ConfigPath, r.Legacy = p, name == legacyConfigFile
+          				break
+          			}
+          		}
+          	}
+          	if r.ConfigPath != "" {
+          		cfg, err := readConfig(r.ConfigPath, r.Legacy)
+          		if err != nil {
+          			return nil, err
+          		}
+          		r.Config = cfg
+          	} else {
+          		warnNestedConfigs(r, os.Stderr)
+          	}
+          	if r.Config.Dir == "" {
+          		r.Config.Dir = "provenance"
+          	}
+          	r.Config.Dir = strings.TrimRight(r.Config.Dir, "/")
+          	r.Store = &record.FilesStore{Root: r.Root, Dir: r.Config.Dir}
+          	return r, nil
+          }
+      - setFunction name repoRoot, code exactly:
+          func repoRoot() string {
+          	if out, err := exec.Command("git", "rev-parse", "--show-toplevel").Output(); err == nil {
+          		return strings.TrimSpace(string(out))
+          	}
+          	wd, _ := os.Getwd()
+          	return wd
+          }
+      - setFunction name readConfig, code exactly:
+          func readConfig(path string, legacy bool) (config, error) {
+          	var cfg config
+          	data, err := os.ReadFile(path)
+          	if err != nil {
+          		return cfg, err
+          	}
+          	if legacy {
+          		var wrap struct {
+          			Provenance config `yaml:"provenance"`
+          		}
+          		if err := yaml.Unmarshal(data, &wrap); err != nil {
+          			return cfg, fmt.Errorf("%s: %w", path, err)
+          		}
+          		return wrap.Provenance, nil
+          	}
+          	if err := yaml.Unmarshal(data, &cfg); err != nil {
+          		return cfg, fmt.Errorf("%s: %w", path, err)
+          	}
+          	return cfg, nil
+          }
+      - setVar name errNotFound, code exactly:
+          // errNotFound is returned, after printing linespec's message, when an id
+          // matches neither a record nor any record's aliases.
+          var errNotFound = errors.New("record not found")
+      - setMethod receiver repo name resolve, code exactly:
+          // resolve loads the record named by id, or the record that lists id among
+          // its aliases.
+          func (r *repo) resolve(id string) (*record.Record, *record.Document, error) {
+          	rec, doc, err := r.Store.Load(id)
+          	if err == nil {
+          		return rec, doc, nil
+          	}
+          	if !os.IsNotExist(errors.Unwrap(err)) && !os.IsNotExist(err) {
+          		return nil, nil, err
+          	}
+          	ids, err := r.Store.List()
+          	if err != nil {
+          		return nil, nil, err
+          	}
+          	for _, other := range ids {
+          		rec, doc, err := r.Store.Load(other)
+          		if err != nil {
+          			continue
+          		}
+          		for _, a := range rec.Aliases {
+          			if a == id {
+          				return rec, doc, nil
+          			}
+          		}
+          	}
+          	r.fail("Record not found: %s", id)
+          	return nil, nil, errNotFound
+          }
+      - setMethod receiver repo name recordPath, code exactly:
+          // recordPath is the record file's path relative to the repo root.
+          func (r *repo) recordPath(id string) string {
+          	return filepath.Join(r.Config.Dir, id+".yml")
+          }
+      - setMethod receiver repo name writeManifest, code exactly:
+          // writeManifest rewrites .provenance/versions.jsonl from the latest snapshot
+          // of every record that has one. The format is the library's, so the writer
+          // and lint's PROV026 check share one definition.
+          func (r *repo) writeManifest() error {
+          	lines, err := record.BuildManifest(r.Store)
+          	if err != nil {
+          		return err
+          	}
+          	path := filepath.Join(r.Root, manifestPath)
+          	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+          		return err
+          	}
+          	return os.WriteFile(path, record.MarshalManifest(lines), 0o644)
+          }
+      - setMethod receiver repo name versionsDir, code exactly:
+          // versionsDir is a record's snapshot directory relative to the repo root.
+          func (r *repo) versionsDir(id string) string {
+          	return filepath.Join(r.Config.Dir, ".versions", id)
+          }
+      - setMethod receiver repo name gitEnv, described by behaviour (the constraints below state each requirement), with a doc comment saying a hook's inherited GIT_* variables are kept only when the hooked repository is r.Root's own repository and dropped otherwise.
+      - setFunction name gitDirOf, code exactly:
+          // gitDirOf is the absolute git dir of the repository holding dir, found with
+          // env (which carries no GIT_* variables), or "" when there is none.
+          func gitDirOf(dir string, env []string) string {
+          	c := exec.Command("git", "-C", dir, "rev-parse", "--absolute-git-dir")
+          	c.Env = env
+          	out, err := c.Output()
+          	if err != nil {
+          		return ""
+          	}
+          	return strings.TrimSpace(string(out))
+          }
+      - setFunction name toplevelOf, described by behaviour (the constraints below state each requirement), with a doc comment saying it returns the absolute top level of the repository holding dir, or an empty string when there is none.
+      - setFunction name samePath, code exactly:
+          func samePath(a, b string) bool {
+          	ra, errA := filepath.EvalSymlinks(a)
+          	rb, errB := filepath.EvalSymlinks(b)
+          	return errA == nil && errB == nil && ra == rb
+          }
+      - setMethod receiver repo name git, code exactly:
+          // git runs git in the repo root and returns trimmed stdout.
+          func (r *repo) git(args ...string) (string, error) {
+          	c := exec.Command("git", args...)
+          	c.Dir = r.Root
+          	c.Env = r.gitEnv()
+          	var stderr bytes.Buffer
+          	c.Stderr = &stderr
+          	out, err := c.Output()
+          	if err != nil {
+          		return "", fmt.Errorf("git %s: %w\n%s", strings.Join(args, " "), err, stderr.String())
+          	}
+          	return strings.TrimSpace(string(out)), nil
+          }
+      - setMethod receiver repo name author, code exactly:
+          // author is git's user.email, as linespec records it.
+          func (r *repo) author() string {
+          	if email, err := r.git("config", "user.email"); err == nil && email != "" {
+          		return email
+          	}
+          	return "unknown@example.com"
+          }
+      - setMethod receiver repo name commit, code exactly:
+          // commit stages paths and commits them, letting hooks print to the terminal.
+          func (r *repo) commit(message string, paths ...string) error {
+          	if _, err := r.git(append([]string{"add", "--"}, paths...)...); err != nil {
+          		return err
+          	}
+          	c := exec.Command("git", "commit", "-m", message)
+          	c.Dir = r.Root
+          	c.Env = r.gitEnv()
+          	c.Stdout, c.Stderr = os.Stdout, os.Stderr
+          	if err := c.Run(); err != nil {
+          		return fmt.Errorf("git commit failed: %w", err)
+          	}
+          	return nil
+          }
+      - setMethod receiver repo name unstage, code exactly:
+          // unstage undoes commit's `git add` after a rejected commit.
+          func (r *repo) unstage(paths ...string) {
+          	if _, err := r.git(append([]string{"reset", "--quiet", "HEAD", "--"}, paths...)...); err != nil {
+          		fmt.Fprintf(os.Stderr, "Warning: failed to unstage during rollback: %v\n", err)
+          	}
+          }
+      - setType name fileState, code exactly:
+          // fileState is a file's bytes before a transition, for rollback. A missing
+          // file is restored by removing it.
+          type fileState struct {
+          	path   string
+          	data   []byte
+          	exists bool
+          }
+      - setFunction name snapshotFiles, code exactly:
+          func snapshotFiles(paths ...string) []fileState {
+          	out := make([]fileState, 0, len(paths))
+          	for _, p := range paths {
+          		data, err := os.ReadFile(p)
+          		out = append(out, fileState{path: p, data: data, exists: err == nil})
+          	}
+          	return out
+          }
+      - setFunction name restoreFiles, code exactly:
+          func restoreFiles(states []fileState) {
+          	for _, s := range states {
+          		if s.exists {
+          			_ = os.WriteFile(s.path, s.data, 0o644)
+          		} else {
+          			_ = os.RemoveAll(s.path)
+          		}
+          	}
+          }
+      - setMethod receiver repo name fail, code exactly:
+          // fail prints an error the way linespec's formatter does.
+          func (r *repo) fail(format string, args ...any) {
+          	fmt.Fprintf(os.Stderr, "\n✗ "+format+"\n\n", args...)
+          }
+      - setFunction name tag, code exactly:
+          // tag is the commit tag for a record version.
+          func tag(id string, version int) string {
+          	return fmt.Sprintf("[%s@%d]", id, version)
+          }
+  constraints:
+    - 'Behaviour unchanged: the whole cmd/provenance test suite and testdata/e2e.sh pass on the grown file, and a second grow makes no model call and changes no file.'
+    - openRepo calls warnNestedConfigs, defined in cmd/provenance/config_warn_run.go, with the repo pointer first and os.Stderr second.
+    - openRepo calls warnNestedConfigs only when no config path was found at the root and none was given with -c/--config.
+    - openRepo adds no imports for warnNestedConfigs.
+    - gitEnv is a method on repo with no arguments and returns a slice of strings in the KEY=value form of os.Environ.
+    - gitEnv returns the repo's cached env field unchanged when that field is already set (non-nil), and stores its result in that field otherwise.
+    - gitEnv builds a cleaned environment equal to os.Environ with every entry whose name starts with GIT_ removed.
+    - gitEnv returns the full os.Environ unchanged when no entry starts with GIT_.
+    - gitEnv determines the hooked repository's git dir from the GIT_DIR variable; an absolute value is used as is and a relative value is joined onto the current working directory.
+    - gitEnv, when GIT_DIR is empty or unset, determines the hooked git dir by calling gitDirOf with the current working directory as a string and the cleaned environment as a slice of strings; gitDirOf returns a string.
+    - gitEnv finds r.Root's own git dir by calling gitDirOf with r.Root and the cleaned environment.
+    - gitEnv keeps the inherited environment only when r.Root's own git dir is not empty and samePath, called with the own git dir then the hooked git dir (two strings, returning a bool), reports them as the same; otherwise it returns the cleaned environment.
+    - When gitEnv keeps the inherited environment and no entry named GIT_WORK_TREE is among its entries, it returns the inherited environment with one extra entry GIT_WORK_TREE set to the absolute top level of the repository holding r.Root.
+    - gitEnv finds that top level by calling toplevelOf with r.Root as a string and the cleaned environment as a slice of strings; toplevelOf returns a string.
+    - gitEnv leaves the inherited environment without an added GIT_WORK_TREE entry when toplevelOf returns an empty string.
+    - gitEnv leaves an already present GIT_WORK_TREE entry as it is and adds none.
+    - gitEnv does not add GIT_WORK_TREE when the inherited variables are dropped because the hooked repository is another repository, or when no GIT_ variable was inherited.
+    - gitEnv does not modify the slice returned by os.Environ when appending; the extra entry goes on a copy.
+    - toplevelOf is a package-level function receiving a directory string then an environment slice of strings, and returning a string.
+    - toplevelOf runs git with the arguments -C, the directory, rev-parse and --show-toplevel, with its environment set to the given slice.
+    - toplevelOf returns the command's standard output with surrounding whitespace trimmed.
+    - toplevelOf returns an empty string when the git command fails.
+    - toplevelOf uses os/exec and strings, which are already imported for the file; it adds no imports.
+    - gitEnv and toplevelOf add no imports; os, strings, path/filepath and os/exec come from the file's existing imports.
+  affected_scope:
+    - cmd/provenance/common_run.go
+  implements: prov-2026-70c7ab3b
+  implements_version: 12
+  associated_specs:
+    - path: cmd/provenance/common_test.go
+    - path: cmd/provenance/hooks_nested_pack_test.go
+  tags:
+    - cli
