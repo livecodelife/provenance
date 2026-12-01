@@ -1,0 +1,39 @@
+id: prov-2026-13029e5c
+title: stagedNeededFiles
+type: imprint
+status: draft
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The stagedNeededFiles function lists the tracked files a staged check needs to see for a set of record ids.
+constraints:
+  - The function receives a pointer to a repo and a slice of record id strings
+  - The function returns a slice of strings and an error, in that order
+  - The function adds no imports; sort is imported once by another declaration in this file
+  - 'The function calls stagedIndexFiles (parameter: a pointer to a repo; returns a map from string to bool and an error)'
+  - The function returns a nil slice and the error when stagedIndexFiles fails
+  - 'The function takes the config files and the manifest from stagedBaseFiles (parameters: a pointer to a repo and the indexed map; returns a slice of strings)'
+  - 'The function takes the record files and snapshot files from stagedRecordFiles (parameters: a pointer to a repo, the id slice and the indexed map; returns a slice of strings)'
+  - 'The function takes the files named by scopes and specs from stagedScopeFiles (parameters: a pointer to a repo, the id slice and the indexed map; returns a slice of strings and an error)'
+  - The function returns a nil slice and the error when stagedScopeFiles fails
+  - The function includes nothing of the records outside the given ids
+  - Every returned path names a file in the git index
+  - A returned path starts with ../ when it names an indexed file outside the repo root and inside the git top level
+  - The returned paths are sorted with sort.Strings
+  - The returned paths contain no duplicates
+  - The repo type is the struct defined in common_run.go of package main
+affected_scope:
+  - cmd/provenance/check_sparse_run.go
+  - cmd/provenance/check_sparse_test.go
+forbidden_scope: []
+implements: prov-2026-409e803e
+implements_version: 14
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: cmd/provenance/check_sparse_test.go
+    run_command: go test ./cmd/provenance -count=1 -run TestStagedNeededFiles
+associated_traces: []
+monitors: []
+tags: []
