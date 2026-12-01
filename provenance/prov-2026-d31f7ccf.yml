@@ -1,0 +1,69 @@
+id: prov-2026-d31f7ccf
+title: 'go: repo.gitEnv in cmd/provenance/common_run.go'
+type: imprint
+status: draft
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: 'The gitEnv method of repo returns the environment git subprocesses run with: a hook''s inherited GIT_ variables are kept only when the hooked repository is r.Root''s own repository, and then a missing GIT_WORK_TREE is supplied; otherwise they are dropped.'
+constraints:
+  - gitEnv returns a slice of strings, each entry in the KEY=value form of os.Environ.
+  - The cache gitEnv uses is the env field, a slice of strings, of the repo struct type declared in the same file.
+  - gitEnv returns the repo's cached env field unchanged when that field is already set (non-nil).
+  - gitEnv stores the slice it computes in the repo's env field when that field was not set.
+  - gitEnv reads the inherited environment with os.Environ.
+  - gitEnv builds a cleaned environment equal to the os.Environ entries with every entry whose name starts with GIT_ removed.
+  - gitEnv returns the full os.Environ unchanged when no entry starts with GIT_.
+  - gitEnv reads the hooked repository's git dir from the GIT_DIR variable with os.Getenv.
+  - When GIT_DIR is set to an absolute path, gitEnv uses that value as the hooked git dir as is.
+  - When GIT_DIR is set to a relative path, gitEnv joins it onto the current working directory, obtained with os.Getwd, to form the hooked git dir.
+  - When GIT_DIR is empty or unset, gitEnv uses as the hooked git dir the result of gitDirOf called with the current working directory, obtained with os.Getwd, and the cleaned environment.
+  - gitDirOf is a package-level function in the same file taking a directory string then an environment slice of strings and returning a string.
+  - gitEnv finds r.Root's own git dir by calling gitDirOf with r.Root as a string and the cleaned environment as a slice of strings.
+  - gitEnv keeps the inherited environment only when r.Root's own git dir is not empty.
+  - gitEnv keeps the inherited environment only when samePath reports the own git dir and the hooked git dir as the same path.
+  - samePath is a package-level function in the same file taking two strings and returning a bool.
+  - gitEnv calls samePath with the own git dir first and the hooked git dir second.
+  - When gitEnv does not keep the inherited environment, it returns the cleaned environment.
+  - When gitEnv keeps the inherited environment and no inherited entry is named GIT_WORK_TREE, it asks toplevelOf for the top level of r.Root.
+  - When toplevelOf returns a non-empty string in that case, gitEnv adds exactly one entry GIT_WORK_TREE=<that string> to the inherited environment.
+  - toplevelOf is a package-level function in the same file taking a directory string then an environment slice of strings and returning a string.
+  - gitEnv calls toplevelOf with r.Root as a string and the cleaned environment as a slice of strings.
+  - When toplevelOf returns an empty string, gitEnv adds no GIT_WORK_TREE entry.
+  - When the inherited variables are dropped because the hooked repository is another repository, gitEnv adds no GIT_WORK_TREE entry.
+  - When no GIT_ variable was inherited, gitEnv adds no GIT_WORK_TREE entry.
+  - gitEnv never modifies the slice returned by os.Environ.
+  - The extra GIT_WORK_TREE entry goes on a copy of the inherited environment.
+  - gitEnv adds no imports.
+  - strings.HasPrefix comes from the strings package.
+  - filepath.IsAbs comes from the path/filepath package.
+  - filepath.Join comes from the path/filepath package.
+  - os.Getwd comes from the os package.
+  - os.Getenv comes from the os package.
+  - os.Environ comes from the os package.
+  - When os.Getwd returns an error, gitEnv ignores the error and takes the working directory as the empty string.
+  - gitDirOf returns the absolute git dir of the repository holding the directory it is given, or an empty string when there is none.
+  - samePath reports whether two paths name the same location after resolving symlinks.
+  - samePath returns false when either path cannot be resolved.
+  - gitEnv is a method on repo with a pointer receiver.
+  - gitEnv takes no arguments.
+  - When an inherited entry named GIT_WORK_TREE is present, gitEnv adds no GIT_WORK_TREE entry.
+  - When an inherited entry named GIT_WORK_TREE is present, gitEnv keeps that entry as inherited.
+affected_scope:
+  - cmd/provenance/common_run.go
+  - cmd/provenance/hooks_nested_pack_test.go
+forbidden_scope: []
+implements: prov-2026-70c7ab3b
+implements_version: 12
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: cmd/provenance/common_test.go
+    run_command: go test ./cmd/provenance/ -run GitEnv -count=1
+  - path: cmd/provenance/hooks_nested_pack_test.go
+    run_command: go test ./cmd/provenance/ -run TestNestedPackAutoCommitThroughHook -count=1
+associated_traces: []
+monitors: []
+tags:
+  - cli
