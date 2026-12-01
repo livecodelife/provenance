@@ -1,0 +1,38 @@
+id: prov-2026-5263a3c5
+title: stagedCheckout
+type: imprint
+status: draft
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The stagedCheckout function writes the given files of the git index to a directory.
+constraints:
+  - The function returns an error
+  - The function adds no imports
+  - The function does nothing and returns nil when there are no files
+  - The function splits the files into chunks of at most 200 paths
+  - The function returns nil when every chunk succeeds
+  - Each path given to git is the repo root's prefix followed by the path, cleaned with path.Clean (a function of the standard library package path)
+  - A file path that starts with ../ therefore names a file outside the repo root and inside the git top level
+  - The function uses path, whose import is owned by another declaration in this file
+  - 'The function receives, in order: a pointer to a repo, the git top level path as a string, the destination directory path as a string, the repo root''s prefix relative to the top level as a string, and the file paths relative to the repo root with forward slashes as a slice of strings'
+  - The repo type is the struct defined in common_run.go of package main
+  - 'For each chunk the function runs the repo''s git method, defined in common_run.go of package main (parameters: a variadic list of string arguments; returns the trimmed standard output as a string and an error), with -C, the top level, checkout-index, --prefix= followed by the destination directory and a slash, -- and the chunk''s paths'
+  - The function returns the first error the git method returns
+  - The function runs no further chunk after a chunk fails
+  - The function sets no environment of its own
+affected_scope:
+  - cmd/provenance/check_sparse_run.go
+  - cmd/provenance/check_sparse_test.go
+forbidden_scope: []
+implements: prov-2026-409e803e
+implements_version: 14
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: cmd/provenance/check_sparse_test.go
+    run_command: go test ./cmd/provenance -count=1 -run TestStagedCheckout
+associated_traces: []
+monitors: []
+tags: []
