@@ -1,0 +1,31 @@
+id: prov-2026-88120e11
+version: 1
+content_hash: sha256:80e6238edadf14e24b7d4ab7f8242ad993b590474a78a32ce875c47e19c8315b
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-01T20:48:02Z"
+spec_hashes:
+  - sha256:c038003e3e23d2ea5355c411dcf869c3510838ea9e18286a3a8ce4a24a8d780b
+content:
+  id: prov-2026-88120e11
+  title: stagedRecordFiles
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The stagedRecordFiles function lists the record files and snapshot files of some records that are in the git index.
+  constraints:
+    - The function receives a pointer to a repo, a slice of record id strings and the indexed files as a map from string to bool
+    - The function returns a slice of strings
+    - The function adds no imports; strings is imported once by another declaration in this file
+    - For each id the function includes the path made of the repo's Config.Dir, a slash, the id and .yml when it is a key of the map with the value true
+    - For each id the function includes every key of the map whose path starts with the repo's Config.Dir, /.versions/, the id and a slash
+    - The function returns the paths ordered by id and, within an id, sorted by path
+    - The function includes nothing for an id with no indexed file
+  affected_scope:
+    - cmd/provenance/check_sparse_run.go
+    - cmd/provenance/check_sparse_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/check_sparse_test.go
