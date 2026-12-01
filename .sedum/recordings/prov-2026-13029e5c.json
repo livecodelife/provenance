@@ -1,0 +1,87 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-13029e5c",
+      "gen": "sha256:15c63bfaa023736bc32c5dff5b8e67e2f83b69f5fa1351fe5a0aa3163446e23a",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "check_sparse_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func stagedNeededFiles(r *repo, ids []string) ([]string, error) {\n\tindexed, err := stagedIndexFiles(r)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tvar files []string\n\tfiles = append(files, stagedBaseFiles(r, indexed)...)\n\tfiles = append(files, stagedRecordFiles(r, ids, indexed)...)\n\tscoped, err := stagedScopeFiles(r, ids, indexed)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tfiles = append(files, scoped...)\n\tseen := make(map[string]bool, len(files))\n\tout := make([]string, 0, len(files))\n\tfor _, f := range files {\n\t\tif seen[f] {\n\t\t\tcontinue\n\t\t}\n\t\tseen[f] = true\n\t\tout = append(out, f)\n\t}\n\tsort.Strings(out)\n\treturn out, nil\n}",
+                "file": "cmd/provenance/check_sparse_run.go",
+                "name": "stagedNeededFiles"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/check_sparse_run.go",
+                "path": "sort"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "path": "sort"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "path": "sort"
+          },
+          "kwargs_hash": "sha256:a479cd8a60915209dbaa5da210fcbd004406f0a53a4016a69a5417f427affac5",
+          "body": "sha256:f197172617ae21ef23b1855b09aafb14571020ae81bff877d63d3ff81f4bf63c"
+        },
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedNeededFiles"
+          },
+          "kwargs": {
+            "code": "func stagedNeededFiles(r *repo, ids []string) ([]string, error) {\n\tindexed, err := stagedIndexFiles(r)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tvar files []string\n\tfiles = append(files, stagedBaseFiles(r, indexed)...)\n\tfiles = append(files, stagedRecordFiles(r, ids, indexed)...)\n\tscoped, err := stagedScopeFiles(r, ids, indexed)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tfiles = append(files, scoped...)\n\tseen := make(map[string]bool, len(files))\n\tout := make([]string, 0, len(files))\n\tfor _, f := range files {\n\t\tif seen[f] {\n\t\t\tcontinue\n\t\t}\n\t\tseen[f] = true\n\t\tout = append(out, f)\n\t}\n\tsort.Strings(out)\n\treturn out, nil\n}",
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedNeededFiles"
+          },
+          "kwargs_hash": "sha256:fc67019e5c1d591ab85615aa8b4d46262e5ab003e187216f3c062dda03ec7e4e",
+          "body": "sha256:bc9da78731013ce1923a8fea5d9796cb748c7b9ad47c39575bdb778955c531cf"
+        }
+      ]
+    }
+  ]
+}

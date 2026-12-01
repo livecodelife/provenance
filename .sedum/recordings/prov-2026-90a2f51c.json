@@ -1,0 +1,111 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-90a2f51c",
+      "gen": "sha256:9fa989c570ee655cb26cc9ee42d354d7ac1e3bd5ed01a614c26da65da1e1d0ba",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "check_sparse_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/check_sparse_run.go",
+                "path": "fmt"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/check_sparse_run.go",
+                "path": "github.com/livecodelife/provenance/lint"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func stagedRecordIDs(r *repo, paths []string, message string) ([]string, error) {\n\tids := map[string]bool{}\n\tfor _, p := range paths {\n\t\tif id := recordFileID(r, p); id != \"\" {\n\t\t\tids[id] = true\n\t\t}\n\t\tif owner := snapshotOwner(r, p); owner != \"\" {\n\t\t\tids[owner] = true\n\t\t}\n\t}\n\tvar tagIDs []string\n\tfor _, tag := range lint.ParseCommitTags(message) {\n\t\ttagIDs = append(tagIDs, tag.ID)\n\t\tids[tag.ID] = true\n\t}\n\tfor _, id := range tagIDs {\n\t\tif _, ok := stagedRecord(r, id); !ok {\n\t\t\treturn nil, fmt.Errorf(\"tag %s has no record file in the staged index\", id)\n\t\t}\n\t}\n\tvar base []string\n\tfor id := range ids {\n\t\tbase = append(base, id)\n\t}\n\tfor _, id := range base {\n\t\tchildren, err := stagedChildren(r, id)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\tfor _, c := range children {\n\t\t\tids[c] = true\n\t\t}\n\t}\n\tlocked, err := stagedLocked(r)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tfor _, id := range locked {\n\t\tids[id] = true\n\t}\n\tvar considered []string\n\tfor id := range ids {\n\t\tconsidered = append(considered, id)\n\t}\n\tfor _, id := range considered {\n\t\trec, ok := stagedRecord(r, id)\n\t\tif !ok {\n\t\t\tcontinue\n\t\t}\n\t\tif rec.Schema == 1 {\n\t\t\treturn nil, fmt.Errorf(\"record %s uses schema 1\", id)\n\t\t}\n\t\tif rec.Implements != \"\" \u0026\u0026 rec.ImplementsRepo == \"\" \u0026\u0026 rec.ImplementsURI == \"\" {\n\t\t\tif _, ok := stagedRecord(r, rec.Implements); !ok {\n\t\t\t\treturn nil, fmt.Errorf(\"parent %s of %s has no record file in the staged index\", rec.Implements, id)\n\t\t\t}\n\t\t\tids[rec.Implements] = true\n\t\t}\n\t\tfor _, rel := range rec.Related {\n\t\t\tif _, ok := stagedRecord(r, rel); ok {\n\t\t\t\tids[rel] = true\n\t\t\t}\n\t\t}\n\t}\n\tout := make([]string, 0, len(ids))\n\tfor id := range ids {\n\t\tout = append(out, id)\n\t}\n\tsort.Strings(out)\n\treturn out, nil\n}",
+                "file": "cmd/provenance/check_sparse_run.go",
+                "name": "stagedRecordIDs"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "path": "fmt"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "path": "fmt"
+          },
+          "kwargs_hash": "sha256:8b350d2adf775f418944643b89f27b7375d69037be61899c32d595cc84718e88",
+          "body": "sha256:bcbac51883cbf8064e9196b371cb880cee429866652447ad557533d817857609"
+        },
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "path": "github.com/livecodelife/provenance/lint"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "path": "github.com/livecodelife/provenance/lint"
+          },
+          "kwargs_hash": "sha256:7d7b8fdba14a8ae576ba6ed72c2e64332430625de43eaa1f6e2face22e148f11",
+          "body": "sha256:9abff5a2d82dd8a4177704699227186fed48d7e0d093d2d2d5c565b09ff787d7"
+        },
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedRecordIDs"
+          },
+          "kwargs": {
+            "code": "func stagedRecordIDs(r *repo, paths []string, message string) ([]string, error) {\n\tids := map[string]bool{}\n\tfor _, p := range paths {\n\t\tif id := recordFileID(r, p); id != \"\" {\n\t\t\tids[id] = true\n\t\t}\n\t\tif owner := snapshotOwner(r, p); owner != \"\" {\n\t\t\tids[owner] = true\n\t\t}\n\t}\n\tvar tagIDs []string\n\tfor _, tag := range lint.ParseCommitTags(message) {\n\t\ttagIDs = append(tagIDs, tag.ID)\n\t\tids[tag.ID] = true\n\t}\n\tfor _, id := range tagIDs {\n\t\tif _, ok := stagedRecord(r, id); !ok {\n\t\t\treturn nil, fmt.Errorf(\"tag %s has no record file in the staged index\", id)\n\t\t}\n\t}\n\tvar base []string\n\tfor id := range ids {\n\t\tbase = append(base, id)\n\t}\n\tfor _, id := range base {\n\t\tchildren, err := stagedChildren(r, id)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\tfor _, c := range children {\n\t\t\tids[c] = true\n\t\t}\n\t}\n\tlocked, err := stagedLocked(r)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tfor _, id := range locked {\n\t\tids[id] = true\n\t}\n\tvar considered []string\n\tfor id := range ids {\n\t\tconsidered = append(considered, id)\n\t}\n\tfor _, id := range considered {\n\t\trec, ok := stagedRecord(r, id)\n\t\tif !ok {\n\t\t\tcontinue\n\t\t}\n\t\tif rec.Schema == 1 {\n\t\t\treturn nil, fmt.Errorf(\"record %s uses schema 1\", id)\n\t\t}\n\t\tif rec.Implements != \"\" \u0026\u0026 rec.ImplementsRepo == \"\" \u0026\u0026 rec.ImplementsURI == \"\" {\n\t\t\tif _, ok := stagedRecord(r, rec.Implements); !ok {\n\t\t\t\treturn nil, fmt.Errorf(\"parent %s of %s has no record file in the staged index\", rec.Implements, id)\n\t\t\t}\n\t\t\tids[rec.Implements] = true\n\t\t}\n\t\tfor _, rel := range rec.Related {\n\t\t\tif _, ok := stagedRecord(r, rel); ok {\n\t\t\t\tids[rel] = true\n\t\t\t}\n\t\t}\n\t}\n\tout := make([]string, 0, len(ids))\n\tfor id := range ids {\n\t\tout = append(out, id)\n\t}\n\tsort.Strings(out)\n\treturn out, nil\n}",
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedRecordIDs"
+          },
+          "kwargs_hash": "sha256:1b3b5109dfca1019708d7a1b5d6765d41aa3a600d9e6713d1be7115408005a3b",
+          "body": "sha256:53ae08a021194ef6af2a25d59b4315f2657f2a7330d82cc16a881fb30438c4ee"
+        }
+      ]
+    }
+  ]
+}

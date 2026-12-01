@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-eb167414",
+      "gen": "sha256:07539d77ab15470ea1d926864bb9a69d9df9e1e54c3114a7f4acc343a57fdce4",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "record/indexcache.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "indexcache",
+            "pkg": "record"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func FlushIndexCaches() {\n\tindexCachesMu.Lock()\n\tcaches := make([]*IndexCache, 0, len(indexCaches))\n\tfor _, c := range indexCaches {\n\t\tcaches = append(caches, c)\n\t}\n\tindexCachesMu.Unlock()\n\tif len(caches) == 0 {\n\t\treturn\n\t}\n\tfor _, c := range caches {\n\t\tc.Flush()\n\t}\n}",
+                "file": "record/indexcache.go",
+                "name": "FlushIndexCaches"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "record/indexcache.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "FlushIndexCaches"
+          },
+          "kwargs": {
+            "code": "func FlushIndexCaches() {\n\tindexCachesMu.Lock()\n\tcaches := make([]*IndexCache, 0, len(indexCaches))\n\tfor _, c := range indexCaches {\n\t\tcaches = append(caches, c)\n\t}\n\tindexCachesMu.Unlock()\n\tif len(caches) == 0 {\n\t\treturn\n\t}\n\tfor _, c := range caches {\n\t\tc.Flush()\n\t}\n}",
+            "file": "record/indexcache.go",
+            "name": "FlushIndexCaches"
+          },
+          "kwargs_hash": "sha256:9cbece246b57c29279b380ff7b3d5a29e91a857af823747072956bf53e18c68f",
+          "body": "sha256:d41f39bb584a68d0c2c0e4d55d9aa4d5c9be80f42f735ba60da453554a5f3561"
+        }
+      ]
+    }
+  ]
+}

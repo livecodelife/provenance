@@ -1,5 +1,5 @@
 {
-  "sedum_version": "0.11.0",
+  "sedum_version": "0.14.0",
   "packages": {
     "cobra": {
       "extensions": [
@@ -15,7 +15,7 @@
   "records": [
     {
       "record_id": "prov-2026-11876813",
-      "gen": "sha256:090b658e8472ed58a1fb75e4a4101e7f16690a1a70b99759f485f9af7dfaeb18",
+      "gen": "sha256:c783437ad1bc9bb8a5b959c71597f800577898df1dbd0c98081b2a867573417a",
       "created_at": "2026-10-16",
       "files": [
         {
@@ -49,6 +49,15 @@
         {
           "name": "default",
           "invocations": [
+            {
+              "action": "createCommand",
+              "kwargs": {
+                "bin": "provenance",
+                "command": "next",
+                "short": "Compute the single correct next provenance action",
+                "use": "next [files...]"
+              }
+            },
             {
               "action": "setArgs",
               "kwargs": {
@@ -299,7 +308,7 @@
             {
               "action": "setFunction",
               "kwargs": {
-                "code": "func gatherNext(r *repo, intended []string) (nextState, error) {\n\tst := nextState{IntendedFiles: intended, CommitTagRequired: r.Config.CommitTagRequired}\n\tids, err := r.Store.List()\n\tif err != nil {\n\t\treturn st, err\n\t}\n\tfor _, id := range ids {\n\t\trec, _, err := r.Store.Load(id)\n\t\tif err != nil {\n\t\t\treturn st, err\n\t\t}\n\t\tst.Records = append(st.Records, rec)\n\t}\n\tst.StagedFiles = nextGitFiles(r, \"diff\", \"--cached\", \"--name-only\", \"--no-renames\")\n\tst.ChangedFiles = append(nextGitFiles(r, \"diff\", \"--name-only\", \"HEAD\"), nextGitFiles(r, \"ls-files\", \"--others\", \"--exclude-standard\")...)\n\tst.Stale = len(behindSet(r))\n\treturn st, nil\n}",
+                "code": "func gatherNext(r *repo, intended []string) (nextState, error) {\n\tst := nextState{IntendedFiles: intended, CommitTagRequired: r.Config.CommitTagRequired}\n\tids, err := r.Store.List()\n\tif err != nil {\n\t\treturn st, err\n\t}\n\tvar loadErr error\n\tfor _, id := range ids {\n\t\trec, err := r.Store.LoadRecord(id)\n\t\tif err != nil {\n\t\t\tloadErr = err\n\t\t\tbreak\n\t\t}\n\t\tst.Records = append(st.Records, rec)\n\t}\n\trecord.FlushIndexCaches()\n\tif loadErr != nil {\n\t\treturn st, loadErr\n\t}\n\tst.StagedFiles = nextGitFiles(r, \"diff\", \"--cached\", \"--name-only\", \"--no-renames\")\n\tst.ChangedFiles = append(nextGitFiles(r, \"diff\", \"--name-only\", \"HEAD\"), nextGitFiles(r, \"ls-files\", \"--others\", \"--exclude-standard\")...)\n\tst.Stale = len(behindSet(r))\n\treturn st, nil\n}",
                 "file": "cmd/provenance/next_run.go",
                 "name": "gatherNext"
               }
@@ -310,14 +319,6 @@
                 "code": "func printNext(out io.Writer, actions []nextAction) {\n\tfor i, a := range actions {\n\t\tlabel := \"NEXT\"\n\t\tif i \u003e 0 {\n\t\t\tlabel = \"ALSO\"\n\t\t}\n\t\tfmt.Fprintf(out, \"\\n%s: %s\\n  %s\\n\", label, a.Kind, a.Reason)\n\t\tif a.Command != \"\" {\n\t\t\tfmt.Fprintf(out, \"  Run: %s\\n\", a.Command)\n\t\t}\n\t\tif a.Detail != \"\" {\n\t\t\tfmt.Fprint(out, \"\\n\")\n\t\t\tfor _, line := range strings.Split(a.Detail, \"\\n\") {\n\t\t\t\tfmt.Fprintf(out, \"    %s\\n\", line)\n\t\t\t}\n\t\t}\n\t}\n\tfmt.Fprint(out, \"\\n\")\n}",
                 "file": "cmd/provenance/next_run.go",
                 "name": "printNext"
-              }
-            },
-            {
-              "action": "setFunction",
-              "kwargs": {
-                "code": "func runNext(out io.Writer, cmd *cobra.Command, args []string) error {\n\tr, err := openRepo(cmd)\n\tif err != nil {\n\t\treturn err\n\t}\n\tfiles := splitFileList(mustStringArray(cmd, \"files\"))\n\tplan := splitFileList(mustStringArray(cmd, \"plan\"))\n\tasJSON, _ := cmd.Flags().GetBool(\"json\")\n\tformat, _ := cmd.Flags().GetString(\"format\")\n\tif format != \"\" \u0026\u0026 format != \"human\" \u0026\u0026 format != \"json\" {\n\t\treturn fmt.Errorf(\"unknown format %q (human|json)\", format)\n\t}\n\tintended := append(append(append([]string{}, files...), plan...), args...)\n\tst, err := gatherNext(r, intended)\n\tif err != nil {\n\t\treturn err\n\t}\n\tactions := adviseNext(st)\n\tif asJSON || format == \"json\" {\n\t\tenc := json.NewEncoder(out)\n\t\tenc.SetIndent(\"\", \"  \")\n\t\treturn enc.Encode(map[string]any{\"actions\": actions})\n\t}\n\tprintNext(out, actions)\n\treturn nil\n}",
-                "file": "cmd/provenance/next_run.go",
-                "name": "runNext"
               }
             },
             {
@@ -334,6 +335,14 @@
                 "code": "func splitFileList(items []string) []string {\n\tvar out []string\n\tfor _, item := range items {\n\t\tfor _, f := range strings.Split(item, \",\") {\n\t\t\tif f = strings.TrimSpace(f); f != \"\" {\n\t\t\t\tout = append(out, f)\n\t\t\t}\n\t\t}\n\t}\n\treturn out\n}",
                 "file": "cmd/provenance/next_run.go",
                 "name": "splitFileList"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func runNext(out io.Writer, cmd *cobra.Command, args []string) error {\n\tr, err := openRepo(cmd)\n\tif err != nil {\n\t\treturn err\n\t}\n\tfiles := splitFileList(mustStringArray(cmd, \"files\"))\n\tplan := splitFileList(mustStringArray(cmd, \"plan\"))\n\tasJSON, _ := cmd.Flags().GetBool(\"json\")\n\tformat, _ := cmd.Flags().GetString(\"format\")\n\tif format != \"\" \u0026\u0026 format != \"human\" \u0026\u0026 format != \"json\" {\n\t\treturn fmt.Errorf(\"unknown format %q (human|json)\", format)\n\t}\n\tintended := append(append(append([]string{}, files...), plan...), args...)\n\tst, err := gatherNext(r, intended)\n\tif err != nil {\n\t\treturn err\n\t}\n\tactions := adviseNext(st)\n\tif asJSON || format == \"json\" {\n\t\tenc := json.NewEncoder(out)\n\t\tenc.SetIndent(\"\", \"  \")\n\t\treturn enc.Encode(map[string]any{\"actions\": actions})\n\t}\n\tprintNext(out, actions)\n\treturn nil\n}",
+                "file": "cmd/provenance/next_run.go",
+                "name": "runNext"
               }
             }
           ]
@@ -677,12 +686,12 @@
             "name": "gatherNext"
           },
           "kwargs": {
-            "code": "func gatherNext(r *repo, intended []string) (nextState, error) {\n\tst := nextState{IntendedFiles: intended, CommitTagRequired: r.Config.CommitTagRequired}\n\tids, err := r.Store.List()\n\tif err != nil {\n\t\treturn st, err\n\t}\n\tfor _, id := range ids {\n\t\trec, _, err := r.Store.Load(id)\n\t\tif err != nil {\n\t\t\treturn st, err\n\t\t}\n\t\tst.Records = append(st.Records, rec)\n\t}\n\tst.StagedFiles = nextGitFiles(r, \"diff\", \"--cached\", \"--name-only\", \"--no-renames\")\n\tst.ChangedFiles = append(nextGitFiles(r, \"diff\", \"--name-only\", \"HEAD\"), nextGitFiles(r, \"ls-files\", \"--others\", \"--exclude-standard\")...)\n\tst.Stale = len(behindSet(r))\n\treturn st, nil\n}",
+            "code": "func gatherNext(r *repo, intended []string) (nextState, error) {\n\tst := nextState{IntendedFiles: intended, CommitTagRequired: r.Config.CommitTagRequired}\n\tids, err := r.Store.List()\n\tif err != nil {\n\t\treturn st, err\n\t}\n\tvar loadErr error\n\tfor _, id := range ids {\n\t\trec, err := r.Store.LoadRecord(id)\n\t\tif err != nil {\n\t\t\tloadErr = err\n\t\t\tbreak\n\t\t}\n\t\tst.Records = append(st.Records, rec)\n\t}\n\trecord.FlushIndexCaches()\n\tif loadErr != nil {\n\t\treturn st, loadErr\n\t}\n\tst.StagedFiles = nextGitFiles(r, \"diff\", \"--cached\", \"--name-only\", \"--no-renames\")\n\tst.ChangedFiles = append(nextGitFiles(r, \"diff\", \"--name-only\", \"HEAD\"), nextGitFiles(r, \"ls-files\", \"--others\", \"--exclude-standard\")...)\n\tst.Stale = len(behindSet(r))\n\treturn st, nil\n}",
             "file": "cmd/provenance/next_run.go",
             "name": "gatherNext"
           },
-          "kwargs_hash": "sha256:2b4f90ad12b3d0db4d8348381a06d9cc872a7597a3ecdef9d211614858de891c",
-          "body": "sha256:020447b8b55c144b7245dcc4d99868306d11feafa508d0d55670056e9572c6cd"
+          "kwargs_hash": "sha256:eacb50e616e8d9c311e16e657d66c36e58f08f97246d6f27043fff6832463fe8",
+          "body": "sha256:a8612f41be545ec78c5883eefa5149f1e5f7cd3934a685deb3ebf634ffaeac21"
         },
         {
           "path": "cmd/provenance/next_run.go",

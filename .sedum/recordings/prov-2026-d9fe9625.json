@@ -1,0 +1,90 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-d9fe9625",
+      "gen": "sha256:b68317747ff4889b7e059fd2248d985075290d6207c826afcecabd9296f7c71c",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "record/indexcache.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "indexcache",
+            "pkg": "record"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "record/indexcache.go",
+                "path": "strings"
+              }
+            },
+            {
+              "action": "setMethod",
+              "kwargs": {
+                "code": "func (c *IndexCache) relPath(path string) (string, bool) {\n\tabs, err := filepath.Abs(path)\n\tif err != nil {\n\t\treturn \"\", false\n\t}\n\trel, err := filepath.Rel(c.root, abs)\n\tif err != nil {\n\t\treturn \"\", false\n\t}\n\tif rel == \"..\" || strings.HasPrefix(rel, \"..\"+string(filepath.Separator)) {\n\t\treturn \"\", false\n\t}\n\treturn filepath.ToSlash(rel), true\n}",
+                "file": "record/indexcache.go",
+                "name": "relPath",
+                "receiver": "IndexCache"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "record/indexcache.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "record/indexcache.go",
+            "path": "strings"
+          },
+          "kwargs": {
+            "file": "record/indexcache.go",
+            "path": "strings"
+          },
+          "kwargs_hash": "sha256:9ed1e86cff4b7087068498d9f93ce972cc0857afd866e4843899b0ffe29c0f12",
+          "body": "sha256:a9af3c0bc4bf9342df9d7e89a324523fdba7941a9ca4190270e68ff3c4a25ea6"
+        },
+        {
+          "path": "record/indexcache.go",
+          "action": "setMethod",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:8ea07fc52bbc260836983438ef08ad02746b86a1028c8b1a51b60eeb7b83cc2b",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "relPath",
+            "receiver": "IndexCache"
+          },
+          "kwargs": {
+            "code": "func (c *IndexCache) relPath(path string) (string, bool) {\n\tabs, err := filepath.Abs(path)\n\tif err != nil {\n\t\treturn \"\", false\n\t}\n\trel, err := filepath.Rel(c.root, abs)\n\tif err != nil {\n\t\treturn \"\", false\n\t}\n\tif rel == \"..\" || strings.HasPrefix(rel, \"..\"+string(filepath.Separator)) {\n\t\treturn \"\", false\n\t}\n\treturn filepath.ToSlash(rel), true\n}",
+            "file": "record/indexcache.go",
+            "name": "relPath",
+            "receiver": "IndexCache"
+          },
+          "kwargs_hash": "sha256:353cf30bcaa96a1ba11ad4d5b33ea7d0842e212d758b5b8b2efdb88ccfcf0fa8",
+          "body": "sha256:df046c42ce5db1f531ac23d13a7c3d8e24f297bdbb98ab1c709bbe1e95dec4a8"
+        }
+      ]
+    }
+  ]
+}

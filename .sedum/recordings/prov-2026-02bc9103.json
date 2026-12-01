@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-02bc9103",
+      "gen": "sha256:c889ee455108bdb529c3b7d6a2f1489e6cad61f3b50011d773aa5c55f8640ebd",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "record/indexcache.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "indexcache",
+            "pkg": "record"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func writeIndexFile(path string, idx *indexFile) error {\n\tdir := filepath.Dir(path)\n\tif err := os.MkdirAll(dir, 0o755); err != nil {\n\t\treturn err\n\t}\n\tvar buf bytes.Buffer\n\tif err := gob.NewEncoder(\u0026buf).Encode(idx); err != nil {\n\t\treturn err\n\t}\n\ttmp, err := os.CreateTemp(dir, \".idx-*.tmp\")\n\tif err != nil {\n\t\treturn err\n\t}\n\ttmpName := tmp.Name()\n\tif _, err := tmp.Write(buf.Bytes()); err != nil {\n\t\ttmp.Close()\n\t\tos.Remove(tmpName)\n\t\treturn err\n\t}\n\tif err := tmp.Close(); err != nil {\n\t\tos.Remove(tmpName)\n\t\treturn err\n\t}\n\tif err := os.Rename(tmpName, path); err != nil {\n\t\tos.Remove(tmpName)\n\t\treturn err\n\t}\n\treturn nil\n}",
+                "file": "record/indexcache.go",
+                "name": "writeIndexFile"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "record/indexcache.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "writeIndexFile"
+          },
+          "kwargs": {
+            "code": "func writeIndexFile(path string, idx *indexFile) error {\n\tdir := filepath.Dir(path)\n\tif err := os.MkdirAll(dir, 0o755); err != nil {\n\t\treturn err\n\t}\n\tvar buf bytes.Buffer\n\tif err := gob.NewEncoder(\u0026buf).Encode(idx); err != nil {\n\t\treturn err\n\t}\n\ttmp, err := os.CreateTemp(dir, \".idx-*.tmp\")\n\tif err != nil {\n\t\treturn err\n\t}\n\ttmpName := tmp.Name()\n\tif _, err := tmp.Write(buf.Bytes()); err != nil {\n\t\ttmp.Close()\n\t\tos.Remove(tmpName)\n\t\treturn err\n\t}\n\tif err := tmp.Close(); err != nil {\n\t\tos.Remove(tmpName)\n\t\treturn err\n\t}\n\tif err := os.Rename(tmpName, path); err != nil {\n\t\tos.Remove(tmpName)\n\t\treturn err\n\t}\n\treturn nil\n}",
+            "file": "record/indexcache.go",
+            "name": "writeIndexFile"
+          },
+          "kwargs_hash": "sha256:088eea82de02960c3a1c1f805495e8794b403f36428e5ae1409300f32af4d5b0",
+          "body": "sha256:e7b3a3a3e0cf22cf6f44f3707539fb28b3aa0ae4bccd0ff29db5f9f07348e5f1"
+        }
+      ]
+    }
+  ]
+}

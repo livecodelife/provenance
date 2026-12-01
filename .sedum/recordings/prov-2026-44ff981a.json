@@ -1,0 +1,89 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-44ff981a",
+      "gen": "sha256:0c0938de93b34eea7d61584af04e0831a627212ca44210dc1f96a59488e57cb2",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "record/indexcache.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "indexcache",
+            "pkg": "record"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setVar",
+              "kwargs": {
+                "code": "var indexCaches = map[string]*IndexCache{}",
+                "file": "record/indexcache.go",
+                "name": "indexCaches"
+              }
+            },
+            {
+              "action": "setVar",
+              "kwargs": {
+                "code": "var indexCachesMu sync.Mutex",
+                "file": "record/indexcache.go",
+                "name": "indexCachesMu"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "record/indexcache.go",
+          "action": "setVar",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:c7b9d9ac1655e8211b8b2ca8c49cf34b8d510d8d823d4f5eb60ec7e1018aa2eb",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "indexCaches"
+          },
+          "kwargs": {
+            "code": "var indexCaches = map[string]*IndexCache{}",
+            "file": "record/indexcache.go",
+            "name": "indexCaches"
+          },
+          "kwargs_hash": "sha256:c0ac3650c28f71709e054ba889f1a2192a23ad4e04582b243c60b0a49b2d5fc7",
+          "body": "sha256:db632e547477efc6e277afbe3d3f192219afb7b40944523eda534d0feab96c4b"
+        },
+        {
+          "path": "record/indexcache.go",
+          "action": "setVar",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:c7b9d9ac1655e8211b8b2ca8c49cf34b8d510d8d823d4f5eb60ec7e1018aa2eb",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "indexCachesMu"
+          },
+          "kwargs": {
+            "code": "var indexCachesMu sync.Mutex",
+            "file": "record/indexcache.go",
+            "name": "indexCachesMu"
+          },
+          "kwargs_hash": "sha256:258d495bb94af1b7de454afe5f5cf844d9de1f7b6ad2ebc713d09ae3bce582b4",
+          "body": "sha256:af270b7252cf21d184023c0013b0227028889ddcb10711c7a81eb06a9323a100"
+        }
+      ]
+    }
+  ]
+}

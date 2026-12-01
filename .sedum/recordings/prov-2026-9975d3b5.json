@@ -1,0 +1,66 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-9975d3b5",
+      "gen": "sha256:fb3dc4fd0eaef09d430ee55556b921bfa639a0ba4de3c08c6ec47e44ce24d490",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "record/indexcache.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "indexcache",
+            "pkg": "record"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setMethod",
+              "kwargs": {
+                "code": "func (c *IndexCache) storeValue(key string, value any) bool {\n\tif c == nil {\n\t\treturn false\n\t}\n\tdata, ok := encodeStable(value)\n\tif !ok {\n\t\treturn false\n\t}\n\tc.mu.Lock()\n\tdefer c.mu.Unlock()\n\tc.idx.Values[key] = data\n\tc.used[key] = true\n\tc.dirty = true\n\treturn true\n}",
+                "file": "record/indexcache.go",
+                "name": "storeValue",
+                "receiver": "IndexCache"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "record/indexcache.go",
+          "action": "setMethod",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:8ea07fc52bbc260836983438ef08ad02746b86a1028c8b1a51b60eeb7b83cc2b",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "storeValue",
+            "receiver": "IndexCache"
+          },
+          "kwargs": {
+            "code": "func (c *IndexCache) storeValue(key string, value any) bool {\n\tif c == nil {\n\t\treturn false\n\t}\n\tdata, ok := encodeStable(value)\n\tif !ok {\n\t\treturn false\n\t}\n\tc.mu.Lock()\n\tdefer c.mu.Unlock()\n\tc.idx.Values[key] = data\n\tc.used[key] = true\n\tc.dirty = true\n\treturn true\n}",
+            "file": "record/indexcache.go",
+            "name": "storeValue",
+            "receiver": "IndexCache"
+          },
+          "kwargs_hash": "sha256:79d1dcc17d82965e5d6c16cbd4e997b7412c2ab9d34df7434503c70389398ac9",
+          "body": "sha256:4ca6a85eaa975fa07a002e50c3a115b4515cb66e6d0838655fbdbc5fae5a276a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-183122cb",
+      "gen": "sha256:84a1c08460900040303ce16925f9471f2077dd5263debc6cd288ec08cd1c12e6",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "check_sparse_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/check_sparse_run.go",
+                "path": "github.com/livecodelife/provenance/scope"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func stagedScopeFiles(r *repo, ids []string, indexed map[string]bool) ([]string, error) {\n\tprefix, err := r.git(\"rev-parse\", \"--show-prefix\")\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tvar out []string\n\tadd := func(p string) {\n\t\tclean := path.Clean(p)\n\t\tif clean == \"..\" || strings.HasPrefix(clean, \"../\") {\n\t\t\tif ext := stagedExternalFile(r, prefix, p); ext != \"\" {\n\t\t\t\tout = append(out, ext)\n\t\t\t}\n\t\t\treturn\n\t\t}\n\t\tif indexed[p] {\n\t\t\tout = append(out, p)\n\t\t}\n\t}\n\tfor _, id := range ids {\n\t\trec, found := stagedRecord(r, id)\n\t\tif !found {\n\t\t\tcontinue\n\t\t}\n\t\tentries := append(append([]string{}, rec.AffectedScope...), rec.ForbiddenScope...)\n\t\tfor _, s := range entries {\n\t\t\tif scope.IsPattern(s) {\n\t\t\t\tfor key, keep := range indexed {\n\t\t\t\t\tif !keep {\n\t\t\t\t\t\tcontinue\n\t\t\t\t\t}\n\t\t\t\t\tm, merr := scope.Match(key, s)\n\t\t\t\t\tif merr != nil {\n\t\t\t\t\t\treturn nil, merr\n\t\t\t\t\t}\n\t\t\t\t\tif m {\n\t\t\t\t\t\tout = append(out, key)\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tadd(s)\n\t\t\t}\n\t\t}\n\t\tfor _, sp := range rec.AssociatedSpecs {\n\t\t\tadd(sp.Path)\n\t\t}\n\t}\n\treturn out, nil\n}",
+                "file": "cmd/provenance/check_sparse_run.go",
+                "name": "stagedScopeFiles"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "path": "github.com/livecodelife/provenance/scope"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "path": "github.com/livecodelife/provenance/scope"
+          },
+          "kwargs_hash": "sha256:60812024426a1dd2b7f1be59158b7b06b56a1157d02dc1e8b1c154dabe807a0e",
+          "body": "sha256:4ec0116f2b0d829a4ed0e1f2a40f17d465f6f981c35c8fd5427721c94a450e53"
+        },
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedScopeFiles"
+          },
+          "kwargs": {
+            "code": "func stagedScopeFiles(r *repo, ids []string, indexed map[string]bool) ([]string, error) {\n\tprefix, err := r.git(\"rev-parse\", \"--show-prefix\")\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tvar out []string\n\tadd := func(p string) {\n\t\tclean := path.Clean(p)\n\t\tif clean == \"..\" || strings.HasPrefix(clean, \"../\") {\n\t\t\tif ext := stagedExternalFile(r, prefix, p); ext != \"\" {\n\t\t\t\tout = append(out, ext)\n\t\t\t}\n\t\t\treturn\n\t\t}\n\t\tif indexed[p] {\n\t\t\tout = append(out, p)\n\t\t}\n\t}\n\tfor _, id := range ids {\n\t\trec, found := stagedRecord(r, id)\n\t\tif !found {\n\t\t\tcontinue\n\t\t}\n\t\tentries := append(append([]string{}, rec.AffectedScope...), rec.ForbiddenScope...)\n\t\tfor _, s := range entries {\n\t\t\tif scope.IsPattern(s) {\n\t\t\t\tfor key, keep := range indexed {\n\t\t\t\t\tif !keep {\n\t\t\t\t\t\tcontinue\n\t\t\t\t\t}\n\t\t\t\t\tm, merr := scope.Match(key, s)\n\t\t\t\t\tif merr != nil {\n\t\t\t\t\t\treturn nil, merr\n\t\t\t\t\t}\n\t\t\t\t\tif m {\n\t\t\t\t\t\tout = append(out, key)\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tadd(s)\n\t\t\t}\n\t\t}\n\t\tfor _, sp := range rec.AssociatedSpecs {\n\t\t\tadd(sp.Path)\n\t\t}\n\t}\n\treturn out, nil\n}",
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedScopeFiles"
+          },
+          "kwargs_hash": "sha256:89eaa71f3fcf34e09312f431f3ac6772a8cd55dc8be89fb59fda8eff89ef4e1c",
+          "body": "sha256:80f7ed46260fcbf56a337a14760e1e33e43e57a6dfe0b48eddc9aaa6663a8b5f"
+        }
+      ]
+    }
+  ]
+}

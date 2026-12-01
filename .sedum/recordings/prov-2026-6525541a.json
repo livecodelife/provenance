@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-6525541a",
+      "gen": "sha256:7ea940887b75f8473c9cb54b034cab5d9701889519d18fe2fda52efb7776a0ce",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "record/indexcache.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "indexcache",
+            "pkg": "record"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setType",
+              "kwargs": {
+                "code": "type indexFile struct {\n\tFormat int\n\tPaths  map[string]pathEntry\n\tValues map[string][]byte\n}",
+                "file": "record/indexcache.go",
+                "name": "indexFile"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "record/indexcache.go",
+          "action": "setType",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:ebb283283a745fdc09f0294b6e79bd879a830829cb964550ec6b4432fee5bb72",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "indexFile"
+          },
+          "kwargs": {
+            "code": "type indexFile struct {\n\tFormat int\n\tPaths  map[string]pathEntry\n\tValues map[string][]byte\n}",
+            "file": "record/indexcache.go",
+            "name": "indexFile"
+          },
+          "kwargs_hash": "sha256:fb174fc7ac0b310bd68ae3e4019a503c7cb034439ec71e9c5dc0b42b69add6b8",
+          "body": "sha256:70c471225fc8ea40b2e44480633932812034c355e5969d42c9952dc827eafa5a"
+        }
+      ]
+    }
+  ]
+}

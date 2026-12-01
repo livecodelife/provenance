@@ -1,0 +1,66 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-a0cc2c64",
+      "gen": "sha256:7a6140eef239ceffbaf7dacc53e3ae89a23015242e87b6b61c47bc8fc95e37e5",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "record/indexcache.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "indexcache",
+            "pkg": "record"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setMethod",
+              "kwargs": {
+                "code": "func (c *IndexCache) setPath(path string, mtime int64, size int64, content string) {\n\tif c.path == \"\" {\n\t\treturn\n\t}\n\tif !time.Now().After(time.Unix(0, mtime).Add(settleAge)) {\n\t\treturn\n\t}\n\te := pathEntry{MTime: mtime, Size: size, Key: content}\n\tc.mu.Lock()\n\tdefer c.mu.Unlock()\n\told, ok := c.idx.Paths[path]\n\tif !ok || old != e {\n\t\tc.dirty = true\n\t}\n\tc.idx.Paths[path] = e\n}",
+                "file": "record/indexcache.go",
+                "name": "setPath",
+                "receiver": "IndexCache"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "record/indexcache.go",
+          "action": "setMethod",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:8ea07fc52bbc260836983438ef08ad02746b86a1028c8b1a51b60eeb7b83cc2b",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "setPath",
+            "receiver": "IndexCache"
+          },
+          "kwargs": {
+            "code": "func (c *IndexCache) setPath(path string, mtime int64, size int64, content string) {\n\tif c.path == \"\" {\n\t\treturn\n\t}\n\tif !time.Now().After(time.Unix(0, mtime).Add(settleAge)) {\n\t\treturn\n\t}\n\te := pathEntry{MTime: mtime, Size: size, Key: content}\n\tc.mu.Lock()\n\tdefer c.mu.Unlock()\n\told, ok := c.idx.Paths[path]\n\tif !ok || old != e {\n\t\tc.dirty = true\n\t}\n\tc.idx.Paths[path] = e\n}",
+            "file": "record/indexcache.go",
+            "name": "setPath",
+            "receiver": "IndexCache"
+          },
+          "kwargs_hash": "sha256:eaf67a866d5eec287ca478308dbfad0e3e3c692b930c24fcccd35793d7980b5b",
+          "body": "sha256:055f88fb91b9efa65caf9dd60ae050b5389192785a0e59b8caa0db829ddfb131"
+        }
+      ]
+    }
+  ]
+}

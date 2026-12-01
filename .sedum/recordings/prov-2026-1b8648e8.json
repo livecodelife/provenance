@@ -1,0 +1,135 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-1b8648e8",
+      "gen": "sha256:ee44481db9fd8a34279519e3101498927ff1f7845dc440a71240b0d1a4429090",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "check_sparse_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/check_sparse_run.go",
+                "path": "errors"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/check_sparse_run.go",
+                "path": "os/exec"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/check_sparse_run.go",
+                "path": "strings"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func stagedGrepIDs(r *repo, args []string) ([]string, error) {\n\tgrepArgs := append([]string{\"grep\", \"--cached\", \"-l\"}, args...)\n\tgrepArgs = append(grepArgs, \"--\", r.Config.Dir)\n\tout, err := r.git(grepArgs...)\n\tif err != nil {\n\t\tvar exitErr *exec.ExitError\n\t\tif errors.As(err, \u0026exitErr) \u0026\u0026 exitErr.ExitCode() == 1 {\n\t\t\treturn []string{}, nil\n\t\t}\n\t\treturn nil, err\n\t}\n\tvar ids []string\n\tfor _, line := range strings.Split(out, \"\\n\") {\n\t\tid := recordFileID(r, line)\n\t\tif id == \"\" {\n\t\t\tcontinue\n\t\t}\n\t\tids = append(ids, id)\n\t}\n\treturn ids, nil\n}",
+                "file": "cmd/provenance/check_sparse_run.go",
+                "name": "stagedGrepIDs"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "path": "errors"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "path": "errors"
+          },
+          "kwargs_hash": "sha256:366bf9916b151e8701912e6a1493fb5c323b0832a77f8cf12f0be720a83e2d1c",
+          "body": "sha256:2b718237ba0a56467c8fd494cc131e942ef410e6228c03b644d70476c71862dc"
+        },
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "path": "os/exec"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "path": "os/exec"
+          },
+          "kwargs_hash": "sha256:920362640dd78e62731bb6222a501260194d5a305900a1f63615e1b77179f1a6",
+          "body": "sha256:5970e9ca793f55e2beb08de623e98bdbc0ced178860fedd953eef7e15026ee19"
+        },
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "path": "strings"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "path": "strings"
+          },
+          "kwargs_hash": "sha256:c092a5a4d60e63967b3e3ecfca4b992a2c84adecc2cdfd9b3ebff95b922a447c",
+          "body": "sha256:a9af3c0bc4bf9342df9d7e89a324523fdba7941a9ca4190270e68ff3c4a25ea6"
+        },
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedGrepIDs"
+          },
+          "kwargs": {
+            "code": "func stagedGrepIDs(r *repo, args []string) ([]string, error) {\n\tgrepArgs := append([]string{\"grep\", \"--cached\", \"-l\"}, args...)\n\tgrepArgs = append(grepArgs, \"--\", r.Config.Dir)\n\tout, err := r.git(grepArgs...)\n\tif err != nil {\n\t\tvar exitErr *exec.ExitError\n\t\tif errors.As(err, \u0026exitErr) \u0026\u0026 exitErr.ExitCode() == 1 {\n\t\t\treturn []string{}, nil\n\t\t}\n\t\treturn nil, err\n\t}\n\tvar ids []string\n\tfor _, line := range strings.Split(out, \"\\n\") {\n\t\tid := recordFileID(r, line)\n\t\tif id == \"\" {\n\t\t\tcontinue\n\t\t}\n\t\tids = append(ids, id)\n\t}\n\treturn ids, nil\n}",
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedGrepIDs"
+          },
+          "kwargs_hash": "sha256:c193087c5d777007250fe0f204028bb6538f18c38178b62a02a693e45f04243d",
+          "body": "sha256:77485e4da991b6ca50a87ffcee033c642abab2c85bd158ca90daa057a3ad8a43"
+        }
+      ]
+    }
+  ]
+}

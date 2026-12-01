@@ -1,0 +1,87 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-883ae043",
+      "gen": "sha256:2b4743c3f985e03ea86f2f284d971921d38c5d1fa0017e08085241e10d52ed9c",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "record/indexcache.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "indexcache",
+            "pkg": "record"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "record/indexcache.go",
+                "path": "fmt"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func parseFile(path string, data []byte, isSnapshot bool) (any, error) {\n\tif isSnapshot {\n\t\ts, err := UnmarshalSnapshot(data)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\treturn s, nil\n\t}\n\tdoc, err := Parse(data)\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"%s: %w\", path, err)\n\t}\n\treturn doc.Record(), nil\n}",
+                "file": "record/indexcache.go",
+                "name": "parseFile"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "record/indexcache.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "record/indexcache.go",
+            "path": "fmt"
+          },
+          "kwargs": {
+            "file": "record/indexcache.go",
+            "path": "fmt"
+          },
+          "kwargs_hash": "sha256:79e8f18d64bb9fb042709c7858cf8917c1f68f1c5a2a9295694e7c3ec91d0aee",
+          "body": "sha256:bcbac51883cbf8064e9196b371cb880cee429866652447ad557533d817857609"
+        },
+        {
+          "path": "record/indexcache.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "parseFile"
+          },
+          "kwargs": {
+            "code": "func parseFile(path string, data []byte, isSnapshot bool) (any, error) {\n\tif isSnapshot {\n\t\ts, err := UnmarshalSnapshot(data)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\treturn s, nil\n\t}\n\tdoc, err := Parse(data)\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"%s: %w\", path, err)\n\t}\n\treturn doc.Record(), nil\n}",
+            "file": "record/indexcache.go",
+            "name": "parseFile"
+          },
+          "kwargs_hash": "sha256:d78d3cb8a7b83e4703e9daf1ca7371e9c5091fb8f69a324f26bf056d75d46228",
+          "body": "sha256:c292690fd2697fd61912cefeb47ce7e453bb9ec994c3053683ea757ea14a6aab"
+        }
+      ]
+    }
+  ]
+}

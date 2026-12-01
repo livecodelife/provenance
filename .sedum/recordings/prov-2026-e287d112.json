@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-e287d112",
+      "gen": "sha256:2dad68814ae53b8b6b1fe8dadd350f7f1ddad21893e11b02a7bf884c9cbb2683",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "check_sparse_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func stagedSparseFiles(r *repo, needed []string, staged []string) ([]string, error) {\n\tindexed, err := stagedIndexFiles(r)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tseen := make(map[string]bool, len(needed)+len(staged))\n\tvar out []string\n\tadd := func(p string) {\n\t\tif !seen[p] {\n\t\t\tseen[p] = true\n\t\t\tout = append(out, p)\n\t\t}\n\t}\n\tfor _, p := range needed {\n\t\tadd(p)\n\t}\n\tfor _, p := range staged {\n\t\tif indexed[p] {\n\t\t\tadd(p)\n\t\t}\n\t}\n\tsort.Strings(out)\n\treturn out, nil\n}",
+                "file": "cmd/provenance/check_sparse_run.go",
+                "name": "stagedSparseFiles"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedSparseFiles"
+          },
+          "kwargs": {
+            "code": "func stagedSparseFiles(r *repo, needed []string, staged []string) ([]string, error) {\n\tindexed, err := stagedIndexFiles(r)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tseen := make(map[string]bool, len(needed)+len(staged))\n\tvar out []string\n\tadd := func(p string) {\n\t\tif !seen[p] {\n\t\t\tseen[p] = true\n\t\t\tout = append(out, p)\n\t\t}\n\t}\n\tfor _, p := range needed {\n\t\tadd(p)\n\t}\n\tfor _, p := range staged {\n\t\tif indexed[p] {\n\t\t\tadd(p)\n\t\t}\n\t}\n\tsort.Strings(out)\n\treturn out, nil\n}",
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedSparseFiles"
+          },
+          "kwargs_hash": "sha256:ed19b055dfbf4bf9f18321d3622e9d16c2a27331edd8cb916a7485754ab57dd2",
+          "body": "sha256:754b669a4c18f3a0c4b36be48d729b0b41a2f8e9e56ee8ae3667ec2266b7421e"
+        }
+      ]
+    }
+  ]
+}

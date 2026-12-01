@@ -1,0 +1,159 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-f379970e",
+      "gen": "sha256:4de28e7998357b81fbbf6d05211a5d5b3b0af710b856673fda0a65886f4ae835",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "record/indexcache.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "indexcache",
+            "pkg": "record"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "record/indexcache.go",
+                "path": "os"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "record/indexcache.go",
+                "path": "path/filepath"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "record/indexcache.go",
+                "path": "crypto/sha256"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "record/indexcache.go",
+                "path": "encoding/hex"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func indexCachePath(root string) (string, bool) {\n\tif os.Getenv(\"PROVENANCE_NO_CACHE\") != \"\" {\n\t\treturn \"\", false\n\t}\n\tabs, err := filepath.Abs(root)\n\tif err != nil {\n\t\treturn \"\", false\n\t}\n\tdir := os.Getenv(\"PROVENANCE_CACHE_DIR\")\n\tif dir == \"\" {\n\t\tbase, err := os.UserCacheDir()\n\t\tif err != nil {\n\t\t\treturn \"\", false\n\t\t}\n\t\tdir = filepath.Join(base, \"provenance\")\n\t}\n\tsum := sha256.Sum256([]byte(abs))\n\tname := hex.EncodeToString(sum[:])[:16] + \".idx\"\n\treturn filepath.Join(dir, name), true\n}",
+                "file": "record/indexcache.go",
+                "name": "indexCachePath"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "record/indexcache.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "record/indexcache.go",
+            "path": "crypto/sha256"
+          },
+          "kwargs": {
+            "file": "record/indexcache.go",
+            "path": "crypto/sha256"
+          },
+          "kwargs_hash": "sha256:d3abe0f6144021c7409753cb08fc77f05edcdae5f0d353d83d006066dfb363c8",
+          "body": "sha256:449ec1ed24bf227b1713290d01a3cedc4fc91ebc26ceac7be6fe2ad3eedd60a1"
+        },
+        {
+          "path": "record/indexcache.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "record/indexcache.go",
+            "path": "encoding/hex"
+          },
+          "kwargs": {
+            "file": "record/indexcache.go",
+            "path": "encoding/hex"
+          },
+          "kwargs_hash": "sha256:d9194898a47838907fcc874e2a81c77150bc14a6f7a1688c5fa1e10fe8d86ddb",
+          "body": "sha256:5b4bad0c96848696f832da102bacefeeafa1eec6d331d5241ac31b3f4b803432"
+        },
+        {
+          "path": "record/indexcache.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "record/indexcache.go",
+            "path": "os"
+          },
+          "kwargs": {
+            "file": "record/indexcache.go",
+            "path": "os"
+          },
+          "kwargs_hash": "sha256:c1d2d64bd6ee6181e959952c3986e6f472b8fd741ebc0fd7076383839a3c089f",
+          "body": "sha256:7c6e309eb2575d4aa451ec2ab83161d13e9ae03bbca3a4d2ecf30ce12adf0905"
+        },
+        {
+          "path": "record/indexcache.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "record/indexcache.go",
+            "path": "path/filepath"
+          },
+          "kwargs": {
+            "file": "record/indexcache.go",
+            "path": "path/filepath"
+          },
+          "kwargs_hash": "sha256:1b0778545e931519a87745d439c0b34af081983bb035903c02e7865cc4b885c8",
+          "body": "sha256:a6d196b558491e646be93f56a321f339068c64c76aa9d49bb18046e7f9c777a1"
+        },
+        {
+          "path": "record/indexcache.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "indexCachePath"
+          },
+          "kwargs": {
+            "code": "func indexCachePath(root string) (string, bool) {\n\tif os.Getenv(\"PROVENANCE_NO_CACHE\") != \"\" {\n\t\treturn \"\", false\n\t}\n\tabs, err := filepath.Abs(root)\n\tif err != nil {\n\t\treturn \"\", false\n\t}\n\tdir := os.Getenv(\"PROVENANCE_CACHE_DIR\")\n\tif dir == \"\" {\n\t\tbase, err := os.UserCacheDir()\n\t\tif err != nil {\n\t\t\treturn \"\", false\n\t\t}\n\t\tdir = filepath.Join(base, \"provenance\")\n\t}\n\tsum := sha256.Sum256([]byte(abs))\n\tname := hex.EncodeToString(sum[:])[:16] + \".idx\"\n\treturn filepath.Join(dir, name), true\n}",
+            "file": "record/indexcache.go",
+            "name": "indexCachePath"
+          },
+          "kwargs_hash": "sha256:a7c30b5311a5eeae5cbefc01ce83879bbc05dc90948b9c889b291c82f914f085",
+          "body": "sha256:49542806ca4099b621072065e2bcd77494e56bd45352bedc74a0bb957b9f9bb5"
+        }
+      ]
+    }
+  ]
+}

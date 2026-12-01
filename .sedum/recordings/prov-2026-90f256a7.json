@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-90f256a7",
+      "gen": "sha256:b9a7f775c82a04b3719eb90669dd764bd47eaa4452813c58f234afd96d16f3b7",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "record/indexcache.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "indexcache",
+            "pkg": "record"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func contentKey(data []byte, snapshot bool) string {\n\tsum := sha256.Sum256(data)\n\tletter := \"r\"\n\tif snapshot {\n\t\tletter = \"s\"\n\t}\n\treturn letter + \":\" + hex.EncodeToString(sum[:])\n}",
+                "file": "record/indexcache.go",
+                "name": "contentKey"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "record/indexcache.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "contentKey"
+          },
+          "kwargs": {
+            "code": "func contentKey(data []byte, snapshot bool) string {\n\tsum := sha256.Sum256(data)\n\tletter := \"r\"\n\tif snapshot {\n\t\tletter = \"s\"\n\t}\n\treturn letter + \":\" + hex.EncodeToString(sum[:])\n}",
+            "file": "record/indexcache.go",
+            "name": "contentKey"
+          },
+          "kwargs_hash": "sha256:76cb31f9775d9ea8ad3a357ad4e6aabf74fe75263a2a4b1dfd2d6ae547c8bdc9",
+          "body": "sha256:8e18ed376036de54b89f20341a3838c37d3467bd071892200f1022eb15f5c622"
+        }
+      ]
+    }
+  ]
+}

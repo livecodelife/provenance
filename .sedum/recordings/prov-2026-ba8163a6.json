@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-ba8163a6",
+      "gen": "sha256:08e88cc427326ba7bdd439305887af0cb1fd5120f5d7825d43ddcf967a36c998",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "check_sparse_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func stagedIndexFiles(r *repo) (map[string]bool, error) {\n\tout, err := r.git(\"ls-files\", \"-z\", \"--cached\")\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tfiles := make(map[string]bool)\n\tfor _, p := range strings.Split(out, \"\\x00\") {\n\t\tif p == \"\" {\n\t\t\tcontinue\n\t\t}\n\t\tfiles[p] = true\n\t}\n\treturn files, nil\n}",
+                "file": "cmd/provenance/check_sparse_run.go",
+                "name": "stagedIndexFiles"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedIndexFiles"
+          },
+          "kwargs": {
+            "code": "func stagedIndexFiles(r *repo) (map[string]bool, error) {\n\tout, err := r.git(\"ls-files\", \"-z\", \"--cached\")\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tfiles := make(map[string]bool)\n\tfor _, p := range strings.Split(out, \"\\x00\") {\n\t\tif p == \"\" {\n\t\t\tcontinue\n\t\t}\n\t\tfiles[p] = true\n\t}\n\treturn files, nil\n}",
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedIndexFiles"
+          },
+          "kwargs_hash": "sha256:18f251065eb5d748d90dfb18b5835238a84505961b20e390295bef297f08dcf3",
+          "body": "sha256:e889dcf1a6d3555bb5ec533a5ec49b2995713cd7ea2587093970c32a6488e0d5"
+        }
+      ]
+    }
+  ]
+}

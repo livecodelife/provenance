@@ -1,0 +1,87 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-d20fa4bc",
+      "gen": "sha256:773ac58733e32207f57e17c8cb6f5446a7a31c43a1c5e89b6b260ee07086ff1d",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "check_sparse_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/check_sparse_run.go",
+                "path": "github.com/livecodelife/provenance/record"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func stagedRecord(r *repo, id string) (*record.Record, bool) {\n\tout, err := r.git(\"show\", \":./\"+r.Config.Dir+\"/\"+id+\".yml\")\n\tif err != nil {\n\t\treturn nil, false\n\t}\n\tdoc, err := record.Parse([]byte(out + \"\\n\"))\n\tif err != nil {\n\t\treturn nil, false\n\t}\n\treturn doc.Record(), true\n}",
+                "file": "cmd/provenance/check_sparse_run.go",
+                "name": "stagedRecord"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "path": "github.com/livecodelife/provenance/record"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "path": "github.com/livecodelife/provenance/record"
+          },
+          "kwargs_hash": "sha256:77e4f450c7e1c269f1e0095ce73b168611c50f4be70f77aa9496557d9a6bd545",
+          "body": "sha256:acbf8628061291d11aa39e9ea64ecc91095a117057cfe6f1958ef2c437fac003"
+        },
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedRecord"
+          },
+          "kwargs": {
+            "code": "func stagedRecord(r *repo, id string) (*record.Record, bool) {\n\tout, err := r.git(\"show\", \":./\"+r.Config.Dir+\"/\"+id+\".yml\")\n\tif err != nil {\n\t\treturn nil, false\n\t}\n\tdoc, err := record.Parse([]byte(out + \"\\n\"))\n\tif err != nil {\n\t\treturn nil, false\n\t}\n\treturn doc.Record(), true\n}",
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedRecord"
+          },
+          "kwargs_hash": "sha256:5c3977162e16c22b48702f018fe9403587b0efeef53473fe59e65b38bd945f6c",
+          "body": "sha256:8245862775c8cf0cad6351103c7ef62b866985de8c3b1c10104d945a5b18fca8"
+        }
+      ]
+    }
+  ]
+}

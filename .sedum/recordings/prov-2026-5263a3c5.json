@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-5263a3c5",
+      "gen": "sha256:ba1a945a4935b0264531e99ae156bb2c9efe72e6256d885b079eb2ba3fce18c9",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "check_sparse_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func stagedCheckout(r *repo, top, dest, prefix string, files []string) error {\n\tif len(files) == 0 {\n\t\treturn nil\n\t}\n\tconst chunkSize = 200\n\tfor start := 0; start \u003c len(files); start += chunkSize {\n\t\tend := start + chunkSize\n\t\tif end \u003e len(files) {\n\t\t\tend = len(files)\n\t\t}\n\t\targs := []string{\"-C\", top, \"checkout-index\", \"--prefix=\" + dest + \"/\", \"--\"}\n\t\tfor _, f := range files[start:end] {\n\t\t\targs = append(args, path.Clean(prefix+f))\n\t\t}\n\t\tif _, err := r.git(args...); err != nil {\n\t\t\treturn err\n\t\t}\n\t}\n\treturn nil\n}",
+                "file": "cmd/provenance/check_sparse_run.go",
+                "name": "stagedCheckout"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedCheckout"
+          },
+          "kwargs": {
+            "code": "func stagedCheckout(r *repo, top, dest, prefix string, files []string) error {\n\tif len(files) == 0 {\n\t\treturn nil\n\t}\n\tconst chunkSize = 200\n\tfor start := 0; start \u003c len(files); start += chunkSize {\n\t\tend := start + chunkSize\n\t\tif end \u003e len(files) {\n\t\t\tend = len(files)\n\t\t}\n\t\targs := []string{\"-C\", top, \"checkout-index\", \"--prefix=\" + dest + \"/\", \"--\"}\n\t\tfor _, f := range files[start:end] {\n\t\t\targs = append(args, path.Clean(prefix+f))\n\t\t}\n\t\tif _, err := r.git(args...); err != nil {\n\t\t\treturn err\n\t\t}\n\t}\n\treturn nil\n}",
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedCheckout"
+          },
+          "kwargs_hash": "sha256:40ca757cf46800f4ca0990c615910d591cc13fa55ccd7ef4f68dcfcd8fae1ff4",
+          "body": "sha256:e283c21ba9989957e6406a16b7d6236a949875915f24fa64f528216272fdde64"
+        }
+      ]
+    }
+  ]
+}

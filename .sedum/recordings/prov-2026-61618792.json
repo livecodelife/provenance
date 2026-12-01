@@ -1,0 +1,87 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-61618792",
+      "gen": "sha256:a2c93ab38f0ee28e01d9ce9739cde4f19fdefc8cc0a2f809c6a5952a1aad5305",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "check_sparse_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/check_sparse_run.go",
+                "path": "path"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func stagedExternalFile(r *repo, prefix, rel string) string {\n\tjoined := path.Join(prefix, rel)\n\tif joined == \"..\" || strings.HasPrefix(joined, \"../\") {\n\t\treturn \"\"\n\t}\n\tout, err := r.git(\"ls-files\", \"-z\", \"--cached\", \"--\", \":(top,literal)\"+joined)\n\tif err != nil || out == \"\" {\n\t\treturn \"\"\n\t}\n\tfirst, _, _ := strings.Cut(out, \"\\x00\")\n\treturn first\n}",
+                "file": "cmd/provenance/check_sparse_run.go",
+                "name": "stagedExternalFile"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "path": "path"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "path": "path"
+          },
+          "kwargs_hash": "sha256:a9be50448dcd22decccbec803309263ae869c94c077f7890fc08c5243814a21b",
+          "body": "sha256:c8c46e2b4136d27afcfddd73e765db239e056b6cba04d989689431e735645f13"
+        },
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedExternalFile"
+          },
+          "kwargs": {
+            "code": "func stagedExternalFile(r *repo, prefix, rel string) string {\n\tjoined := path.Join(prefix, rel)\n\tif joined == \"..\" || strings.HasPrefix(joined, \"../\") {\n\t\treturn \"\"\n\t}\n\tout, err := r.git(\"ls-files\", \"-z\", \"--cached\", \"--\", \":(top,literal)\"+joined)\n\tif err != nil || out == \"\" {\n\t\treturn \"\"\n\t}\n\tfirst, _, _ := strings.Cut(out, \"\\x00\")\n\treturn first\n}",
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedExternalFile"
+          },
+          "kwargs_hash": "sha256:3c2e37a86abb584f3ca7b30112ded2c8ee191b69747194889b2fa2ef7bd8cfc8",
+          "body": "sha256:2fbfbf639afca0eb29366c9a00a5c09a47e08e319b25110ec2f5de8b10957b6c"
+        }
+      ]
+    }
+  ]
+}
