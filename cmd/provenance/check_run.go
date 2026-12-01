@@ -21,11 +21,11 @@ import "fmt"
 import "strings"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-8a4ab260","gen":"sha256:4ea3dd0c5500acb4d3a1925785e24ea4ae4e5259fe245f3807b7bbc2f78b4d86","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/check_run.go","path":"github.com/livecodelife/provenance/lint"},"kwargs":"sha256:40fd44ebf11e33ee82f78ac85e0c08b4734c16aa57af4776a8728d7ca1875369","body":"sha256:9abff5a2d82dd8a4177704699227186fed48d7e0d093d2d2d5c565b09ff787d7"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-8a4ab260","gen":"sha256:a7dc5997876799228c9784085c7d65d3a338fbc1a0c47b317da66a8e506c0dc6","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/check_run.go","path":"github.com/livecodelife/provenance/lint"},"kwargs":"sha256:40fd44ebf11e33ee82f78ac85e0c08b4734c16aa57af4776a8728d7ca1875369","body":"sha256:9abff5a2d82dd8a4177704699227186fed48d7e0d093d2d2d5c565b09ff787d7"}
 import "github.com/livecodelife/provenance/lint"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-8a4ab260","gen":"sha256:4ea3dd0c5500acb4d3a1925785e24ea4ae4e5259fe245f3807b7bbc2f78b4d86","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/check_run.go","path":"github.com/livecodelife/provenance/scope"},"kwargs":"sha256:3e6627102947a22f3bfb35e2e327e2d1b27a3a12dc196a29243b0a535683506d","body":"sha256:4ec0116f2b0d829a4ed0e1f2a40f17d465f6f981c35c8fd5427721c94a450e53"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-8a4ab260","gen":"sha256:a7dc5997876799228c9784085c7d65d3a338fbc1a0c47b317da66a8e506c0dc6","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/check_run.go","path":"github.com/livecodelife/provenance/scope"},"kwargs":"sha256:3e6627102947a22f3bfb35e2e327e2d1b27a3a12dc196a29243b0a535683506d","body":"sha256:4ec0116f2b0d829a4ed0e1f2a40f17d465f6f981c35c8fd5427721c94a450e53"}
 import "github.com/livecodelife/provenance/scope"
 
 // /sedum:addImport
@@ -240,9 +240,9 @@ func runCheck(out io.Writer, cmd *cobra.Command, args []string) error {
 }
 
 // /sedum:setFunction
-// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-8a4ab260","gen":"sha256:4ea3dd0c5500acb4d3a1925785e24ea4ae4e5259fe245f3807b7bbc2f78b4d86","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/check_run.go","name":"checkChange"},"kwargs":"sha256:a2026e77fb279f34e09db295443960aad4aef5e167c3b1397e2e00d93461f627","body":"sha256:e85d303f36df0953e669e9ceee48a7de70ac4bf320537f16205beba80107220a"}
-func checkChange(r *repo, base, tree string, changed []string, message string) ([]violation, error) {
-	store := &record.FilesStore{Root: tree, Dir: r.Config.Dir, SpecRoot: tree}
+// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-8a4ab260","gen":"sha256:a7dc5997876799228c9784085c7d65d3a338fbc1a0c47b317da66a8e506c0dc6","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/check_run.go","name":"checkChange"},"kwargs":"sha256:e528d7ae22f824f27cb219bb8f1e18bbd0e9cfd51b8cdb3f6752d81e0770fd0b","body":"sha256:a0ee27d4f91a9c75b3cbf48b91d9da16f0b2743c1a200145ec4d3753c0a95cb9"}
+func checkChange(r *repo, base, tree string, changed []string, message string, manifestIDs ...map[string]bool) ([]violation, error) {
+	store := &record.FilesStore{Root: tree, CacheRoot: r.Root, Dir: r.Config.Dir, SpecRoot: tree}
 	shared, _ := loadShared(r)
 	enforcement := r.Config.Enforcement
 	if enforcement == "" {
@@ -295,6 +295,11 @@ func checkChange(r *repo, base, tree string, changed []string, message string) (
 		focus[id] = true
 	}
 
+	var manifest map[string]bool
+	if len(manifestIDs) > 0 {
+		manifest = manifestIDs[0]
+	}
+
 	res, err := lint.Lint(store, lint.Options{
 		Root:              tree,
 		Enforcement:       enforcement,
@@ -303,6 +308,7 @@ func checkChange(r *repo, base, tree string, changed []string, message string) (
 		Shared:            shared,
 		SharedRepos:       sharedNames(r),
 		Focus:             focus,
+		ManifestIDs:       manifest,
 		MaxBodyBytes:      r.Config.MaxRecordBytes,
 		GrowthWarnPercent: r.Config.RecordGrowthWarnPercent,
 	})
@@ -459,7 +465,7 @@ func printViolations(out io.Writer, violations []violation) {
 }
 
 // /sedum:setFunction
-// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-9ad86fdf","gen":"sha256:c474cc49e6baca3817c91d3f96b6ec26ddc66be203e1bf57bda97310c10b1b22","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/check_run.go","name":"checkStaged"},"kwargs":"sha256:4a0d9119f1f99af57e0a2a8bfe31df898de2282d9ee75d934f90006c0a56cd47","body":"sha256:13f92e7e65680ae3afb47b32e91c03f443bd1619a5c3e7b4988556c07da229b4"}
+// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-9ad86fdf","gen":"sha256:1f5e4b764cd19a7c16195411221eac21fdd31ae8c656cb4c04c61cd70e91fcbd","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/check_run.go","name":"checkStaged"},"kwargs":"sha256:f9548136242d6499478e8b9249c10f80d3abc460667a784d9fc1f847567faa04","body":"sha256:413b8494c5e0f78770e6e2bc72d009cbd5de016367ca09573d4d330eb0ed3a92"}
 func checkStaged(r *repo, message string) ([]violation, error) {
 	parents := pendingMergeParents(r)
 	if len(parents) == 2 {
@@ -473,6 +479,23 @@ func checkStaged(r *repo, message string) ([]violation, error) {
 	paths, err := stagedPaths(r)
 	if err != nil {
 		return nil, err
+	}
+
+	if ids, err := stagedRecordIDs(r, paths, message); err == nil {
+		if needed, err := stagedNeededFiles(r, ids); err == nil {
+			if sparseFiles, err := stagedSparseFiles(r, needed, paths); err == nil {
+				if sparsePath, cleanup, err := stagedSparseTree(r, sparseFiles); err == nil {
+					defer cleanup()
+					idSet := make(map[string]bool, len(ids))
+					for _, id := range ids {
+						idSet[id] = true
+					}
+					if vs, err := checkChange(r, "HEAD", sparsePath, paths, message, idSet); err == nil {
+						return vs, nil
+					}
+				}
+			}
+		}
 	}
 
 	treePath, cleanup, err := stagedTree(r)
