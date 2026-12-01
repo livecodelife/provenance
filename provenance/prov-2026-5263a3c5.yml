@@ -1,7 +1,7 @@
 id: prov-2026-5263a3c5
 title: stagedCheckout
 type: imprint
-status: open
+status: implemented
 version: 1
 reason: ""
 created_at: "2026-12-01"
@@ -29,7 +29,7 @@ forbidden_scope: []
 implements: prov-2026-409e803e
 implements_version: 14
 related: []
-sealed_at_sha: ""
+sealed_at_sha: b9d2b70e4f0bd3ccd5db0a21876acd0178a1d94e
 associated_specs:
   - path: cmd/provenance/check_sparse_test.go
     run_command: go test ./cmd/provenance -count=1 -run TestStagedCheckout
