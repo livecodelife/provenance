@@ -1,0 +1,63 @@
+id: prov-2026-4fca5d92
+version: 4
+content_hash: sha256:8492139ff0ee7e2fb80bdd256c264b2cc8396e09f489070b8c879d6671f122e9
+parent_hash: sha256:fbbfe0e928267087f6b5414e4a31994848e9d6250c2ebb1ec274c8bc6834d56a
+reason: Lint loads records through the store's optional read-only LoadRecord and flushes the parse cache when a run ends; the manifest restriction moves to its own blueprint
+author: calebcowen@gmail.com
+created_at: "2026-12-01T10:26:59Z"
+spec_hashes:
+  - sha256:2f55d2ef6883cb2a656d4b6f0cc92eaa503e3d4e0169660920cdb48ce353a9c3
+  - sha256:70aa3a58a757f167d2790db631631dd912ad8224f22310b43e8e81a5bca8de08
+content:
+  id: prov-2026-4fca5d92
+  title: 'lint library: compile scope patterns once, read snapshots once, focus lint on chosen records'
+  type: blueprint
+  created_at: "2026-11-21"
+  author: unknown@example.com
+  intent: |-
+    Linting a repository with many records repeats the same work: every rule recompiles the same scope patterns, re-reads and re-verifies the same version snapshots, and re-walks the file tree for each regex scope. The lint library does each of these once per run, and callers that care about only a few records can ask for just those.
+
+    A scope pattern is compiled once per process and reused. Each version snapshot is read, parsed and verified once per run however many rules ask for it, with reads prefetched in parallel. The file tree is listed once per run and regex scopes are matched against that list. lint.Options has an optional Focus, a set of record ids, and rules and cross-record checks run only for those records. A focused run loads every record and checks the manifest against every latest snapshot, so a problem anywhere fails it as a full run would, and its findings for the focused records equal a full run's findings filtered to them. When the store can load a record without its document, lint loads records through that method, and the results do not depend on it.
+  constraints:
+    - A scope pattern MUST be compiled at most once per process, and every later use of the same pattern text MUST reuse the compiled result
+    - A scope pattern that fails to compile MUST fail with the same error each time it is used, not only the first time
+    - Reuse of compiled patterns MUST be safe when several goroutines use the same pattern at once
+    - Each version snapshot MUST be read, parsed and verified at most once per lint run, however many rules ask for it
+    - Snapshot files MUST be read ahead of the rules, in parallel, through the files store
+    - Records MUST be loaded in parallel
+    - When reading a snapshot fails, every rule that asks for that snapshot MUST receive the same failure
+    - Findings MUST be appended in record id order regardless of the order in which parallel work finishes
+    - The file tree MUST be listed at most once per lint run
+    - A regex scope check MUST match against the single file listing and MUST give the same answer as walking the tree once per pattern
+    - lint.Options MUST have an optional Focus field holding a set of record ids
+    - When Focus is set, per-record rules MUST run only for records whose id is in the set
+    - When Focus is set, the cross-record checks for overlapping scope, locked scope, dead scope and ignored specs MUST run only for records whose id is in the set
+    - When Focus is set, the findings MUST equal a full run's findings filtered to the focused records, with identical messages, order, severity and counts
+    - When Focus is set, a run MUST succeed or fail exactly when the full run would for the focused records, with the same error on failure
+    - An id in Focus that matches no record MUST NOT cause an error and MUST produce no findings of its own
+    - When Focus is nil, per-record rules and cross-record checks run for every record
+    - A focused run loads every record
+    - An unreadable record anywhere fails a focused run with the same error as a full run
+    - A duplicate record id anywhere fails a focused run with the same error as a full run
+    - A focused run checks the manifest against every latest snapshot
+    - A snapshot that fails to verify anywhere fails a focused run with the same error as a full run
+    - Lint keeps no state between runs
+    - The results are the same whether the store answers record and snapshot reads from a persistent parse cache or by parsing the files
+    - When the store has a method LoadRecord(id string) (*record.Record, error), found by asserting the store to an interface at run time, Lint loads each record through it
+    - When the store has no such method, Lint loads each record through the store's Load method
+    - A record loaded through LoadRecord is the same record as one loaded through Load
+    - A record that fails to load through LoadRecord fails the run with the same error text as through Load
+    - Lint calls record.FlushIndexCaches (a function of package record, which Lint already imports as a value; no parameters, no result) once when the run ends
+    - Lint calls record.FlushIndexCaches whether the run succeeds or fails
+  affected_scope:
+    - lint/lint.go
+    - lint/perf.go
+    - lint/focus_test.go
+    - lint/bench_test.go
+    - scope/scope.go
+    - scope/compile_test.go
+    - lint/manifest_ids_test.go
+    - lint/loadrecord_test.go
+  associated_specs:
+    - path: lint/focus_test.go
+    - path: scope/compile_test.go
