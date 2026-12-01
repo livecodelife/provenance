@@ -1,0 +1,31 @@
+id: prov-2026-4165209f
+version: 1
+content_hash: sha256:af628de0c73d4126d287f06b0a6161ffdfab799389dbc3125e77f4047b0cd04f
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-01T13:44:09Z"
+spec_hashes:
+  - sha256:d65694586e1338ff359cf567bf5048a3fe4d6e9b9113bd1f440c92e6a2241784
+content:
+  id: prov-2026-4165209f
+  title: bodyRules
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: the bodyRules method runs the body size check and the body growth check on one record.
+  constraints:
+    - The method is named bodyRules and has a pointer receiver named l of type linter, a struct declared in lint/lint.go of package lint
+    - The method receives one argument, a pointer to a record.Record
+    - The method returns nothing
+    - The method computes the body size once with recordBodySize, a function of package lint that takes a pointer to a record.Record and returns an int
+    - The method calls the linter's bodyLimit method with the record and then the size; bodyLimit takes a pointer to a record.Record and an int and returns nothing
+    - The method then calls the linter's bodyGrowth method with the record and then the size; bodyGrowth takes a pointer to a record.Record and an int and returns nothing
+    - The method adds no imports; the record package is already imported in lint/size.go
+    - The method calls both checks for every record
+  affected_scope:
+    - lint/size.go
+  implements: prov-2026-db4064ab
+  implements_version: 1
+  associated_specs:
+    - path: lint/size_test.go
