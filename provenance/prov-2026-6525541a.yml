@@ -1,0 +1,30 @@
+id: prov-2026-6525541a
+title: indexFile type
+type: imprint
+status: draft
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The indexFile type is the stored form of a parse cache.
+constraints:
+  - The declaration adds no imports
+  - indexFile is an unexported struct type
+  - 'indexFile has a field Format of type int: the stored format number'
+  - 'indexFile has a field Paths of type map from string to pathEntry: the path entries, keyed by repository-relative path with forward slashes'
+  - 'indexFile has a field Values of type map from string to byte slice: the encoded parsed values, keyed by content key'
+  - indexFile has no other fields
+  - A value in Values is the encoding/json encoding of a Record value or of a Snapshot value, so empty and nil slices stay distinct
+affected_scope:
+  - record/indexcache.go
+forbidden_scope: []
+implements: prov-2026-5f281eb1
+implements_version: 1
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: record/indexcache_test.go
+    run_command: go test ./record -count=1 -race -run 'TestIndexCache|TestSharedIndexCache'
+associated_traces: []
+monitors: []
+tags: []

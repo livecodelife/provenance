@@ -1,0 +1,40 @@
+id: prov-2026-02bc9103
+title: writeIndexFile
+type: imprint
+status: draft
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The writeIndexFile function writes a cache file atomically.
+constraints:
+  - The function receives the cache file path as a string and a pointer to indexFile, in that order
+  - The function returns an error
+  - The function adds no imports; os, path/filepath, bytes and encoding/gob are imported once by other declarations in this file
+  - The function creates the cache file's directory, and its parents, with os.MkdirAll and permission 0o755
+  - The function returns the os.MkdirAll error when that fails
+  - The function encodes the indexFile with encoding/gob into a bytes.Buffer
+  - The function returns the encoding error when that fails
+  - The function creates a temporary file with os.CreateTemp in the directory of the cache file, with the name pattern .idx-*.tmp
+  - The temporary file has the permission os.CreateTemp gives, which is 0o600
+  - The function returns the os.CreateTemp error when that fails
+  - The function writes the encoded bytes to the temporary file
+  - When the write fails the function closes the temporary file, removes it and returns the write error
+  - The function closes the temporary file after writing
+  - When Close fails the function removes the temporary file and returns the Close error
+  - After a successful Close the function renames the temporary file over the cache file path with os.Rename
+  - When the rename fails the function removes the temporary file and returns the rename error
+  - The function returns nil after a successful rename
+affected_scope:
+  - record/indexcache.go
+forbidden_scope: []
+implements: prov-2026-5f281eb1
+implements_version: 1
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: record/indexcache_test.go
+    run_command: go test ./record -count=1 -race -run 'TestIndexCache|TestSharedIndexCache'
+associated_traces: []
+monitors: []
+tags: []

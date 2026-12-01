@@ -1,0 +1,29 @@
+id: prov-2026-90f256a7
+title: contentKey
+type: imprint
+status: draft
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The contentKey function computes the content key of a file's bytes.
+constraints:
+  - The function receives a byte slice and a boolean that is true for a snapshot and false for a record
+  - The function returns a string
+  - The function adds no imports; crypto/sha256 and encoding/hex are imported once by another declaration in this file
+  - The string starts with the letter s for a snapshot and the letter r for a record
+  - The letter is followed by a colon
+  - The colon is followed by the lowercase hexadecimal SHA-256 of the bytes
+affected_scope:
+  - record/indexcache.go
+forbidden_scope: []
+implements: prov-2026-5f281eb1
+implements_version: 1
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: record/indexcache_test.go
+    run_command: go test ./record -count=1 -race -run 'TestIndexCache|TestSharedIndexCache'
+associated_traces: []
+monitors: []
+tags: []

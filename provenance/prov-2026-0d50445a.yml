@@ -1,0 +1,43 @@
+id: prov-2026-0d50445a
+title: OpenIndexCache
+type: imprint
+status: draft
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The OpenIndexCache function opens the parse cache of a repository root.
+constraints:
+  - The function is exported and receives the repository root as a string
+  - The function returns a pointer to IndexCache
+  - The function never returns nil
+  - The function never returns an error
+  - The function adds no imports; path/filepath is imported once by another declaration in this file
+  - The function stores in the root field the root made absolute with filepath.Abs
+  - When filepath.Abs fails the function stores the root as given
+  - 'The function calls indexCachePath (parameter: the root string; returns the cache file path as a string and a boolean) with the stored root'
+  - When indexCachePath returns false the returned cache has an empty path field and an empty idx
+  - When indexCachePath returns true the function stores the path in the path field
+  - 'When indexCachePath returns true the function calls readIndexFile (parameter: the file path string; returns a pointer to indexFile and a boolean)'
+  - When readIndexFile returns true the idx field is the returned indexFile
+  - When readIndexFile returns false the idx field is an empty idx
+  - The used map starts empty and non-nil
+  - The dirty field starts false
+  - The function does not create any file or directory
+  - indexFormat is a constant declared in record/indexcache.go, package record
+  - An empty idx has its Format field set to indexFormat
+  - An empty idx has its Paths field set to an empty, non-nil map
+  - An empty idx has its Values field set to an empty, non-nil map
+affected_scope:
+  - record/indexcache.go
+forbidden_scope: []
+implements: prov-2026-5f281eb1
+implements_version: 1
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: record/indexcache_test.go
+    run_command: go test ./record -count=1 -race -run 'TestIndexCache|TestSharedIndexCache'
+associated_traces: []
+monitors: []
+tags: []

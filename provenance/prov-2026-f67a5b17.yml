@@ -1,0 +1,27 @@
+id: prov-2026-f67a5b17
+title: cache constants
+type: imprint
+status: draft
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The indexFormat and settleAge constants fix the stored format number and the age a file needs before its path key is trusted.
+constraints:
+  - 'The declaration owns one value import: the standard library time'
+  - indexFormat is an unexported constant of type int with the value 1
+  - settleAge is an unexported constant of type time.Duration equal to 2 seconds
+  - The declaration adds no other names
+affected_scope:
+  - record/indexcache.go
+forbidden_scope: []
+implements: prov-2026-5f281eb1
+implements_version: 1
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: record/indexcache_test.go
+    run_command: go test ./record -count=1 -race -run 'TestIndexCache|TestSharedIndexCache'
+associated_traces: []
+monitors: []
+tags: []
