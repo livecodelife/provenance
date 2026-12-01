@@ -1,0 +1,40 @@
+id: prov-2026-8e5bbfc2
+title: bodyLimit
+type: imprint
+status: open
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: the bodyLimit method reports a record whose body size is over the limit.
+constraints:
+  - The method is named bodyLimit and has a pointer receiver named l of type linter, a struct declared in lint/lint.go of package lint
+  - The method receives, in order, a pointer to a record.Record and the record's body size as an int
+  - The method returns nothing
+  - The limit is the int field MaxBodyBytes of the linter's opts field, a lint.Options value
+  - When MaxBodyBytes is 0 the limit is DefaultMaxBodyBytes, an integer constant of package lint
+  - When MaxBodyBytes is negative the method reports nothing
+  - The method reports nothing when the linter's remote field, a map from record id string to bool, is true for the record's ID
+  - The method reports nothing unless the size is strictly greater than the limit
+  - The severity is SeverityError when the record's Status is record.StatusDraft or record.StatusOpen
+  - The severity is SeverityWarning when the record's Status is record.StatusImplemented or record.StatusSuperseded
+  - The method reports nothing for a record of any other Status, including record.StatusDeprecated
+  - The method reports with the linter's add method, whose parameters are in order a rule id string, the record pointer, a field name string, a Severity, a printf-style format string and variadic format arguments, and which returns nothing
+  - The rule id is RuleBodySize, a string constant of package lint
+  - The field name is "body"
+  - The message is "Record <id> body is <size> bytes, over the limit of <limit> bytes. Split it into smaller records.", where <id> is the record's ID, <size> is the size and <limit> is the limit in force
+  - Severity, SeverityError and SeverityWarning are declared in lint/lint.go of package lint
+  - The method adds no imports; the record package is already imported in lint/size.go
+affected_scope:
+  - lint/size.go
+forbidden_scope: []
+implements: prov-2026-db4064ab
+implements_version: 1
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: lint/size_test.go
+    run_command: go test ./lint/ -count=1 -run TestBody
+associated_traces: []
+monitors: []
+tags: []
