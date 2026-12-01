@@ -1,7 +1,7 @@
 id: prov-2026-db4064ab
 title: A record body over the size limit should fail lint
 type: blueprint
-status: open
+status: implemented
 version: 1
 reason: ""
 created_at: "2026-12-01"
@@ -33,7 +33,7 @@ affected_scope:
   - cmd/provenance/sarif_run.go
 forbidden_scope: []
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 05072f05ace2bc66d284838e39d80d52df699cd9
 associated_specs:
   - path: lint/size_test.go
     run_command: go test ./lint/ -count=1 -run TestBody

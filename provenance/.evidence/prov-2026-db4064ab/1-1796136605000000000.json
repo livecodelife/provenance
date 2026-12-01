@@ -1,0 +1,13 @@
+{
+  "record_id": "prov-2026-db4064ab",
+  "version": 1,
+  "content_hash": "sha256:af0e6095154ed061924eaa85eb8fb2c7401d370018a459687cc9e23067df5b0f",
+  "spec_hashes": [
+    "sha256:d65694586e1338ff359cf567bf5048a3fe4d6e9b9113bd1f440c92e6a2241784",
+    "sha256:aa7ab86850060bf7a3def038be3b669de5c8f924b0966dd5749d3a71f134a005"
+  ],
+  "code_hash": "",
+  "passed": true,
+  "at": "2026-12-01T14:50:05Z",
+  "runner": "provenance complete"
+}
