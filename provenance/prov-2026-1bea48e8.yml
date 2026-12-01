@@ -1,0 +1,42 @@
+id: prov-2026-1bea48e8
+title: FilesStore Snapshot method
+type: imprint
+status: draft
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The Snapshot method of FilesStore reads the snapshot file through the parse cache.
+constraints:
+  - The method is exported and declared on the pointer receiver *FilesStore, defined in package record
+  - The method receives a record id as a string and a version as an int
+  - The method returns a pointer to Snapshot and an error, in that order
+  - The method adds no imports
+  - The method takes the cache root from the CacheRoot field, or from the Root field when CacheRoot is empty
+  - 'The method gets the cache with sharedIndexCache (defined in record/indexcache.go; parameter: the cache root as a string; returns a pointer to IndexCache)'
+  - 'The method reads the snapshot file at the join of the store''s versionsDir for the id and the file name found for the version, through the cache''s LoadSnapshot method (parameter: the file path as a string; returns a pointer to Snapshot and an error)'
+  - The method does not read the snapshot file bytes itself
+  - The snapshot returned for a file is equal to the snapshot an uncached read of the same file gives
+  - 'The version''s file name is the entry for the version in the map returned by the store''s snapshotFiles method (parameter: the record id as a string; returns a map from int version to string file name, and an error)'
+  - 'The directory of the snapshot files is the string the store''s versionsDir method returns (parameter: the record id as a string; returns the directory path as a string)'
+  - When LoadSnapshot fails the method returns an error whose text is the file name, a colon, a space and the LoadSnapshot error text
+  - That error wraps the LoadSnapshot error, so errors.Is and errors.As reach it
+  - Snapshot verifies the content hash of the snapshot it returns
+  - Snapshot checks that the returned snapshot's ID equals the requested id
+  - Snapshot checks that the returned snapshot's Version equals the requested version
+  - Snapshot checks that the returned snapshot's FileName method result equals the file name found for the version
+  - Those checks apply whether the snapshot came from the cache or from parsing the file
+affected_scope:
+  - record/store.go
+  - record/store_cache_test.go
+forbidden_scope: []
+implements: prov-2026-20c3360e
+implements_version: 14
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: record/store_cache_test.go
+    run_command: go test ./record -count=1 -run 'TestFilesStoreSnapshot|TestFilesStoreCacheRoot'
+associated_traces: []
+monitors: []
+tags: []
