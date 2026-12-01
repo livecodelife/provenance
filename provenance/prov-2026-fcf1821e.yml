@@ -2,8 +2,8 @@ id: prov-2026-fcf1821e
 title: stagedBaseFiles
 type: imprint
 status: open
-version: 1
-reason: ""
+version: 2
+reason: State where ConfigPath lives
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: The stagedBaseFiles function lists the config files and the version manifest that are in the git index.
@@ -14,6 +14,8 @@ constraints:
   - The candidates are the file name of the repo's ConfigPath (taken with filepath.Base, when ConfigPath is non-empty), .provenance.yml, .linespec.yml and the manifestPath constant (common_run.go, a string)
   - The function returns the distinct candidates whose path is a key of the map with the value true
   - The function returns the candidates in the order listed above
+  - ConfigPath is a string field of the repo struct itself, defined in common_run.go of package main, and is read as r.ConfigPath
+  - ConfigPath is not a field of r.Config, so the function never reads r.Config.ConfigPath
 affected_scope:
   - cmd/provenance/check_sparse_run.go
   - cmd/provenance/check_sparse_test.go
