@@ -1,0 +1,44 @@
+id: prov-2026-db4064ab
+version: 1
+content_hash: sha256:af0e6095154ed061924eaa85eb8fb2c7401d370018a459687cc9e23067df5b0f
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-01T13:44:05Z"
+spec_hashes:
+  - sha256:d65694586e1338ff359cf567bf5048a3fe4d6e9b9113bd1f440c92e6a2241784
+  - sha256:aa7ab86850060bf7a3def038be3b669de5c8f924b0966dd5749d3a71f134a005
+content:
+  id: prov-2026-db4064ab
+  title: A record body over the size limit should fail lint
+  type: blueprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: A record whose body is over a size limit should fail lint
+  constraints:
+    - A record's body size is the length in bytes of the canonical encoding of its intent, constraints, affected_scope, forbidden_scope and shape, which is record.GenCanonical of the record's GenInput
+    - The default body size limit is 16384 bytes
+    - A body is over the limit only when its size is strictly greater than the limit
+    - A draft or open record over the limit is reported as an error under rule PROV035
+    - An implemented or superseded record over the limit is reported as a warning under rule PROV035
+    - A deprecated record is never reported as over the limit
+    - A record from a shared repo is never reported as over the limit
+    - The exported lint.Options struct has an integer field MaxBodyBytes
+    - A MaxBodyBytes of 0 means the default limit
+    - A negative MaxBodyBytes turns the size limit off
+    - The linter's lintRecord method calls the bodyRules method with the record before its early return for draft records
+    - The key max_record_bytes of the configuration file sets MaxBodyBytes for the lint command
+    - The key max_record_bytes of the configuration file sets MaxBodyBytes for the check command
+    - The SARIF rule catalog names PROV035 RecordSize with default level error
+  affected_scope:
+    - lint/size.go
+    - lint/size_test.go
+    - lint/lint.go
+    - cmd/provenance/lint_size_test.go
+    - cmd/provenance/common_run.go
+    - cmd/provenance/lint_run.go
+    - cmd/provenance/check_run.go
+    - cmd/provenance/sarif_run.go
+  associated_specs:
+    - path: lint/size_test.go
+    - path: cmd/provenance/lint_size_test.go

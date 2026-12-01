@@ -299,6 +299,35 @@ failing commit blocks the push. This repository sets
 `pre_push_command: go build ./...`, so every pushed commit builds. Other
 repositories leave it unset and are not slowed down.
 
+## Record size limit
+
+Large records tend to be revised far more often than small ones, so `lint` and
+`check` reject a record that has grown too big.
+
+| Rule | Severity | Reports |
+| --- | --- | --- |
+| `PROV035` | error on a draft or open record, warning on an implemented one | the record body is over the limit; split it into smaller records |
+| `PROV036` | warning on a draft or open record; off by default | the body grew by more than a set percentage since the previous version |
+
+A record's **body** is what Sedum reads: `intent`, `constraints`,
+`affected_scope`, `forbidden_scope` and `shape`. It is measured in bytes in the
+canonical encoding `gen_hash` covers ([docs/HASHING.md](docs/HASHING.md)), so
+YAML indentation and line wrapping do not count, and the figure is smaller than
+the size of the file. A deprecated record, and a record from a shared repo, is
+never reported.
+
+Both are set in `.provenance.yml`:
+
+```yaml
+# Largest allowed record body, in bytes. Omit it (or 0) for 16384; a negative
+# value turns the rule off.
+max_record_bytes: 16384
+
+# Warn when a body grew by more than this percentage since the previous
+# version. Omit it (or 0) for no warning.
+record_growth_warn_percent: 50
+```
+
 ## `provenance graph`
 
 `provenance graph [--root <id>] [--filter <status>] [--format human|json|dot]`
