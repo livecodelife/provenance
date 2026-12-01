@@ -1,0 +1,28 @@
+id: prov-2026-a69fab85
+title: body size rule ids and default limit
+type: imprint
+status: open
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: the body size constant group declares the two body rule ids and the default body size limit.
+constraints:
+  - The constants are declared in package lint in lint/size.go as one untyped constant group
+  - The exported constant RuleBodySize is the string "PROV035"
+  - The exported constant RuleBodyGrowth is the string "PROV036"
+  - The exported constant DefaultMaxBodyBytes is the integer 16384
+  - The constant group adds no imports
+affected_scope:
+  - lint/size.go
+forbidden_scope: []
+implements: prov-2026-db4064ab
+implements_version: 1
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: lint/size_test.go
+    run_command: go test ./lint/ -count=1 -run TestBody
+associated_traces: []
+monitors: []
+tags: []
