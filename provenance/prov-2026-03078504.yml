@@ -1,7 +1,7 @@
 id: prov-2026-03078504
 title: SARIF document and lint --format sarif
 type: imprint
-status: open
+status: implemented
 version: 7
 reason: State that no sarifCatalog variable is declared
 created_at: "2026-10-16"
@@ -18,7 +18,7 @@ forbidden_scope: []
 implements: prov-2026-339d7e99
 implements_version: 8
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 5b82de40c4b5f28b3a23f70dfbf71412e0d04041
 associated_specs:
   - path: cmd/provenance/sarif_test.go
     run_command: go test ./cmd/provenance/ -run Sarif -count=1
