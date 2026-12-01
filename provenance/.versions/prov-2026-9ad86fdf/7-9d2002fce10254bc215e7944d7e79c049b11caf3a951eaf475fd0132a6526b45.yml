@@ -1,0 +1,69 @@
+id: prov-2026-9ad86fdf
+version: 7
+content_hash: sha256:9d2002fce10254bc215e7944d7e79c049b11caf3a951eaf475fd0132a6526b45
+parent_hash: sha256:586f91cd88914b19f426b4b6c80f672887ff697cb5b0492b79e59cfd2e7525be
+reason: The merge exemption skips every later step
+author: calebcowen@gmail.com
+created_at: "2026-12-01T10:32:42Z"
+spec_hashes:
+  - sha256:fd413d0ac89796e437b2e6f46806d30af584df96a90b91845ce3de527fba97b0
+  - sha256:607efba3efe7e17e7da4c7e1ed43d5144aa97f6b3f9efc7a6a0775dd57dd0ce2
+  - sha256:d05fb5a89935cd933c26efc06c93ef02cb526e659c49d6b6e4d59085b0b7380a
+  - sha256:854e4ef284b57cee404fffee8db0f80e91abe9c30808626e2b49c67512f59e9e
+  - sha256:c6ce8f3ff95676689d4f8de34593e89abf5f670cce44e0604bfcddf53ede6651
+  - sha256:b033bc4c2af218be757bfcffdbdc98cf0ea34b7530b0ee3dfd1ea36620961f65
+content:
+  id: prov-2026-9ad86fdf
+  title: checkStaged
+  type: imprint
+  created_at: "2026-10-21"
+  author: calebcowen@gmail.com
+  intent: the checkStaged function checks the staged change against the records for a commit message.
+  constraints:
+    - The function receives a pointer to a repo and the commit message string, in that order
+    - The function returns a slice of violation and an error
+    - 'The function calls stagedPaths (parameter: a pointer to a repo; returns a slice of strings and an error)'
+    - When stagedPaths fails, the function returns a nil slice and the error
+    - The repo parameter is a pointer to the repo struct defined in common_run.go of package main
+    - The function adds no imports
+    - 'Before any other step the function calls pendingMergeParents (defined in merge_exempt_run.go of package main; parameter: a pointer to a repo; returns a slice of strings, the parent ids of the merge in progress, empty when none)'
+    - When pendingMergeParents returns exactly two entries the function runs git write-tree through the repo git method (defined in common_run.go; variadic strings; returns trimmed standard output and an error) to get the staged tree id
+    - When git write-tree fails the function continues with the remaining steps and does not fail
+    - 'When write-tree succeeds the function calls mergeIsAutomatic (defined in merge_exempt_run.go of package main; parameters in order: a pointer to a repo, a tree id string, a slice of parent id strings; returns a bool) with the repo, the staged tree id and the parents'
+    - When pendingMergeParents returns any other number of entries or mergeIsAutomatic returns false the function continues with the remaining steps
+    - When mergeIsAutomatic returns true the function returns a nil slice and a nil error
+    - 'After stagedPaths succeeds the function calls stagedRecordIDs (defined in check_sparse_run.go of package main; parameters in order: a pointer to a repo, the staged paths as a slice of strings, the message as a string; returns a slice of id strings and an error)'
+    - 'When stagedRecordIDs succeeds the function calls stagedNeededFiles (defined in check_sparse_run.go; parameters in order: a pointer to a repo and the id slice; returns a slice of path strings and an error)'
+    - 'When stagedNeededFiles succeeds the function calls stagedSparseTree (defined in check_sparse_run.go; parameters in order: a pointer to a repo and the path slice; returns a path string, a cleanup function and an error)'
+    - 'When all three succeed the function calls checkChange (parameters in order: a pointer to a repo, the base revision as a string, the tree path as a string, the staged paths as a slice of strings, the message as a string, and an optional map from string to bool) with the repo, the base revision "HEAD", the sparse tree path, the staged paths, the message and an id map'
+    - The id map has the value true for each id returned by stagedRecordIDs
+    - The function calls the sparse tree's cleanup function when it returns, whether or not later steps fail
+    - When checkChange on the sparse tree returns a nil error, the function returns its slice and a nil error
+    - When checkChange on the sparse tree returns an error, the function discards it and runs the full check
+    - 'The full check calls stagedTree (parameter: a pointer to a repo; returns a path string, a cleanup function and an error)'
+    - When stagedTree fails, the function returns a nil slice and the error
+    - The function calls the full tree's cleanup function when it returns, whether or not later steps fail
+    - The full check calls checkChange with the repo, the base revision "HEAD", the full tree path, the staged paths and the message, and returns its slice and error
+    - For every staged or tagged record, the violations the sparse check returns have the same text as those of the full check
+    - For every staged or tagged record, the violations the sparse check returns are in the same order as those of the full check
+    - When stagedRecordIDs returns an error, the function discards it and runs the full check
+    - When stagedNeededFiles returns an error, the function discards it and runs the full check
+    - When stagedSparseTree returns an error, the function discards it and runs the full check
+    - When mergeIsAutomatic returns true the function does not call stagedPaths
+    - When mergeIsAutomatic returns true the function does not call stagedTree
+    - When mergeIsAutomatic returns true the function does not call checkChange
+    - When mergeIsAutomatic returns true the function does not call stagedRecordIDs
+    - When mergeIsAutomatic returns true the function does not call stagedNeededFiles
+    - When mergeIsAutomatic returns true the function does not call stagedSparseTree
+  affected_scope:
+    - cmd/provenance/check_run.go
+    - cmd/provenance/check_sparse_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/check_test.go
+    - path: cmd/provenance/check_state_test.go
+    - path: cmd/provenance/check_migration_test.go
+    - path: cmd/provenance/check_pins_test.go
+    - path: cmd/provenance/check_delete_test.go
+    - path: cmd/provenance/merge_exempt_test.go
