@@ -1,8 +1,8 @@
 id: prov-2026-a03e6bc3
 title: provenance lint command
 status: implemented
-version: 6
-reason: lint --record asks the linter for the focus record only; lintRepoFocus carries the focus
+version: 8
+reason: lintRepoFocus moves out so it can be specified on its own
 created_at: "2026-10-15"
 author: calebcowen@gmail.com
 intent: |-
@@ -20,7 +20,7 @@ intent: |-
 
   Logic, cmd/provenance/lint_run.go (go package, package main). lint resolves implements references to records of the configured shared repos (loadShared reads their cache; lint.Options.Shared and SharedRepos) and prints a warning line per missing or stale shared cache after the header. With --format sarif the findings are printed as a SARIF 2.1.0 document (printSarif of buildSarif of lintFindings, defined in sarif_run.go) and the exit code stays non-zero when there are errors. Imports, each its own addImport, exactly these: encoding/json, errors, fmt, io, github.com/spf13/cobra, github.com/livecodelife/provenance/lint.
 
-  Declarations, in this order, each exactly one set* call. Where a code kwarg is given below it is verbatim (gofmt-formatted, comments kept); lintRepo, lintRepoFocus and runLint are given by behaviour, and everything else about them stays as the existing code has it. Do not alter, reorder or add anything else.
+  Declarations, in this order, each exactly one set* call. Where a code kwarg is given below it is verbatim (gofmt-formatted, comments kept); lintRepo and runLint are given by behaviour, and everything else about them stays as the existing code has it. Do not alter, reorder or add anything else.
 
     - setType name lintIssueJSON, code exactly:
         type lintIssueJSON struct {
@@ -40,7 +40,6 @@ intent: |-
         	Issues      []lintIssueJSON `json:"issues"`
         }
     - setFunction name lintRepo, behaviour: lintRepo(r *repo, enforcement string) (*lint.Result, error) keeps its signature and returns exactly what lintRepoFocus returns for the same repo and enforcement with a nil focus.
-    - setFunction name lintRepoFocus, behaviour: lintRepoFocus(r *repo, enforcement string, focus map[string]bool) (*lint.Result, error) does what lintRepo did before this revision (enforcement defaults to the config's, then to "none"; shared records from loadShared with its warnings ignored; the same lint.Options fields as before) and additionally passes focus as the Focus field of lint.Options, so that lint evaluates only the records in focus (every record when focus is nil).
     - setFunction name recordLint, code exactly:
         func recordLint(res *lint.Result, id string) *lint.Result {
         	out := &lint.Result{Records: 1, Enforcement: res.Enforcement}
@@ -77,6 +76,7 @@ constraints:
   - lint exits non-zero when it reports at least one error, in the human, json and sarif formats alike
   - lint exits zero when it reports no error, however many warnings and hints it reports
   - Under enforcement warn lint reports no error for a missing spec, so it exits zero when nothing else is an error
+  - lintRepoFocus is a function of cmd/provenance/lint_run.go that takes, in order, a pointer to a repo, an enforcement string and a focus map from string to bool, and returns a pointer to a lint.Result and an error
 affected_scope:
   - cmd/provenance/main.go
   - cmd/provenance/lint_cmd.go
@@ -88,7 +88,7 @@ type: imprint
 implements: prov-2026-409e803e
 implements_version: 14
 related: []
-sealed_at_sha: b94ba8b01538f86c4cf11ae909a514b24db624c3
+sealed_at_sha: b8dfbff076bbb16069d8d2606669cfbacdad399b
 associated_specs:
   - path: cmd/provenance/lint_test.go
     run_command: go test ./cmd/provenance/ -count=1

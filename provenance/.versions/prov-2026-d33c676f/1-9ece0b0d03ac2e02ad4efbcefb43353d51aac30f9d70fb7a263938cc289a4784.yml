@@ -1,0 +1,48 @@
+id: prov-2026-d33c676f
+version: 1
+content_hash: sha256:9ece0b0d03ac2e02ad4efbcefb43353d51aac30f9d70fb7a263938cc289a4784
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-01T13:44:10Z"
+spec_hashes:
+  - sha256:aa93972090b8465726054f5a3b27e753c93eca91407dfcbf9bc1b6f68ea16221
+  - sha256:aa7ab86850060bf7a3def038be3b669de5c8f924b0966dd5749d3a71f134a005
+content:
+  id: prov-2026-d33c676f
+  title: lintRepoFocus
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: the lintRepoFocus function lints the records of a repository, limited to a focus set when one is given.
+  constraints:
+    - The function is an unexported top-level function of package main in cmd/provenance/lint_run.go named lintRepoFocus
+    - The function receives, in order, a pointer to a repo, an enforcement string and a focus of type map from string to bool
+    - The function returns a pointer to a lint.Result and an error
+    - repo is a struct of package main in cmd/provenance/common_run.go with a string field Root, a field Store that is a pointer to a record.FilesStore, and a field Config
+    - The repo's Config field has the struct type config of package main in cmd/provenance/common_run.go
+    - An empty enforcement argument is replaced by the string field Enforcement of the repo's Config
+    - An enforcement that is still empty after that is replaced by "none"
+    - The shared records come from loadShared, a function of cmd/provenance/shared_run.go that takes a pointer to a repo and returns a map from record id string to pointer to record.Record, and a slice of warning strings
+    - The warnings returned by loadShared are ignored
+    - The function calls lint.Lint, whose parameters are in order a record.Store and a lint.Options struct and which returns a pointer to a lint.Result and an error
+    - The store passed to lint.Lint is the repo's Store
+    - The lint.Options field Shared is the shared records from loadShared
+    - The lint.Options field Root is the repo's Root
+    - The lint.Options field Enforcement is the resolved enforcement
+    - The lint.Options field ExcludePaths is the string slice field ExcludePaths of the repo's Config
+    - The lint.Options field SharedRepos is the result of sharedNames, a function of cmd/provenance/shared_run.go that takes a pointer to a repo and returns a slice of strings
+    - The lint.Options field ManifestPath is manifestPath, a string constant of cmd/provenance/common_run.go
+    - The lint.Options field Focus is the focus argument, passed unchanged so that nil means every record
+    - The lint.Options field MaxBodyBytes, an int, is the int field MaxRecordBytes of the repo's Config
+    - The lint.Options field GrowthWarnPercent, an int, is the int field RecordGrowthWarnPercent of the repo's Config
+    - The function returns the two results of lint.Lint unchanged
+    - The function adds no imports; the package github.com/livecodelife/provenance/lint is already imported in cmd/provenance/lint_run.go
+  affected_scope:
+    - cmd/provenance/lint_run.go
+    - cmd/provenance/lint_size_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/lint_test.go
+    - path: cmd/provenance/lint_size_test.go

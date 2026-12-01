@@ -120,6 +120,12 @@ type Options struct {
 	// just as it does without Focus. Result.Records and PassedCount keep
 	// their full-run meaning only when Focus is nil.
 	Focus map[string]bool
+	// MaxBodyBytes is the largest record body allowed (PROV035); 0 means
+	// DefaultMaxBodyBytes and a negative value turns the limit off.
+	MaxBodyBytes int
+	// GrowthWarnPercent, above 0, warns when a record body grew by more than
+	// that percentage over its previous version (PROV036).
+	GrowthWarnPercent int
 }
 
 type linter struct {
@@ -274,6 +280,7 @@ func (l *linter) lintRecord(r *record.Record) {
 	if r.Schema == 2 && !l.remote[r.ID] {
 		l.versionRules(r)
 	}
+	l.bodyRules(r)
 
 	if r.Status == record.StatusDraft {
 		l.titleLength(r)

@@ -15,7 +15,7 @@
   "records": [
     {
       "record_id": "prov-2026-a03e6bc3",
-      "gen": "sha256:0b9b6ef508b9729ba05441fd94364705dd7752053dab523430bedbe724f30b75",
+      "gen": "sha256:67f4ff6a83901cca6f0eb3dca94ce7b81a6f59b46d15b075d4a27d6077e6438d",
       "created_at": "2026-10-15",
       "files": [
         {
@@ -199,14 +199,6 @@
                 "code": "func lintRepo(r *repo, enforcement string) (*lint.Result, error) {\n\treturn lintRepoFocus(r, enforcement, nil)\n}",
                 "file": "cmd/provenance/lint_run.go",
                 "name": "lintRepo"
-              }
-            },
-            {
-              "action": "setFunction",
-              "kwargs": {
-                "code": "func lintRepoFocus(r *repo, enforcement string, focus map[string]bool) (*lint.Result, error) {\n\tif enforcement == \"\" {\n\t\tenforcement = r.Config.Enforcement\n\t}\n\tif enforcement == \"\" {\n\t\tenforcement = \"none\"\n\t}\n\tshared, _ := loadShared(r)\n\treturn lint.Lint(r.Store, lint.Options{\n\t\tShared:       shared,\n\t\tRoot:         r.Root,\n\t\tEnforcement:  enforcement,\n\t\tExcludePaths: r.Config.ExcludePaths,\n\t\tSharedRepos:  sharedNames(r),\n\t\tManifestPath: manifestPath,\n\t\tFocus:        focus,\n\t})\n}",
-                "file": "cmd/provenance/lint_run.go",
-                "name": "lintRepoFocus"
               }
             },
             {

@@ -1,0 +1,66 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-8e5bbfc2",
+      "gen": "sha256:072fcfe1a11d6c8a0eeecf9e1dc1b00d44b5d673c314e2d4e1140dd9e2117d29",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "lint/size.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "size",
+            "pkg": "lint"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setMethod",
+              "kwargs": {
+                "code": "func (l *linter) bodyLimit(r *record.Record, size int) {\n\tlimit := l.opts.MaxBodyBytes\n\tif limit == 0 {\n\t\tlimit = DefaultMaxBodyBytes\n\t}\n\tif limit \u003c 0 {\n\t\treturn\n\t}\n\tif l.remote[r.ID] {\n\t\treturn\n\t}\n\tif size \u003c= limit {\n\t\treturn\n\t}\n\tvar sev Severity\n\tswitch r.Status {\n\tcase record.StatusDraft, record.StatusOpen:\n\t\tsev = SeverityError\n\tcase record.StatusImplemented, record.StatusSuperseded:\n\t\tsev = SeverityWarning\n\tdefault:\n\t\treturn\n\t}\n\tl.add(RuleBodySize, r, \"body\", sev, \"Record %s body is %d bytes, over the limit of %d bytes. Split it into smaller records.\", r.ID, size, limit)\n}",
+                "file": "lint/size.go",
+                "name": "bodyLimit",
+                "receiver": "linter"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "lint/size.go",
+          "action": "setMethod",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:8ea07fc52bbc260836983438ef08ad02746b86a1028c8b1a51b60eeb7b83cc2b",
+          "id": {
+            "file": "lint/size.go",
+            "name": "bodyLimit",
+            "receiver": "linter"
+          },
+          "kwargs": {
+            "code": "func (l *linter) bodyLimit(r *record.Record, size int) {\n\tlimit := l.opts.MaxBodyBytes\n\tif limit == 0 {\n\t\tlimit = DefaultMaxBodyBytes\n\t}\n\tif limit \u003c 0 {\n\t\treturn\n\t}\n\tif l.remote[r.ID] {\n\t\treturn\n\t}\n\tif size \u003c= limit {\n\t\treturn\n\t}\n\tvar sev Severity\n\tswitch r.Status {\n\tcase record.StatusDraft, record.StatusOpen:\n\t\tsev = SeverityError\n\tcase record.StatusImplemented, record.StatusSuperseded:\n\t\tsev = SeverityWarning\n\tdefault:\n\t\treturn\n\t}\n\tl.add(RuleBodySize, r, \"body\", sev, \"Record %s body is %d bytes, over the limit of %d bytes. Split it into smaller records.\", r.ID, size, limit)\n}",
+            "file": "lint/size.go",
+            "name": "bodyLimit",
+            "receiver": "linter"
+          },
+          "kwargs_hash": "sha256:2955bd6b21a7e1fca08f7a040a45610be986cb3e0f09ca9de3f5923cc347e148",
+          "body": "sha256:c8a682917976d64bb8659b599b62bed0f6e5431ec08bf72bac2b1b52142dbd27"
+        }
+      ]
+    }
+  ]
+}

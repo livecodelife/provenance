@@ -1,0 +1,48 @@
+id: prov-2026-8a91a6a5
+title: config type
+type: imprint
+status: implemented
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: the config type holds the settings read from the provenance configuration file.
+constraints:
+  - The type is an unexported struct named config in cmd/provenance/common_run.go of package main
+  - 'The type carries a doc comment saying it is the provenance configuration: the top level of .provenance.yml, or the provenance block of .linespec.yml before a repo is migrated'
+  - Every field is exported
+  - Every field carries a yaml struct tag naming its key
+  - The first field is Enforcement, a string with key enforcement
+  - The next field is Dir, a string with key dir
+  - The next field is ExcludePaths, a slice of strings with key exclude_paths
+  - The next field is SharedRepos, a slice of sharedRepo with key shared_repos
+  - sharedRepo is a struct type of package main in cmd/provenance/common_run.go
+  - sharedRepo has the string fields Name, URL, Ref and Dir
+  - The config type declaration does not declare sharedRepo
+  - The next field is CacheTTLMinutes, an int with key cache_ttl_minutes
+  - The next field is CommitTagRequired, a bool with key commit_tag_required
+  - The next field is AutoAffectedScope, a bool with key auto_affected_scope
+  - The next field is RunAssociatedSpecsOnComplete, a bool with key run_associated_specs_on_complete
+  - The next field is OverlapSpecsOnComplete, a string with key overlap_specs_on_complete
+  - The next field is CommitOnStatusChange, a bool with key commit_on_status_change
+  - The next field is WriteRestriction, a pointer to a bool with key write_restriction and the omitempty option
+  - The next field is PrePushCommand, a string with key pre_push_command
+  - The next field is MaxRecordBytes, an int with key max_record_bytes
+  - The last field is RecordGrowthWarnPercent, an int with key record_growth_warn_percent
+  - The type declaration adds no imports
+affected_scope:
+  - cmd/provenance/common_run.go
+  - cmd/provenance/lint_size_test.go
+forbidden_scope: []
+implements: prov-2026-70c7ab3b
+implements_version: 12
+related: []
+sealed_at_sha: 72e1675d33bb722fbebcce01bb13adc7d994c09e
+associated_specs:
+  - path: cmd/provenance/common_test.go
+    run_command: go test ./cmd/provenance/ -count=1
+  - path: cmd/provenance/lint_size_test.go
+    run_command: go test ./cmd/provenance/ -count=1 -run BodySize\|BodyGrowth
+associated_traces: []
+monitors: []
+tags: []

@@ -1,0 +1,87 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-8933a3df",
+      "gen": "sha256:eab45dbe7a42caecf7831adfdde7bf81007937eca93790d2c1cd0045ab79c794",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "lint/size.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "size",
+            "pkg": "lint"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "lint/size.go",
+                "path": "github.com/livecodelife/provenance/record"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func recordBodySize(r *record.Record) int {\n\treturn len(record.GenCanonical(r.GenInput()))\n}",
+                "file": "lint/size.go",
+                "name": "recordBodySize"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "lint/size.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "lint/size.go",
+            "path": "github.com/livecodelife/provenance/record"
+          },
+          "kwargs": {
+            "file": "lint/size.go",
+            "path": "github.com/livecodelife/provenance/record"
+          },
+          "kwargs_hash": "sha256:23ac9c2d6a6c74ba04bd0a8b53c5cd8b45e53e427f5a2b8013a72ce4891a1a85",
+          "body": "sha256:acbf8628061291d11aa39e9ea64ecc91095a117057cfe6f1958ef2c437fac003"
+        },
+        {
+          "path": "lint/size.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "lint/size.go",
+            "name": "recordBodySize"
+          },
+          "kwargs": {
+            "code": "func recordBodySize(r *record.Record) int {\n\treturn len(record.GenCanonical(r.GenInput()))\n}",
+            "file": "lint/size.go",
+            "name": "recordBodySize"
+          },
+          "kwargs_hash": "sha256:8dca7e8a236257b7a805147abd748989a9fc775499dc3b40ef64553e2bc53dbf",
+          "body": "sha256:ea770463e49e80764856e78ce8c7a7fd56d5770e9d17edfe10821ef8e856dac8"
+        }
+      ]
+    }
+  ]
+}

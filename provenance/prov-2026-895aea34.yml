@@ -1,0 +1,46 @@
+id: prov-2026-895aea34
+title: bodyGrowth
+type: imprint
+status: implemented
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: the bodyGrowth method warns when a record's body has grown sharply since its previous version.
+constraints:
+  - The method is named bodyGrowth and has a pointer receiver named l of type linter, a struct declared in lint/lint.go of package lint
+  - The method receives, in order, a pointer to a record.Record and the record's current body size as an int
+  - The method returns nothing
+  - The percentage is the int field GrowthWarnPercent of the linter's opts field, a lint.Options value
+  - The method reports nothing when the percentage is 0 or less
+  - The method reports nothing when the linter's remote field, a map from record id string to bool, is true for the record's ID
+  - The method reports nothing unless the record's int field Schema is 2
+  - The method reports nothing unless the record's Status is record.StatusDraft or record.StatusOpen
+  - The method reports nothing unless the record's int field Version is greater than 1
+  - The previous snapshot is read with the Snapshot method of the linter's store field, a record.Store, which takes the record id string and then the version int and returns a pointer to a record.Snapshot and an error
+  - The version asked for is the record's Version minus 1
+  - The method reports nothing when reading the snapshot returns an error
+  - The method reports nothing when the snapshot's Content field, a pointer to a record.Record, is nil
+  - The previous size is recordBodySize of the snapshot's Content; recordBodySize is a function of package lint that takes a pointer to a record.Record and returns an int
+  - The method warns only when the current size times 100 is strictly greater than the previous size times the sum of 100 and the percentage, in integer arithmetic
+  - The method does not consult the MaxBodyBytes option
+  - The method reports with the linter's add method, whose parameters are in order a rule id string, the record pointer, a field name string, a Severity, a printf-style format string and variadic format arguments, and which returns nothing
+  - The rule id is RuleBodyGrowth, a string constant of package lint
+  - The field name is "body"
+  - The severity is SeverityWarning, a constant declared in lint/lint.go of package lint
+  - The message is "Record <id> body grew from <previous> bytes at version <V-1> to <size> bytes, more than <percent>%. Consider splitting it into smaller records.", where <id> is the record's ID, <previous> is the previous size, <V-1> is the record's Version minus 1, <size> is the current size and <percent> is the percentage
+  - The message shows exactly one percent sign directly after the percentage, so the format string passed to add escapes it
+  - The method adds no imports; the record package is already imported in lint/size.go
+affected_scope:
+  - lint/size.go
+forbidden_scope: []
+implements: prov-2026-584d415c
+implements_version: 1
+related: []
+sealed_at_sha: 8d705611c25e0e0dc8a66d2eec9b4f7630e8eaee
+associated_specs:
+  - path: lint/size_test.go
+    run_command: go test ./lint/ -count=1 -run TestBody
+associated_traces: []
+monitors: []
+tags: []
