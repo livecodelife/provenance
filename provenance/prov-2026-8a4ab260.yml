@@ -1,9 +1,9 @@
 id: prov-2026-8a4ab260
 title: checkChange
 type: imprint
-status: implemented
-version: 23
-reason: The equivalence test file is in the record's scope
+status: open
+version: 24
+reason: check passes the configured body size limit and growth percentage to the linter
 created_at: "2026-10-21"
 author: calebcowen@gmail.com
 intent: the checkChange function checks a change between a base revision and a tree against the records and the commit message, returning every violation.
@@ -131,6 +131,8 @@ constraints:
   - The path checks run once for each tag of the message, so a path outside the scope of any one tagged record adds a violation
   - The tag ids and the changed record ids are worked out before lint.Lint is called
   - The lint options field Focus is a map from record id to true holding exactly the ids of the tags of the message and the ids of the changed record files; lint then evaluates only those records, and the violations returned are exactly what they were when every record was evaluated
+  - The lint options field MaxBodyBytes, an int, is the repo's Config.MaxRecordBytes, an int
+  - The lint options field GrowthWarnPercent, an int, is the repo's Config.RecordGrowthWarnPercent, an int
 affected_scope:
   - cmd/provenance/check_run.go
   - cmd/provenance/perf_equivalence_test.go
@@ -138,7 +140,7 @@ forbidden_scope: []
 implements: prov-2026-409e803e
 implements_version: 14
 related: []
-sealed_at_sha: f17274fc349a65722936442127d4b5cbcb21df78
+sealed_at_sha: ""
 associated_specs:
   - path: cmd/provenance/check_test.go
     run_command: go test ./cmd/provenance/ -count=1
@@ -152,6 +154,8 @@ associated_specs:
     run_command: go test ./cmd/provenance/ -count=1 -run TestCheckAllowsDeletingAFileThePreviousVersionCovered\|TestCheckStillRefusesOtherChangesToPathsOutsideTheScope
   - path: cmd/provenance/perf_equivalence_test.go
     run_command: go test ./cmd/provenance -count=1 -run TestPerfEquivalence
+  - path: cmd/provenance/lint_size_test.go
+    run_command: go test ./cmd/provenance/ -count=1 -run BodySize\|BodyGrowth
 associated_traces: []
 monitors: []
 tags: []
