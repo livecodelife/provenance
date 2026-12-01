@@ -1,11 +1,8 @@
-time=2026-12-01T05:38:56.846Z level=INFO msg="loaded generator packages" count=2 extensions=[.go]
-time=2026-12-01T05:38:56.960Z level=INFO msg="ingested provenance records" count=2 paths=3
-time=2026-12-01T05:38:56.960Z level=INFO msg="resolved path" path=cmd/provenance/common_run.go package=go template=cmd/{bin}/{name}.go default=false captures="map[bin:provenance name:common_run]"
-time=2026-12-01T05:38:56.960Z level=INFO msg="resolved path" path=cmd/provenance/common_run.go package=go template=cmd/{bin}/{name}.go default=false captures="map[bin:provenance name:common_run]"
-time=2026-12-01T05:38:56.960Z level=INFO msg="left unmanaged" path=cmd/provenance/hooks_nested_pack_test.go declared_by=cobra entry=cmd/*/*_test.go
-time=2026-12-01T05:38:56.964Z level=INFO msg="file already exists and carries everything its template declares, left as it is" path=cmd/provenance/common_run.go package=go template=cmd/{bin}/{name}.go
-time=2026-12-01T05:38:56.967Z level=INFO msg="file already exists and carries everything its template declares, left as it is" path=cmd/provenance/common_run.go package=go template=cmd/{bin}/{name}.go
-time=2026-12-01T05:38:56.967Z level=INFO msg="left unmanaged" path=cmd/provenance/hooks_nested_pack_test.go declared_by=cobra entry=cmd/*/*_test.go
-time=2026-12-01T05:38:56.973Z level=INFO msg="classified record" record=prov-2026-4e8b1325 mode=skip stale=0 rerender=0 stale_seeded=0 edited=0 unverifiable=0 foreign=0
-time=2026-12-01T05:38:56.973Z level=INFO msg="classified record" record=prov-2026-d31f7ccf mode=skip stale=0 rerender=0 stale_seeded=0 edited=0 unverifiable=0 foreign=0
-time=2026-12-01T05:38:57.289Z level=INFO msg="check complete; nothing written"
+time=2026-12-01T13:47:40.428Z level=INFO msg="loaded generator packages" count=2 extensions=[.go]
+time=2026-12-01T13:47:40.565Z level=INFO msg="ingested provenance records" count=1 paths=2
+time=2026-12-01T13:47:40.565Z level=INFO msg="resolved path" path=cmd/provenance/lint_run.go package=go template=cmd/{bin}/{name}.go default=false captures="map[bin:provenance name:lint_run]"
+time=2026-12-01T13:47:40.565Z level=INFO msg="left unmanaged" path=cmd/provenance/lint_size_test.go declared_by=cobra entry=cmd/*/*_test.go
+time=2026-12-01T13:47:40.565Z level=INFO msg="file already exists and carries everything its template declares, left as it is" path=cmd/provenance/lint_run.go package=go template=cmd/{bin}/{name}.go
+time=2026-12-01T13:47:40.565Z level=INFO msg="left unmanaged" path=cmd/provenance/lint_size_test.go declared_by=cobra entry=cmd/*/*_test.go
+time=2026-12-01T13:47:40.566Z level=INFO msg="classified record" record=prov-2026-d33c676f mode=skip stale=0 rerender=0 stale_seeded=0 edited=0 unverifiable=0 foreign=0
+time=2026-12-01T13:47:40.920Z level=INFO msg="check complete; nothing written"
