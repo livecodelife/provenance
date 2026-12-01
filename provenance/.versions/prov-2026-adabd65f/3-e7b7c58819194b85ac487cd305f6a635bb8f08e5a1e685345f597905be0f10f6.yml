@@ -1,0 +1,37 @@
+id: prov-2026-adabd65f
+version: 3
+content_hash: sha256:e7b7c58819194b85ac487cd305f6a635bb8f08e5a1e685345f597905be0f10f6
+parent_hash: sha256:77d7c7307fbe0fcfa986720e11d2672fefe4f089dfd05a22ce9ed308805a8d26
+reason: The version command wiring declares the --build and --json flags; its logic is specified on runVersion
+author: calebcowen@gmail.com
+created_at: "2026-12-01T10:27:47Z"
+spec_hashes:
+  - sha256:10f180bf1c705664426070eef12ebcf6464c6f6d6510b361a0e836d08f3d2bd5
+content:
+  id: prov-2026-adabd65f
+  title: provenance version command
+  type: imprint
+  created_at: "2026-10-19"
+  author: calebcowen@gmail.com
+  intent: The provenance version command is wired as a top-level cobra command with the flags --build and --json, and runs runVersion.
+  constraints:
+    - The command is defined in cmd/provenance/version_cmd.go by newVersionCmd, which returns a pointer to cobra.Command
+    - The command's Use is "version"
+    - The command's Short description is "Print the provenance version"
+    - The command takes no positional arguments, so an argument is refused
+    - The command has a boolean flag --build with the default false
+    - The usage text of --build says it also prints the build id
+    - The command has a boolean flag --json with the default false
+    - The usage text of --json says it prints the version and the build id as one JSON object
+    - 'The command''s RunE calls runVersion (defined in cmd/provenance/version_run.go; parameters in order: an io.Writer, a pointer to cobra.Command, a slice of string; returns an error)'
+    - The arguments of that call are the command's OutOrStdout writer, the command and the arguments
+    - The command is registered on the root command in cmd/provenance/main.go
+    - The file imports github.com/spf13/cobra as a value
+  affected_scope:
+    - cmd/provenance/version_cmd.go
+    - cmd/provenance/main.go
+    - cmd/provenance/version_build_test.go
+  implements: prov-2026-c8efa14f
+  implements_version: 7
+  associated_specs:
+    - path: cmd/provenance/version_test.go

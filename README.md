@@ -27,7 +27,10 @@ prints a PATH hint when the install directory is not on your `PATH`, then prints
 the follow-ups without running them: `provenance init` for a new repository,
 `provenance migrate --plan` then `provenance migrate` for a repository with v1
 (linespec) records, and `provenance hooks install`. `provenance version` prints
-the installed version. [docs/MIGRATING.md](docs/MIGRATING.md) explains what v2
+the installed version, and `provenance version --build` adds a second line with the
+build id (the commit and the build date; `--json` prints version, commit and date
+as one JSON object). The faster per-record commands and the scoped
+`check --staged` need this release or later. [docs/MIGRATING.md](docs/MIGRATING.md) explains what v2
 changes before you migrate.
 By default the commands that talk to Provisio use the live service. To point
 them somewhere else, set `PROVISIO_AUTH_URL` (the sign-in service, for example
