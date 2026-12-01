@@ -1,10 +1,10 @@
 id: prov-2026-11876813
 title: provenance next
 type: imprint
-status: implemented
-version: 2
-reason: read the files and plan flags as string arrays (the generator makes strings flags StringArray; GetStringSlice silently read nothing)
-reason_kind: fix
+status: open
+version: 4
+reason: gatherNext flushes the parse cache after loading records
+reason_kind: ""
 created_at: "2026-10-16"
 author: calebcowen@gmail.com
 intent: |-
@@ -324,7 +324,13 @@ intent: |-
         	return nil
         }
 constraints:
-  - 'TestNextAdvice and TestNextDraftAndImplemented pass; a second grow makes no model call.'
+  - TestNextAdvice and TestNextDraftAndImplemented pass; a second grow makes no model call.
+  - gatherNext loads each record it collects into the state through r.Store.LoadRecord, where r.Store is a pointer to record.FilesStore (defined in package record; the repo's Store field, defined in common_run.go)
+  - LoadRecord takes a record id as a string and returns a pointer to record.Record and an error, in that order
+  - gatherNext does not call r.Store.Load for records
+  - gatherNext does not use the document that Load returns, because LoadRecord returns none
+  - When LoadRecord returns an error for a record, gatherNext returns the state built so far and that error
+  - After the loop that loads the records, gatherNext calls record.FlushIndexCaches (a function of package record, already imported as a value; no parameters, returns nothing) once, also when a LoadRecord error ends the loop early, and uses no result of the call
 affected_scope:
   - cmd/provenance/main.go
   - cmd/provenance/next_cmd.go
@@ -334,7 +340,7 @@ forbidden_scope: []
 implements: prov-2026-42c95515
 implements_version: 2
 related: []
-sealed_at_sha: fe6f22fb7bb11168ddd1e2f2d1ea41e76a94bda9
+sealed_at_sha: ""
 associated_specs:
   - path: cmd/provenance/next_test.go
     run_command: go test ./cmd/provenance/ -run Next -count=1
