@@ -1,7 +1,7 @@
 id: prov-2026-f5c2620f
 title: runRecordSpecs runs one record's specs
 type: imprint
-status: open
+status: implemented
 version: 3
 reason: state field names, pointer and value types, and key lookup shapes in words
 created_at: "2026-12-01"
@@ -28,7 +28,7 @@ forbidden_scope: []
 implements: prov-2026-409e803e
 implements_version: 14
 related: []
-sealed_at_sha: ""
+sealed_at_sha: df28ba1ffb6fdc4afa49f3d3e78a30f311c2258e
 associated_specs:
   - path: cmd/provenance/run_specs_test.go
     run_command: go test ./cmd/provenance/ -count=1
