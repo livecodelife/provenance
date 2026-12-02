@@ -1,0 +1,48 @@
+id: prov-2026-fdb7dca2
+title: runOwnSpecs runs a record's own specs while sealing it
+type: imprint
+status: open
+version: 4
+reason: align printed text and command building with the original behaviour character for character
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The runOwnSpecs function runs one record's associated specs while it is being sealed and returns the outcomes to report.
+constraints:
+  - The function lives in cmd/provenance/complete_multi_run.go, package main
+  - The function adds no imports of its own
+  - The function runOwnSpecs takes an output writer, the repo, a record, a specResults and the rolled-back note text
+  - The function returns a list of specOutcome values and an error
+  - The repo type is defined in common_run.go
+  - The specResults and specOutcome types are defined in run_specs_run.go
+  - The record type comes from the record package
+  - The function rolls nothing back
+  - 'It prints a blank line, then: Running <n> associated spec(s) for <id>..., then a blank line, where n is the number of the record''s associated specs'
+  - It runs the specs with runSpecList, defined in run_specs_run.go, which takes an output writer, the repo, a list of associated specs and a specResults and returns ran and failed booleans and a list of specOutcome values
+  - The run is given the record's associated specs
+  - The run is given the specResults it received
+  - The outcomes returned are those of runSpecList
+  - 'When the run failed it prints through the repo''s fail method, defined in common_run.go, the message: Cannot complete <id>: one or more of its own associated specs failed.'
+  - 'When the run failed it returns an error whose message is: associated spec failed'
+  - When the run passed it returns a nil error
+  - cmd/provenance/complete_test.go is the spec (failing own specs)
+  - specResults is a map type, and is passed and received by value everywhere, never as a pointer
+  - After that message come a blank line and the rolled-back note
+  - 'Directly after the rolled-back note, on the next line with no blank line between them, comes the line indented by two spaces: Fix the failing spec(s) above and run ''provenance complete'' again.'
+affected_scope:
+  - cmd/provenance/complete_multi_run.go
+  - cmd/provenance/complete_multi_test.go
+  - cmd/provenance/complete_test.go
+forbidden_scope: []
+implements: prov-2026-22b77e30
+implements_version: 3
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: cmd/provenance/complete_multi_test.go
+    run_command: go test ./cmd/provenance/ -count=1
+  - path: cmd/provenance/complete_test.go
+    run_command: go test ./cmd/provenance/ -count=1
+associated_traces: []
+monitors: []
+tags:
+  - cli
