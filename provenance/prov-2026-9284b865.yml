@@ -1,8 +1,8 @@
 id: prov-2026-9284b865
 title: Migrate this repo to v2 and switch hooks to provenance
-status: implemented
-version: 4
-reason: restore a compatibility constraint and remove leftover process wording from the record text
+status: open
+version: 5
+reason: docs/DESIGN.md (its proof file) updated to document multi-record complete; refresh spec hash
 created_at: "2026-10-15"
 author: calebcowen@gmail.com
 intent: |
@@ -37,7 +37,7 @@ affected_scope:
 forbidden_scope: []
 type: blueprint
 related: []
-sealed_at_sha: 967d8c7939b7c98307cc8aeb5e7dfbbf9ee1253d
+sealed_at_sha: ""
 associated_specs:
   - path: docs/DESIGN.md
     run_command: go test ./... -count=1
