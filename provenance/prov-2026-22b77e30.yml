@@ -1,0 +1,55 @@
+id: prov-2026-22b77e30
+title: complete several records with one deduplicated spec run
+type: blueprint
+status: open
+version: 3
+reason: decide the blueprint at its turn in the sealing loop using every failure recorded so far
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: provenance complete accepts several records in one run and seals each as if it had been completed alone, running each distinct spec only once. Each sealed record is committed before the next is sealed. A record whose specs failed, whose spec changed after it ran, or whose child was not sealed is left unsealed and reported, the others are still sealed, and the command exits with an error.
+constraints:
+  - Completing several records in one run leaves each record file identical to completing the same records one at a time in the same order
+  - Completing several records in one run leaves each evidence file identical, except for its timestamp, to completing the same records one at a time
+  - Completing several records in one run produces the same commit subjects as completing the same records one at a time
+  - Completing several records in one run produces the same sealed_at_sha values as completing the same records one at a time
+  - Each sealed record is committed before the next record is sealed
+  - A spec shared by several records is run once for the whole run
+  - Two specs are the same run only when their built command is the same
+  - Two specs are the same run only when the content of their spec file is the same
+  - A record that depends on a failing spec is not sealed
+  - The message for a record that depends on a failing spec names the failing spec path
+  - A record that does not depend on a failing spec is still sealed
+  - A record is not sealed when a spec file it depends on has different content when the record is sealed than when the spec was run
+  - With a blueprint given for children, the unimplemented non-deprecated records that implement it are completed before the blueprint
+  - With a blueprint given for children, the blueprint is completed last
+  - With a blueprint given for children, the blueprint is not sealed when any of its children was not sealed
+  - With a blueprint given for children, a blueprint that fails its own pre-check is reported unsealed
+  - With a blueprint given for children, the children are still completed when the blueprint fails its own pre-check
+  - Duplicate ids among the targets are completed once
+  - A duplicated id is completed at the position of its first appearance
+  - The command exits with an error when any target record is left unsealed
+  - With --force no spec is run for any target
+  - With --force no evidence is recorded for any target
+  - With a single target the output is that of completing that record alone
+  - With a single target the returned error is that of completing that record alone
+  - With a single target the rollbacks are those of completing that record alone
+  - A record whose seal fails leaves its own files unchanged
+  - A record whose seal fails does not undo records already sealed and committed in the same run
+  - cmd/provenance/complete_multi_test.go is the spec
+  - With a blueprint given for children, a child whose specs fail leaves the blueprint unsealed
+  - With a blueprint given for children, the blueprint is evaluated when its turn comes, after its children were sealed or failed
+affected_scope:
+  - cmd/provenance/complete_multi_run.go
+  - cmd/provenance/complete_multi_test.go
+  - cmd/provenance/complete_test.go
+  - cmd/provenance/complete_pending_test.go
+forbidden_scope: []
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: cmd/provenance/complete_multi_test.go
+    run_command: go test ./cmd/provenance/ -count=1
+associated_traces: []
+monitors: []
+tags:
+  - cli
