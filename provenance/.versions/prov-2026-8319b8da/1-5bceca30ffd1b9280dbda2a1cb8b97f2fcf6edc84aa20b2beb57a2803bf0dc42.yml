@@ -1,0 +1,44 @@
+id: prov-2026-8319b8da
+version: 1
+content_hash: sha256:5bceca30ffd1b9280dbda2a1cb8b97f2fcf6edc84aa20b2beb57a2803bf0dc42
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:09:11Z"
+spec_hashes:
+  - sha256:5033605788782cdfcb6265ae9e9a9ca9482270e13b5c8e496ad1063ae3e81fde
+content:
+  id: prov-2026-8319b8da
+  title: runComplete reads the complete flags and starts the batch completion
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The runComplete function reads the flags of the complete command, merges the requested ids and hands them to the batch completion.
+  constraints:
+    - The function lives in cmd/provenance/complete_run.go, package main
+    - The file complete_run.go imports, each as its own import, errors, fmt, io, sort, strings, github.com/spf13/cobra (as a value), github.com/livecodelife/provenance/record (for its types) and github.com/livecodelife/provenance/scope
+    - The function runComplete takes an output writer, the command and the positional args
+    - The function runComplete returns an error
+    - The repo is opened with openRepo, defined in common_run.go, which takes the command and returns the repo and an error
+    - An error from openRepo is returned unchanged
+    - The record flag is read as a string
+    - The with-children flag is read as a string
+    - The force flag is read as a boolean
+    - The requested ids are the positional args in the order given
+    - The record flag value follows the positional ids when it is not empty
+    - Removing duplicates is left to target resolution
+    - 'When no positional id, no record flag value and no with-children value is given the function returns an error with the message: required flag(s) "record" not set'
+    - Otherwise the function returns the result of runCompleteBatch, defined in complete_multi_run.go
+    - runCompleteBatch takes the output writer, the repo, the list of ids, the with-children string and the force boolean and returns an error
+    - The error of runCompleteBatch is returned unchanged
+    - cmd/provenance/complete_test.go is the spec
+    - Errors from reading the three flags are ignored, so a flag that cannot be read counts as empty or false
+  affected_scope:
+    - cmd/provenance/complete_run.go
+    - cmd/provenance/complete_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/complete_test.go
+  tags:
+    - cli
