@@ -1,0 +1,34 @@
+id: prov-2026-bf9ce537
+title: specEnv builds the environment for a spec run
+type: imprint
+status: open
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The specEnv function returns the process environment with the git variables removed.
+constraints:
+  - The function lives in cmd/provenance/run_specs_run.go, package main
+  - The function adds no imports of its own
+  - The function specEnv takes no arguments
+  - The function returns a list of strings, each of the form name=value
+  - The environment comes from the Environ function of the os package
+  - Any entry whose name starts with GIT_ is removed
+  - All other entries are kept in their original order
+  - No environment variable whose name starts with GIT_ reaches a spec
+  - cmd/provenance/run_specs_test.go is the spec
+affected_scope:
+  - cmd/provenance/run_specs_run.go
+  - cmd/provenance/run_specs_test.go
+forbidden_scope: []
+implements: prov-2026-409e803e
+implements_version: 14
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: cmd/provenance/run_specs_test.go
+    run_command: go test ./cmd/provenance/ -count=1
+associated_traces: []
+monitors: []
+tags:
+  - cli
