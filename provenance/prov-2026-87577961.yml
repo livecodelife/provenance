@@ -1,6 +1,6 @@
 id: prov-2026-87577961
 title: Version manifest in record, shared by CLI/migrate, checked by PROV026
-status: open
+status: implemented
 version: 6
 reason: Attach the proof test for the new behaviour
 created_at: "2026-10-15"
@@ -80,7 +80,7 @@ affected_scope:
 forbidden_scope: []
 type: blueprint
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 65470e8932599befdd761efb0d7d5ebdb0fd37ca
 associated_specs:
   - path: record/manifest_test.go
     run_command: go test ./record/ ./lint/ -count=1
