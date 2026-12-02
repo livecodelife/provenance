@@ -15,7 +15,7 @@ Follow these rules precisely whenever you work with provenance records or change
 3. **Set `affected_scope`** to exactly the files you will change, and create your proof file.
 4. **Reference the proof** in `associated_specs`, then `provenance open --record <id>`.
 5. **Make changes and commit**, tagged `[prov-YYYY-XXXXXXXX]` or `[prov-YYYY-XXXXXXXX@N]` (N is the record's current version).
-6. **Show proof, then `provenance complete --record <id>`.**
+6. **Show proof, then `provenance complete --record <id>`** (or `provenance complete <id> <id> ...` / `--with-children <blueprint>` for several records sharing proof).
 
 ## Records are versioned
 
@@ -73,6 +73,20 @@ provenance complete --record <id>
 ```
 
 With `run_associated_specs_on_complete: true` this runs the associated specs and records **evidence** (hashes of the content, specs and code, plus the result). Without it, complete warns that it recorded none.
+
+### Completing several records at once
+
+When many records share the same proof, complete them in one command so each spec runs once:
+
+```bash
+provenance complete <id> <id> <id>                 # several records
+provenance complete --with-children <blueprint-id> # every imprint of a blueprint, then the blueprint
+```
+
+- **Dedup rule:** a spec runs once per (built command, content hash of the spec file). A record reuses a run only if it points at that spec and the spec file did not change between the run and the moment the record is sealed; otherwise that record is not sealed ("spec changed after it was run").
+- **Failures:** a record whose spec fails stays open with a message naming the spec. With `--with-children`, the blueprint is not sealed unless every child was. The command exits non-zero if any record is unsealed; the others are still sealed.
+- **Equivalence:** each record gets its own commit and evidence, exactly as if completed one at a time.
+- **When to use which:** one id for a single record; several ids for records that share specs; `--with-children` to finish a whole blueprint (the usual end of a feature). `--force` skips spec runs as before.
 
 ## Commit messages
 
@@ -145,6 +159,7 @@ provenance open --record <id>
 provenance edit <id> --reason "..." [flags]      # revise <id> opens $EDITOR: humans only
 provenance add-scope --record <id> [--dry-run]
 provenance complete --record <id> [--force]
+provenance complete <id> [<id> ...] | --with-children <blueprint-id> [--force]   # one shared, deduplicated spec run
 provenance deprecate --record <id> --reason "..."
 provenance repin <id> --reason "..." [--to N]
 provenance lint [--record <id>] [--warn|--info|--all] | check --staged | check --commit <sha> | check --range a..b | check --evidence

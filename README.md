@@ -482,7 +482,7 @@ existing `.provenance.yml` without `--force` (the old file is kept as
 | --- | --- |
 | Records and versions | `create`, `open`, `revise`, `edit` (`--set-spec`, `--refresh-specs`, `--add-scope` …), `add-scope`, `complete`, `deprecate`, `repin`, `history`, `diff`, `status` |
 | Checks | `lint` (human, json, SARIF), `check --staged`, `--commit`, `--range`, `--evidence` (human, SARIF), `run-specs`, `stale` |
-| Proof | `complete` records evidence; `evidence refresh` re-verifies after a code-only change |
+| Proof | `complete` records evidence (`complete <id> <id> ...` or `complete --with-children <blueprint>` seals several records with one deduplicated spec run); `evidence refresh` re-verifies after a code-only change |
 | Understanding | `next` (the single next action), `context` (a path or a record), `govern` (which records govern files), `graph` (human, json, dot), `search` (offline BM25) |
 | Enforcement | `reconcile` (default-deny write lock), `hooks install` (pre-commit, commit-msg, opt-in pre-push) |
 | Repo upkeep | `init` (scaffold a new project), `migrate` (v1 to v2), `compile` (rebuild the manifest), `sync` (shared-repo cache) |
