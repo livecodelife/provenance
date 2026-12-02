@@ -1,0 +1,68 @@
+id: prov-2026-41fb548c
+version: 13
+content_hash: sha256:dbc23f10310c4d581247bb187eade3f54d08eede55c590fe51b05fbddc2b9344
+parent_hash: sha256:74a491502154d81b25b888991840c874f51db93be67880e86bcdb315da651690
+reason: complete accepts several records and --with-children, runComplete delegates to the batch path; intent rewritten at behaviour level
+author: calebcowen@gmail.com
+created_at: "2026-12-01T23:10:34Z"
+spec_hashes:
+  - sha256:5033605788782cdfcb6265ae9e9a9ca9482270e13b5c8e496ad1063ae3e81fde
+content:
+  id: prov-2026-41fb548c
+  title: provenance complete command
+  type: imprint
+  created_at: "2026-10-15"
+  author: calebcowen@gmail.com
+  intent: |-
+    The provenance complete command: it marks one or more open records as implemented, sealing each at the current HEAD. Two files.
+
+    Wiring, cmd/provenance/complete_cmd.go (cobra package): a top-level command, use "complete [id ...]", short "Mark an open record as implemented (seals it at HEAD)", arbitrary arity (any number of positional record ids). Flags, none with a short form:
+    - record (string, default empty): "Record to mark as implemented"
+    - with-children (string, default empty): "Complete every record that implements this blueprint, then the blueprint itself"
+    - force (bool, default false): "Skip the spec existence check and spec runs"
+    The run function calls runComplete with the command's output writer, the command and the positional args.
+
+    Logic, cmd/provenance/complete_run.go (go package, package main). Imports, each its own import, exactly these: fmt, io, sort, strings, github.com/spf13/cobra, github.com/livecodelife/provenance/record (types), github.com/livecodelife/provenance/scope. Declarations:
+    - commitsForRecord(r *repo, rec *record.Record) []string: the hashes of every commit, on any branch, whose message carries the record's tag, for the record's id and for each of its aliases. A tag is the id in square brackets, optionally followed by @ and a version number. It runs git log with --all, extended regular expression grep and the format %H through the repo's git method. A failing git call for one id is skipped. Hashes are trimmed, empty lines are dropped, each hash appears once, in the order found (id first, then aliases in order).
+    - filesInCommits(r *repo, commits []string) []string: the sorted, deduplicated list of the repo-relative paths changed by the given commits, from git show with --name-only and an empty format for each commit through the repo's git method. A failing git call for one commit is skipped; trimmed lines that are empty are dropped.
+    - overlappingSealed(self *record.Record, all []*record.Record, files []string) []*record.Record: the records in all, in order, other than self (compared by pointer), whose status is implemented and whose sealed_at_sha is not empty and whose scope covers at least one of the files, using scope.InScope(rec, file), which returns a boolean and an error; an error counts as not covered. Each record appears once.
+    - overlapMode(v string) string: "warn" and "off" are returned unchanged; every other value, including the empty string, gives "block".
+    - recordList(recs []*record.Record) string: one line per record, made of four spaces, a middle dot, a space, the id, a space, an em dash, a space, the title and a newline; the empty list gives the empty string.
+    - runComplete(out io.Writer, cmd *cobra.Command, args []string) error: opens the repo with openRepo(cmd) (returns the repo and an error; the error is returned), reads the record string flag, the with-children string flag and the force bool flag, builds the list of requested ids from the positional args in order followed by the record flag when it is not empty, and returns an error whose message is: required flag(s) "record" not set when that list is empty and with-children is empty. Otherwise it returns the result of runCompleteBatch(out, r, ids, withChildren, force), which owns resolution, deduplication, spec runs, sealing and the summary.
+
+    With exactly one id the command behaves as completing a single record always has: the same output, the same errors and the same rollbacks, and no summary. Sealing a record means: it must be a v2 record, not already implemented, allowed to move to implemented, and (unless force) have its associated spec files on disk; its status becomes implemented and its sealed_at_sha the current HEAD, without changing its version, the manifest or the snapshots; the record must still pass validation; its associated specs must pass (unless force or the spec running is disabled in the config); sealed records whose scope covers files changed by commits tagged with this record have their specs re-run, blocking in block mode and only warning in warn mode; evidence is recorded with runner "provenance complete" through recordEvidence when specs were verified, otherwise a warning says why not; the record and its evidence files are auto-committed with the message "Complete provenance record" and the record's tag; reconcileQuietly(r) runs before the final success print; and a warning, which never blocks, lists records that implement it and are not implemented yet (deprecated ones do not count), with one line per record (id, status, title) and a line saying to complete the imprints first. A failure at any step restores the record file to its content before the command.
+  constraints:
+    - 'cmd/provenance/complete_test.go is the hand-written gate: seal at HEAD with the version and manifest unchanged; refusals; missing specs and --force; failing own specs and the lint gate roll back byte for byte; auto-commit [id@N] and its rollback; overlap teeth in block, warn and off.'
+    - complete leaves the record's version unchanged
+    - complete leaves the manifest unchanged
+    - If any step of complete fails, the record file is restored to its content before the command
+    - If the auto-commit of complete is rejected, the evidence files recorded by the run are removed and the record file is unstaged
+    - If any step of complete fails, the manifest and the version snapshots are unchanged
+    - complete accepts any number of positional record ids
+    - complete merges positional ids and the record flag into one list, positional ids first, without duplicates, keeping their order
+    - complete accepts a with-children flag holding a blueprint id and then also completes the unimplemented, non-deprecated records that implement it, with the blueprint last
+    - 'complete without any id, record flag or with-children flag fails with the message: required flag(s) "record" not set'
+    - 'complete with exactly one id behaves exactly as it did for one record: same output, same errors, same rollbacks'
+    - runComplete returns the error of runCompleteBatch unchanged
+    - runComplete is declared as runComplete(out io.Writer, cmd *cobra.Command, args []string) error and takes openRepo(cmd *cobra.Command) (*repo, error) from common_run.go
+    - runCompleteBatch(out io.Writer, r *repo, ids []string, withChildren string, force bool) error is defined in complete_multi_run.go and is called by runComplete
+    - overlapMode returns block for any value other than warn and off
+    - recordList returns the empty string for an empty list
+    - overlappingSealed never returns the record being completed
+  affected_scope:
+    - cmd/provenance/main.go
+    - cmd/provenance/complete_cmd.go
+    - cmd/provenance/complete_run.go
+    - cmd/provenance/complete_test.go
+    - cmd/provenance/check_commits_run.go
+    - cmd/provenance/evidence_run.go
+    - cmd/provenance/check_run.go
+    - cmd/provenance/check_test.go
+    - cmd/provenance/check_cmd.go
+    - cmd/provenance/complete_pending_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/complete_test.go
+  tags:
+    - cli

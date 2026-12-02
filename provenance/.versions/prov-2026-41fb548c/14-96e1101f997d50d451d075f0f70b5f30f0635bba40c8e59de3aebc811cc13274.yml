@@ -1,0 +1,90 @@
+id: prov-2026-41fb548c
+version: 14
+content_hash: sha256:96e1101f997d50d451d075f0f70b5f30f0635bba40c8e59de3aebc811cc13274
+parent_hash: sha256:dbc23f10310c4d581247bb187eade3f54d08eede55c590fe51b05fbddc2b9344
+reason: constraints one requirement each, behaviour in words, import and collaborator wording corrected
+author: calebcowen@gmail.com
+created_at: "2026-12-01T23:14:45Z"
+spec_hashes:
+  - sha256:5033605788782cdfcb6265ae9e9a9ca9482270e13b5c8e496ad1063ae3e81fde
+content:
+  id: prov-2026-41fb548c
+  title: provenance complete command
+  type: imprint
+  created_at: "2026-10-15"
+  author: calebcowen@gmail.com
+  intent: |-
+    The provenance complete command: it marks one or more open records as implemented, sealing each at the current HEAD.
+
+    Wiring, in cmd/provenance/complete_cmd.go: a top-level command used as "complete [id ...]", with the short description "Mark an open record as implemented (seals it at HEAD)" and any number of positional ids. It has a string flag record ("Record to mark as implemented"), a string flag with-children ("Complete every record that implements this blueprint, then the blueprint itself") and a boolean flag force ("Skip the spec existence check and spec runs"), none with a short form, all defaulting to empty or false. Its run function calls runComplete with the command's output writer, the command and the positional args.
+
+    Logic, in cmd/provenance/complete_run.go: runComplete reads the flags, merges the ids and hands them to the batch completion, which does the sealing. The file also holds the helpers sealing uses: commitsForRecord, filesInCommits, overlappingSealed, overlapMode and recordList.
+  constraints:
+    - 'cmd/provenance/complete_test.go is the hand-written gate: seal at HEAD with the version and manifest unchanged; refusals; missing specs and --force; failing own specs and the lint gate roll back byte for byte; auto-commit [id@N] and its rollback; overlap teeth in block, warn and off.'
+    - complete leaves the record's version unchanged
+    - complete leaves the manifest unchanged
+    - If any step of complete fails, the record file is restored to its content before the command
+    - If the auto-commit of complete is rejected, the evidence files recorded by the run are removed and the record file is unstaged
+    - If any step of complete fails, the manifest and the version snapshots are unchanged
+    - The command is used as complete followed by optional ids
+    - The command accepts any number of positional record ids
+    - The command has a string flag record with no short form and an empty default
+    - The command has a string flag with-children with no short form and an empty default
+    - The command has a boolean flag force with no short form and a false default
+    - The run function calls runComplete with the command's output writer, the command and the positional args
+    - complete_run.go imports errors, fmt, io, sort, strings, github.com/spf13/cobra (as a value), github.com/livecodelife/provenance/record (for its types) and github.com/livecodelife/provenance/scope
+    - runComplete takes an output writer, the command and the positional args, and returns an error
+    - runComplete opens the repo with openRepo, defined in common_run.go, which takes the command and returns the repo and an error
+    - An error from openRepo is returned unchanged
+    - runComplete merges the positional ids and the record flag into one list
+    - The positional ids come first, in the order given, followed by the record flag when it is not empty
+    - Duplicates in the list are removed when the targets are resolved, keeping the first appearance
+    - 'When no id, no record flag and no with-children flag is given runComplete returns an error whose message is: required flag(s) "record" not set'
+    - runComplete returns the result of runCompleteBatch, which takes the output writer, the repo, the list of ids, the with-children string and the force boolean and returns an error, defined in complete_multi_run.go
+    - runComplete returns the error of runCompleteBatch unchanged
+    - 'With exactly one id complete behaves exactly as it did for one record: the same output, errors and rollbacks'
+    - commitsForRecord takes the repo and a record and returns a list of commit hash strings
+    - commitsForRecord searches every branch
+    - commitsForRecord searches for the record's id and for each of its aliases
+    - A commit matches when its message carries the id in square brackets, optionally followed by an at sign and a version number
+    - commitsForRecord runs git log through the repo's git method, which takes git arguments as separate strings and returns the output text and an error
+    - A git failure for one id is skipped
+    - Hashes are trimmed and empty lines dropped
+    - Each hash appears once, in the order found, the record's id before its aliases
+    - filesInCommits takes the repo and a list of commit hashes and returns a list of repo-relative path strings
+    - filesInCommits lists the changed paths of each commit with git show
+    - A git failure for one commit is skipped
+    - The paths are trimmed and empty lines dropped
+    - The paths are deduplicated and sorted
+    - overlappingSealed takes the record being completed, a list of all records and a list of file paths, and returns a list of records
+    - overlappingSealed never returns the record being completed, which is compared by identity
+    - overlappingSealed returns only records whose status is implemented
+    - overlappingSealed returns only records whose sealed_at_sha is not empty
+    - overlappingSealed returns only records whose scope covers at least one of the files
+    - Scope coverage is decided by scope.InScope, from the scope package, which takes a record and a path and returns a boolean and an error
+    - An error from scope.InScope counts as not covered
+    - overlappingSealed keeps the order of the list of all records and lists each record once
+    - overlapMode takes a string and returns a string
+    - overlapMode returns warn for warn
+    - overlapMode returns off for off
+    - overlapMode returns block for any other value, including the empty string
+    - recordList takes a list of records and returns text
+    - recordList writes one line per record, in order, made of four spaces, a middle dot, a space, the id, a space, an em dash, a space and the title
+    - recordList returns the empty string for an empty list
+  affected_scope:
+    - cmd/provenance/main.go
+    - cmd/provenance/complete_cmd.go
+    - cmd/provenance/complete_run.go
+    - cmd/provenance/complete_test.go
+    - cmd/provenance/check_commits_run.go
+    - cmd/provenance/evidence_run.go
+    - cmd/provenance/check_run.go
+    - cmd/provenance/check_test.go
+    - cmd/provenance/check_cmd.go
+    - cmd/provenance/complete_pending_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/complete_test.go
+  tags:
+    - cli
