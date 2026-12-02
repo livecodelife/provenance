@@ -1,7 +1,7 @@
 id: prov-2026-22b77e30
 title: complete several records with one deduplicated spec run
 type: blueprint
-status: open
+status: implemented
 version: 3
 reason: decide the blueprint at its turn in the sealing loop using every failure recorded so far
 created_at: "2026-12-01"
@@ -45,7 +45,7 @@ affected_scope:
   - cmd/provenance/complete_pending_test.go
 forbidden_scope: []
 related: []
-sealed_at_sha: ""
+sealed_at_sha: f7d43ae323f9c45e88bf49e4afe2580c013474e1
 associated_specs:
   - path: cmd/provenance/complete_multi_test.go
     run_command: go test ./cmd/provenance/ -count=1
