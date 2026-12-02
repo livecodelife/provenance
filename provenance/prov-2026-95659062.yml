@@ -1,7 +1,7 @@
 id: prov-2026-95659062
 title: planSpecRuns builds the deduplicated spec plan
 type: imprint
-status: open
+status: implemented
 version: 3
 reason: the batch completion tests changed on disk
 created_at: "2026-12-01"
@@ -36,7 +36,7 @@ forbidden_scope: []
 implements: prov-2026-22b77e30
 implements_version: 3
 related: []
-sealed_at_sha: ""
+sealed_at_sha: d9f194492370b93a88f4fa172eb8f286a0072264
 associated_specs:
   - path: cmd/provenance/complete_multi_test.go
     run_command: go test ./cmd/provenance/ -count=1
