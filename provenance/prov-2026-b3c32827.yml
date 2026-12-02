@@ -1,7 +1,7 @@
 id: prov-2026-b3c32827
 title: specRunKey identifies a spec run by command and content
 type: imprint
-status: open
+status: implemented
 version: 2
 reason: state field names, pointer and value types, and key lookup shapes in words
 created_at: "2026-12-01"
@@ -34,7 +34,7 @@ forbidden_scope: []
 implements: prov-2026-409e803e
 implements_version: 14
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 6b7bbf9c0c697beee31e7c82469aeb57370c0ab2
 associated_specs:
   - path: cmd/provenance/run_specs_test.go
     run_command: go test ./cmd/provenance/ -count=1
