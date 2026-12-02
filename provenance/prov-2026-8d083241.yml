@@ -1,7 +1,7 @@
 id: prov-2026-8d083241
 title: overlapGate verifies sealed records touched by a completion
 type: imprint
-status: open
+status: implemented
 version: 5
 reason: align printed text and command building with the original behaviour character for character
 created_at: "2026-12-01"
@@ -60,7 +60,7 @@ forbidden_scope: []
 implements: prov-2026-22b77e30
 implements_version: 3
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 9c304acbf7de3a9e0104b5b392bcc45435450297
 associated_specs:
   - path: cmd/provenance/complete_multi_test.go
     run_command: go test ./cmd/provenance/ -count=1
