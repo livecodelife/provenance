@@ -1,0 +1,46 @@
+id: prov-2026-ca79faf0
+version: 3
+content_hash: sha256:2698e8094ba99ff862945602462ee1d265547abb66adefb3f209cb89b0a21fd5
+parent_hash: sha256:7a6d26a90f9140bea0d3a057f3f911a8dcde666c034151ef25c4fc293da699bc
+reason: the batch completion tests changed on disk
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:34:34Z"
+spec_hashes:
+  - sha256:4949c2d31f179d9b6ffb37745a42196b926505a8a001686a951f0b0dfed498ee
+  - sha256:0596a72db1978e8c423f01d625fd34c70aab1addfdcc777b5b5716a4af5c79c9
+content:
+  id: prov-2026-ca79faf0
+  title: pendingChildrenWarning warns about records still to complete
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The pendingChildrenWarning function warns, without blocking, that records implementing a completed record are not implemented yet.
+  constraints:
+    - The function lives in cmd/provenance/complete_multi_run.go, package main
+    - The function adds no imports of its own
+    - The function pendingChildrenWarning takes an output writer, a record and a list of all records
+    - The function returns nothing
+    - The record type comes from the record package
+    - The ctxClean function, defined in context_run.go, takes a string and a maximum length number and returns a string
+    - The pending records are those in the list whose implements field equals the record's id
+    - Only pending records whose status is neither implemented nor deprecated are listed
+    - When there are no pending records nothing is printed
+    - The pending records are sorted by id
+    - 'The heading is a blank line and then: ⚠ <n> record(s) that implement <id> are not implemented yet:'
+    - Each pending record is listed on its own line as four spaces, a middle dot, a space, the id, two spaces, the status, two spaces and the title
+    - The title is cut to at most 100 characters with ctxClean
+    - 'The warning ends with the line, indented by two spaces: Complete the imprints first, then the record they implement.'
+    - The warning ends with a blank line
+    - cmd/provenance/complete_pending_test.go is the spec
+    - The list of records is a list of pointers to records (the slice element type is a pointer to the record type of the record package)
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_multi_test.go
+    - cmd/provenance/complete_pending_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 3
+  associated_specs:
+    - path: cmd/provenance/complete_multi_test.go
+    - path: cmd/provenance/complete_pending_test.go
+  tags:
+    - cli
