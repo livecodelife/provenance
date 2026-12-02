@@ -1,0 +1,45 @@
+id: prov-2026-0fc863f2
+title: commitsForRecord lists the commits tagged with a record
+type: imprint
+status: open
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The commitsForRecord function lists the commits, on any branch, that are tagged with a record's id or one of its aliases.
+constraints:
+  - The function lives in cmd/provenance/complete_run.go, package main
+  - The function adds no imports of its own
+  - The function commitsForRecord takes the repo and a record
+  - The function returns a list of commit hash strings
+  - The repo type and its git method are defined in common_run.go
+  - The git method takes git arguments as separate strings and returns the output text and an error
+  - The record type comes from the record package
+  - The function searches every branch
+  - The function searches for the record's id
+  - The function searches for each of the record's aliases
+  - The record's id is searched before its aliases
+  - A commit matches when its message carries the id in square brackets
+  - A commit also matches when the id is followed by an at sign and a version number inside the brackets
+  - The search uses git log with an extended regular expression and the commit hash as format
+  - A git failure for one id is skipped
+  - Each hash is trimmed
+  - Empty lines are dropped
+  - Each hash appears once
+  - The hashes keep the order in which they were found
+  - cmd/provenance/complete_test.go is the spec
+affected_scope:
+  - cmd/provenance/complete_run.go
+  - cmd/provenance/complete_test.go
+forbidden_scope: []
+implements: prov-2026-409e803e
+implements_version: 14
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: cmd/provenance/complete_test.go
+    run_command: go test ./cmd/provenance/ -count=1
+associated_traces: []
+monitors: []
+tags:
+  - cli
