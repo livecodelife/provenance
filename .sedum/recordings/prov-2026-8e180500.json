@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-8e180500",
+      "gen": "sha256:0fbc0e8b334a935e9eb645009837a554a10b3020a031f103d17f6439ed92bc86",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "check_sparse_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func stagedChildren(r *repo, id string) ([]string, error) {\n\tcands, err := stagedGrepIDs(r, []string{\"-F\", \"-e\", id})\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tvar kids []string\n\tfor _, c := range cands {\n\t\trec, ok := stagedRecord(r, c)\n\t\tif !ok {\n\t\t\tcontinue\n\t\t}\n\t\tif rec.Implements == id {\n\t\t\tkids = append(kids, c)\n\t\t}\n\t}\n\treturn kids, nil\n}",
+                "file": "cmd/provenance/check_sparse_run.go",
+                "name": "stagedChildren"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedChildren"
+          },
+          "kwargs": {
+            "code": "func stagedChildren(r *repo, id string) ([]string, error) {\n\tcands, err := stagedGrepIDs(r, []string{\"-F\", \"-e\", id})\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tvar kids []string\n\tfor _, c := range cands {\n\t\trec, ok := stagedRecord(r, c)\n\t\tif !ok {\n\t\t\tcontinue\n\t\t}\n\t\tif rec.Implements == id {\n\t\t\tkids = append(kids, c)\n\t\t}\n\t}\n\treturn kids, nil\n}",
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedChildren"
+          },
+          "kwargs_hash": "sha256:ed4a5bc42acfb9b073b85cb826ec2292d9f6ff3b22ccf92ab515a3119e836fc5",
+          "body": "sha256:6eaf4ce56c9cd3a1ae68a0d4925e0cec74be4af45b1ab323edfa7aaace41dcd6"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+id: prov-2026-9f4d6222
+version: 4
+content_hash: sha256:5d9c970ba57ce8b7efd7e2c55ac57f5d9a1b3097bbcd32e9819b6eaea7042c82
+parent_hash: sha256:ea22d877efc65b1b806f61a89ae89472a7512ddd28455cf61f3729ef31a26a81
+reason: FilesStore declares an optional CacheRoot field; its cache-backed methods are specified on their own
+author: calebcowen@gmail.com
+created_at: "2026-12-01T10:27:37Z"
+spec_hashes:
+  - sha256:c98cee30c441ae19a96fba4fe6626034f03b71f58b57beb6624480d4cf469dfc
+content:
+  id: prov-2026-9f4d6222
+  title: 'Version snapshots and files store: format, bump rules, immutability'
+  type: imprint
+  created_at: "2026-10-15"
+  author: calebcowen@gmail.com
+  intent: |
+    Snapshot file (provenance/.versions/<id>/<version>-<hex>.yml, hex = the
+    content_hash without its "sha256:" prefix): {id, version, content_hash,
+    parent_hash, reason, reason_kind, author, created_at (RFC3339 UTC),
+    spec_hashes, content}. content is the full record minus status,
+    sealed_at_sha, version and reason (those live in the envelope or are
+    lifecycle), so history and diff can show title or tag edits too.
+    spec_hashes stores each associated spec's hash (null when unresolved), so
+    content_hash can be recomputed and verified from the snapshot alone.
+
+    Store interface: List, Load (current record + its Document), Save (codec),
+    Versions, Snapshot(id, version), Append(snapshot). FilesStore implements it
+    over a repo root. Commit(record, reason, kind, author, now) is the one bump
+    path: it refuses a deprecated record (terminal), computes content_hash,
+    writes version = latest+1 with parent_hash = latest's hash, requires a
+    reason for every version after 1, allows a reason-only version (same
+    content_hash), refuses a bump with neither a
+    content change nor a reason, reopens an implemented record (DESIGN:
+    editing an implemented record returns it to open), and only then rewrites
+    the record file.
+  constraints:
+    - Append never overwrites; an existing snapshot path with different bytes is an error, identical bytes is a no-op.
+    - Append checks version = latest+1 and parent_hash = latest content_hash.
+    - Reading a snapshot verifies its content_hash against content + spec_hashes.
+    - Snapshot content drops every spec run_command, since snapshots are what publishing copies and run_command is never published.
+    - FilesStore has an optional field CacheRoot of type string, the repository root the parse cache belongs to; an empty CacheRoot means Root
+  affected_scope:
+    - record/snapshot.go
+    - record/store.go
+    - record/store_test.go
+    - record/store_cache_test.go
+  implements: prov-2026-20c3360e
+  implements_version: 6
+  associated_specs:
+    - path: record/store_test.go

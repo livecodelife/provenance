@@ -1,0 +1,91 @@
+id: prov-2026-87577961
+version: 6
+content_hash: sha256:74a528371167d14a2d89845eaed9caac4a1ebf50e7740544ab0b25144a3aa6ac
+parent_hash: sha256:11d7020dba04ace779456ef11938311bf85986bf2d71428a4cc5d0b5c883c908
+reason: Attach the proof test for the new behaviour
+author: calebcowen@gmail.com
+created_at: "2026-12-01T20:47:11Z"
+spec_hashes:
+  - sha256:9850b8b30ed6631baa35c47481def1f29172613b5763a891d5fd3b1cd5a72671
+  - sha256:4b6c441578f833a280e235a1b37355cdad928423402a48d5e88cd49b9398dc0b
+content:
+  id: prov-2026-87577961
+  title: Version manifest in record, shared by CLI/migrate, checked by PROV026
+  type: blueprint
+  created_at: "2026-10-15"
+  author: calebcowen@gmail.com
+  intent: |
+    The version manifest (.provenance/versions.jsonl: one sorted
+    {id, version, content_hash} line per record with snapshots, rewritten by
+    every bump) gets one definition in the record package instead of copies in
+    the CLI and migrate:
+    - record.ManifestLine, record.BuildManifest(store) (latest snapshot of each
+      record that has one, sorted by id), record.MarshalManifest (canonical
+      bytes: one compact JSON object per line, keys in id/version/content_hash
+      order, trailing newline) and record.ParseManifest (strict: rejects unknown
+      keys, duplicates, unsorted ids, malformed lines).
+    - migrate.ManifestLine becomes an alias of record.ManifestLine.
+    - lint PROV026 extension: when Options.ManifestPath is set, the file must
+      equal MarshalManifest(BuildManifest(store)). Each difference is one
+      PROV026 issue on the record concerned (missing line, stale version or
+      hash, line for a record with no snapshots or no file) or one repo-level
+      issue (missing file while snapshots exist, unparseable, unsorted).
+    Also: lint.ResolveTag(store, Tag) resolves a
+    commit tag to {ID, Version, Snapshot, ViaAlias}: [id@N] is snapshot N (error
+    if missing), a bare [id] is the record's current version, an alias resolves
+    to the record that lists it. A bare tag means "the version at that commit":
+    at check --staged that is the current version; for history the caller
+    passes the version it got from git.
+    The CLI keeps writing the file; it can switch to BuildManifest and
+    MarshalManifest so writer and checker cannot drift.
+  constraints:
+    - MarshalManifest(BuildManifest(store)) is byte-identical to what prov-cli writeManifest produces today for the same store (checked in a test against a fixture copy of its output format).
+    - 'Every PROV026 manifest finding has a test: missing file, missing line, stale version, stale hash, extra line, unsorted, unparseable; and a matching manifest yields none.'
+    - ResolveTag has tests for versioned, bare, alias, ambiguous alias, missing snapshot and unknown id.
+    - Lint without ManifestPath behaves exactly as before (parity and migrated-output tests still pass).
+    - lint.Options has an optional field ManifestIDs of type map from string to bool
+    - A record id is in the ManifestIDs set when the map has it as a key with the value true
+    - 'With ManifestIDs nil, the expected manifest lines are the lines record.BuildManifest builds for every record of the store (parameter: the store; returns a slice of record.ManifestLine, each with a string ID, an int Version and a string ContentHash, and an error)'
+    - With ManifestIDs set, the expected lines are built only for the records in the set
+    - With ManifestIDs set, the record ids come from the store's List method (no parameters; returns the sorted record ids as a slice of strings and an error), keeping those in the set
+    - 'With ManifestIDs set, the versions of a record come from the store''s Versions method (parameter: a record id string; returns the versions as an ascending slice of int and an error)'
+    - With ManifestIDs set, a record in the set with no versions adds no expected line
+    - 'With ManifestIDs set, the latest snapshot of a record comes from the store''s Snapshot method (parameters: a record id string and a version int; returns a pointer to record.Snapshot and an error) called with the last version'
+    - With ManifestIDs set, the expected line of a record has the record id, the snapshot's Version and the snapshot's ContentHash
+    - With ManifestIDs set, an error from List, Versions or Snapshot is returned by the manifest check
+    - 'The manifest file is read from the path the linter''s path method returns for Options.ManifestPath (parameter: a path string; returns the path resolved against Options.Root as a string)'
+    - A manifest file that does not exist adds no issue when there are no expected lines
+    - A manifest file that does not exist ends the check with a nil error
+    - A manifest file that cannot be read for another reason ends the check with that read error
+    - 'The manifest bytes are parsed with record.ParseManifest (parameter: the bytes; returns a slice of record.ManifestLine and an error)'
+    - A manifest that fails to parse ends the check with a nil error
+    - With ManifestIDs set, manifest lines whose id is not in the set are ignored
+    - 'Issues are added through the linter''s add method (parameters: a rule string, a pointer to record.Record, a field string, a severity, a format string and format arguments; returns nothing)'
+    - Every issue of the manifest check has the rule PROV026
+    - Every issue of the manifest check has the severity error
+    - Every issue of the manifest check has the field manifest
+    - A manifest file that does not exist, with at least one expected line, adds one issue with no record id
+    - That issue's message is "Version manifest <path> is missing but <n> records have snapshots. Rebuild it from the snapshots.", with Options.ManifestPath in place of <path> and the number of expected lines in place of <n>
+    - A manifest that fails to parse adds one issue with no record id
+    - 'That issue''s message is "Version manifest <path> is malformed: <error>", with Options.ManifestPath in place of <path> and the parse error text in place of <error>'
+    - An expected line with no manifest line adds an issue on that record
+    - That issue's message is "Version manifest has no line for this record (snapshots are at version <n>).", with the snapshot version in place of <n>
+    - An expected line whose manifest line has another version or another content hash adds an issue on that record
+    - That issue's message is "Version manifest says version <v> (<hash>) but the latest snapshot is version <w> (<hash2>).", with the manifest line's version and hash in place of <v> and <hash>, and the snapshot's version and hash in place of <w> and <hash2>
+    - A manifest line whose id has no expected line and whose record is loaded adds an issue on that record
+    - That issue's message is "Version manifest lists version <n> but this record has no snapshots.", with the line's version in place of <n>
+    - A manifest line whose id has no expected line and whose record is not loaded adds an issue carrying that id
+    - That issue's message is "Version manifest lists <id>, which has no record file.", with the id in place of <id>
+    - With ManifestIDs set, the count in the missing-manifest message is the number of records in the set that have snapshots
+    - The manifest check adds no imports; record and sort are already imported by lint/lint.go
+  affected_scope:
+    - record/manifest.go
+    - record/manifest_test.go
+    - lint/lint.go
+    - lint/lint_test.go
+    - lint/commit.go
+    - migrate/apply.go
+    - lint/manifest_ids_test.go
+  associated_specs:
+    - path: record/manifest_test.go
+    - path: lint/manifest_ids_test.go

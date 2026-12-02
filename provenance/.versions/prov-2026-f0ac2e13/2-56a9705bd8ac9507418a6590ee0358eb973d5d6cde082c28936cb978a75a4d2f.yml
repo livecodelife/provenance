@@ -1,0 +1,32 @@
+id: prov-2026-f0ac2e13
+version: 2
+content_hash: sha256:56a9705bd8ac9507418a6590ee0358eb973d5d6cde082c28936cb978a75a4d2f
+parent_hash: sha256:8f9f67c9880700622430c624515eb63df34a6e61ecffcf9e5f0bc49314743bf2
+reason: The cache test stores JSON values
+author: calebcowen@gmail.com
+created_at: "2026-12-01T21:14:07Z"
+spec_hashes:
+  - sha256:64e125a392a118d84593e9a511a3ad5e341f21d444a898028b625c0fe8c9ba87
+content:
+  id: prov-2026-f0ac2e13
+  title: LoadSnapshot method of IndexCache
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The LoadSnapshot method returns the parsed snapshot in a file, using the cache.
+  constraints:
+    - The method is exported and declared on the pointer receiver *IndexCache
+    - The method receives a file path as a string
+    - The method returns a pointer to Snapshot and an error, in that order
+    - The method adds no imports
+    - 'The method calls the load method (parameters: the path string and the boolean true; returns a value of type any and an error)'
+    - When load returns an error the method returns a nil snapshot and that error
+    - When load succeeds the method returns the value as a *Snapshot and a nil error
+    - Only snapshots that UnmarshalSnapshot returned without error are stored in the cache
+    - The method does not verify a snapshot's content hash against its envelope or file name
+  affected_scope:
+    - record/indexcache.go
+  implements: prov-2026-5f281eb1
+  implements_version: 1
+  associated_specs:
+    - path: record/indexcache_test.go

@@ -1,0 +1,43 @@
+id: prov-2026-41cfe26a
+version: 1
+content_hash: sha256:81ae4429dfe54af9f94654abd06e8d5a19936175df55285282c8eafb0323ff3c
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-01T20:48:08Z"
+spec_hashes:
+  - sha256:719daf4151dba8e5fa63926afbfc0e688f8de8989445291cf14a0dd1fca24aa5
+content:
+  id: prov-2026-41cfe26a
+  title: byPath method of IndexCache
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The byPath method looks a parsed value up by the path key of a file.
+  constraints:
+    - The method is declared on the pointer receiver *IndexCache
+    - The method receives the repository-relative path key as a string, the modification time in nanoseconds as an int64, the size in bytes as an int64 and a boolean that is true for a snapshot
+    - The method returns a value of type any and a boolean, in that order
+    - The method adds no imports
+    - The method returns nil and false on a disabled cache
+    - The method holds the mutex only while it reads the cache's maps
+    - The method finds the path entry for the path key in Paths
+    - The method returns nil and false when there is no such entry
+    - The method returns nil and false when the entry's MTime differs from the given modification time
+    - The method returns nil and false when the entry's Size differs from the given size
+    - 'The method returns nil and false when the entry''s Key does not start with s: for a snapshot or r: for a record'
+    - The method returns nil and false when Values has no bytes for the entry's Key
+    - The method adds the entry's Key to the used map on a hit
+    - 'The method decodes the bytes with decodeCached (parameters: a byte slice and the snapshot boolean; returns a value of type any and a boolean) and returns that value and boolean'
+    - The method returns nil and false when decodeCached returns false
+    - idx is the IndexCache field of type pointer to indexFile, never nil
+    - Paths is the field of indexFile of type map from string to pathEntry
+    - Values is the field of indexFile of type map from string to byte slice
+    - used is the IndexCache field of type map from string to bool
+    - mu is the IndexCache field of type sync.Mutex
+  affected_scope:
+    - record/indexcache.go
+  implements: prov-2026-5f281eb1
+  implements_version: 1
+  associated_specs:
+    - path: record/indexcache_test.go

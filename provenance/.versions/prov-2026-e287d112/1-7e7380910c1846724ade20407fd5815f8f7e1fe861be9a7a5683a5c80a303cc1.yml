@@ -1,0 +1,36 @@
+id: prov-2026-e287d112
+version: 1
+content_hash: sha256:7e7380910c1846724ade20407fd5815f8f7e1fe861be9a7a5683a5c80a303cc1
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-01T21:12:20Z"
+spec_hashes:
+  - sha256:c038003e3e23d2ea5355c411dcf869c3510838ea9e18286a3a8ce4a24a8d780b
+content:
+  id: prov-2026-e287d112
+  title: stagedSparseFiles
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The stagedSparseFiles function adds the staged paths that are in the git index to the needed files of a staged check.
+  constraints:
+    - The function receives a pointer to a repo, the needed files as a slice of strings and the staged paths as a slice of strings, in that order, all paths relative to the repo root with forward slashes
+    - The repo type is the struct defined in common_run.go of package main
+    - The function returns a slice of strings and an error, in that order
+    - The function adds no imports; sort is imported once by another declaration in this file
+    - 'The function calls stagedIndexFiles (parameter: a pointer to a repo; returns a map from string to bool and an error)'
+    - The function returns a nil slice and the error when stagedIndexFiles fails
+    - The result contains every needed file
+    - The result contains each staged path that is a key of the indexed map with the value true
+    - The result does not contain a staged path that is not a key of the indexed map, such as a deleted file
+    - The result contains no other path
+    - The result is sorted with sort.Strings
+    - The result contains no duplicates
+  affected_scope:
+    - cmd/provenance/check_sparse_run.go
+    - cmd/provenance/check_sparse_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/check_sparse_test.go

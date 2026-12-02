@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-489d752b",
+      "gen": "sha256:cc88b02107a982b22af4f7b8b6ebc8c123ae613dba9143d2a515034c09ff46c4",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "record/indexcache.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "indexcache",
+            "pkg": "record"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func sharedIndexCache(root string) *IndexCache {\n\tif abs, err := filepath.Abs(root); err == nil {\n\t\troot = abs\n\t}\n\tindexCachesMu.Lock()\n\tdefer indexCachesMu.Unlock()\n\tif c, ok := indexCaches[root]; ok {\n\t\treturn c\n\t}\n\tc := OpenIndexCache(root)\n\tindexCaches[root] = c\n\treturn c\n}",
+                "file": "record/indexcache.go",
+                "name": "sharedIndexCache"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "record/indexcache.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "sharedIndexCache"
+          },
+          "kwargs": {
+            "code": "func sharedIndexCache(root string) *IndexCache {\n\tif abs, err := filepath.Abs(root); err == nil {\n\t\troot = abs\n\t}\n\tindexCachesMu.Lock()\n\tdefer indexCachesMu.Unlock()\n\tif c, ok := indexCaches[root]; ok {\n\t\treturn c\n\t}\n\tc := OpenIndexCache(root)\n\tindexCaches[root] = c\n\treturn c\n}",
+            "file": "record/indexcache.go",
+            "name": "sharedIndexCache"
+          },
+          "kwargs_hash": "sha256:71df9e6316640347e0bf993f69b1deb387e8da655c4ab63d504d1a2bf2e3d10a",
+          "body": "sha256:2828aecef0b3e45cb829a340a8eeee25dd87005e506248e30efa336adda4a5e1"
+        }
+      ]
+    }
+  ]
+}

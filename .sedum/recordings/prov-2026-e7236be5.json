@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-e7236be5",
+      "gen": "sha256:bfe7e37b6b65820d6983e288ffe9701d598577815526b61da7a8084489eaaf2b",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "record/indexcache.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "indexcache",
+            "pkg": "record"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func decodeCached(data []byte, snapshot bool) (any, bool) {\n\tif snapshot {\n\t\ts := new(Snapshot)\n\t\tif err := json.Unmarshal(data, s); err != nil {\n\t\t\treturn nil, false\n\t\t}\n\t\treturn s, true\n\t}\n\tr := new(Record)\n\tif err := json.Unmarshal(data, r); err != nil {\n\t\treturn nil, false\n\t}\n\treturn r, true\n}",
+                "file": "record/indexcache.go",
+                "name": "decodeCached"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "record/indexcache.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "decodeCached"
+          },
+          "kwargs": {
+            "code": "func decodeCached(data []byte, snapshot bool) (any, bool) {\n\tif snapshot {\n\t\ts := new(Snapshot)\n\t\tif err := json.Unmarshal(data, s); err != nil {\n\t\t\treturn nil, false\n\t\t}\n\t\treturn s, true\n\t}\n\tr := new(Record)\n\tif err := json.Unmarshal(data, r); err != nil {\n\t\treturn nil, false\n\t}\n\treturn r, true\n}",
+            "file": "record/indexcache.go",
+            "name": "decodeCached"
+          },
+          "kwargs_hash": "sha256:4a3222d3babc9ba6cd335b87845097d6ecbe15882475b6898db3f08ba7397794",
+          "body": "sha256:40e6be4357806affd3ec6d15e33ec64b417066aac0db3480a04f06791f4981a3"
+        }
+      ]
+    }
+  ]
+}

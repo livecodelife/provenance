@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-c245b2f1",
+      "gen": "sha256:5ab39d515ab740d11814886baa4f5f1dc33a944a9bbcb3c816fdb95f0dceec9b",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "check_sparse_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func stagedLocked(r *repo) ([]string, error) {\n\tids, err := stagedGrepIDs(r, []string{\"-F\", \"-e\", \"locked:\"})\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tvar locked []string\n\tfor _, id := range ids {\n\t\trec, ok := stagedRecord(r, id)\n\t\tif !ok {\n\t\t\tcontinue\n\t\t}\n\t\tif rec.Locked {\n\t\t\tlocked = append(locked, id)\n\t\t}\n\t}\n\treturn locked, nil\n}",
+                "file": "cmd/provenance/check_sparse_run.go",
+                "name": "stagedLocked"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/check_sparse_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedLocked"
+          },
+          "kwargs": {
+            "code": "func stagedLocked(r *repo) ([]string, error) {\n\tids, err := stagedGrepIDs(r, []string{\"-F\", \"-e\", \"locked:\"})\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tvar locked []string\n\tfor _, id := range ids {\n\t\trec, ok := stagedRecord(r, id)\n\t\tif !ok {\n\t\t\tcontinue\n\t\t}\n\t\tif rec.Locked {\n\t\t\tlocked = append(locked, id)\n\t\t}\n\t}\n\treturn locked, nil\n}",
+            "file": "cmd/provenance/check_sparse_run.go",
+            "name": "stagedLocked"
+          },
+          "kwargs_hash": "sha256:d60eba7c0574e2b2b612771439183e5bf7f90eb7207c881a0118da1da889ac50",
+          "body": "sha256:2cd47360d90e59c9c114a6567e327edb0260776c6bda4a1b42452a64fe1b8c7f"
+        }
+      ]
+    }
+  ]
+}

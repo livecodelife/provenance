@@ -1,0 +1,111 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-1b6e6ec7",
+      "gen": "sha256:85c3e630dff79b7d325923ec8c2b4370718b10c38b83d0c61922d3b61a3a0c2a",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "record/indexcache.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "indexcache",
+            "pkg": "record"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "record/indexcache.go",
+                "path": "bytes"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "record/indexcache.go",
+                "path": "encoding/gob"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func readIndexFile(path string) (*indexFile, bool) {\n\tdata, err := os.ReadFile(path)\n\tif err != nil {\n\t\treturn nil, false\n\t}\n\tvar idx indexFile\n\tif err := gob.NewDecoder(bytes.NewReader(data)).Decode(\u0026idx); err != nil {\n\t\treturn nil, false\n\t}\n\tif idx.Format != indexFormat {\n\t\treturn nil, false\n\t}\n\tif idx.Paths == nil {\n\t\tidx.Paths = map[string]pathEntry{}\n\t}\n\tif idx.Values == nil {\n\t\tidx.Values = map[string][]byte{}\n\t}\n\treturn \u0026idx, true\n}",
+                "file": "record/indexcache.go",
+                "name": "readIndexFile"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "record/indexcache.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "record/indexcache.go",
+            "path": "bytes"
+          },
+          "kwargs": {
+            "file": "record/indexcache.go",
+            "path": "bytes"
+          },
+          "kwargs_hash": "sha256:37b4c01edfa3f80803863cfb22e5e517e23aeab24b1ed1c81a728fd3c9ed3c27",
+          "body": "sha256:468731f6dd513df0a66690d4649dc9e7244c96de227d8e6ead98cc5e9747c57a"
+        },
+        {
+          "path": "record/indexcache.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "record/indexcache.go",
+            "path": "encoding/gob"
+          },
+          "kwargs": {
+            "file": "record/indexcache.go",
+            "path": "encoding/gob"
+          },
+          "kwargs_hash": "sha256:4abec65a26096a47be1a314e8c72c5aa532387dcd8df4d42dc78ec7b092b2a90",
+          "body": "sha256:093c9ad8d5950624919dda0d327ba96aa3d8bdb6d61f27c6c28bfdebfbe32a2b"
+        },
+        {
+          "path": "record/indexcache.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "readIndexFile"
+          },
+          "kwargs": {
+            "code": "func readIndexFile(path string) (*indexFile, bool) {\n\tdata, err := os.ReadFile(path)\n\tif err != nil {\n\t\treturn nil, false\n\t}\n\tvar idx indexFile\n\tif err := gob.NewDecoder(bytes.NewReader(data)).Decode(\u0026idx); err != nil {\n\t\treturn nil, false\n\t}\n\tif idx.Format != indexFormat {\n\t\treturn nil, false\n\t}\n\tif idx.Paths == nil {\n\t\tidx.Paths = map[string]pathEntry{}\n\t}\n\tif idx.Values == nil {\n\t\tidx.Values = map[string][]byte{}\n\t}\n\treturn \u0026idx, true\n}",
+            "file": "record/indexcache.go",
+            "name": "readIndexFile"
+          },
+          "kwargs_hash": "sha256:953bcb827dec2beb8507dbe3399d095c2cd1261651fe425be58e4b024cb339e9",
+          "body": "sha256:a78cc6d02fcdb7d5f0ede295965ee9537b927236428725c938ad9a7c37661a1c"
+        }
+      ]
+    }
+  ]
+}

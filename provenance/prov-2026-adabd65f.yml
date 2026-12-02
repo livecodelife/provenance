@@ -2,41 +2,38 @@ id: prov-2026-adabd65f
 title: provenance version command
 type: imprint
 status: implemented
-version: 1
-reason: ""
+version: 4
+reason: Attach the proof test for the new behaviour
 created_at: "2026-10-19"
 author: calebcowen@gmail.com
-intent: |-
-  The provenance version command (blueprint prov-2026-c8efa14f, section 1), in two files.
-
-  Wiring, cmd/provenance/version_cmd.go (cobra package): a top-level command, use "version", short "Print the provenance version", arity none. No flags.
-
-  Behaviour is fixed by cmd/provenance/version_test.go (prints exactly version.Version and a newline; an argument is refused).
-
-  Logic, cmd/provenance/version_run.go:
-
-  File cmd/provenance/version_run.go (go package, package main). Imports, each its own addImport, exactly these: fmt, io, github.com/spf13/cobra, github.com/livecodelife/provenance/version.
-
-  Declarations, in this order, each exactly one set* call (file kwarg cmd/provenance/version_run.go) whose code kwarg is the code below verbatim (gofmt-formatted, comments kept). Do not alter, reorder or add anything. A const or var group is one setConst or setVar named after its first name; setMethod takes receiver and name separately.
-
-    - setFunction name runVersion, code exactly:
-        func runVersion(out io.Writer, cmd *cobra.Command, args []string) error {
-        	_, err := fmt.Fprintln(out, version.Version)
-        	return err
-        }
-constraints: []
+intent: The provenance version command is wired as a top-level cobra command with the flags --build and --json, and runs runVersion.
+constraints:
+  - The command is defined in cmd/provenance/version_cmd.go by newVersionCmd, which returns a pointer to cobra.Command
+  - The command's Use is "version"
+  - The command's Short description is "Print the provenance version"
+  - The command takes no positional arguments, so an argument is refused
+  - The command has a boolean flag --build with the default false
+  - The usage text of --build says it also prints the build id
+  - The command has a boolean flag --json with the default false
+  - The usage text of --json says it prints the version and the build id as one JSON object
+  - 'The command''s RunE calls runVersion (defined in cmd/provenance/version_run.go; parameters in order: an io.Writer, a pointer to cobra.Command, a slice of string; returns an error)'
+  - The arguments of that call are the command's OutOrStdout writer, the command and the arguments
+  - The command is registered on the root command in cmd/provenance/main.go
+  - The file imports github.com/spf13/cobra as a value
 affected_scope:
   - cmd/provenance/version_cmd.go
-  - cmd/provenance/version_run.go
   - cmd/provenance/main.go
+  - cmd/provenance/version_build_test.go
 forbidden_scope: []
 implements: prov-2026-c8efa14f
 implements_version: 7
 related: []
-sealed_at_sha: 213774134f484aa6f9a161e4213bea10044b538b
+sealed_at_sha: 00a9b2159c243a4c56e8486a3d0d549976a71776
 associated_specs:
   - path: cmd/provenance/version_test.go
     run_command: go test ./cmd/provenance/ -count=1 -run VersionPrints
+  - path: cmd/provenance/version_build_test.go
+    run_command: go test ./cmd/provenance -count=1 -run 'TestVersionBuildCommandShape|TestVersionBuildDefaultIsOneLine'
 associated_traces: []
 monitors: []
 tags: []

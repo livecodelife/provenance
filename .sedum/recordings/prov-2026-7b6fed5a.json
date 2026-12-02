@@ -1,0 +1,66 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-7b6fed5a",
+      "gen": "sha256:5372e7f1a8d55f10dc12d1d7e4f1e6e8144ce99da535d344c1aa1f65e7c3a599",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "record/indexcache.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "indexcache",
+            "pkg": "record"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setMethod",
+              "kwargs": {
+                "code": "func (c *IndexCache) load(path string, snapshot bool) (any, error) {\n\tinfo, err := os.Stat(path)\n\tif err != nil {\n\t\tdata, rerr := os.ReadFile(path)\n\t\tif rerr != nil {\n\t\t\treturn nil, rerr\n\t\t}\n\t\tv, perr := parseFile(path, data, snapshot)\n\t\tif perr != nil {\n\t\t\treturn nil, perr\n\t\t}\n\t\treturn v, nil\n\t}\n\tkey, inRepo := c.relPath(path)\n\tmtime := info.ModTime().UnixNano()\n\tsize := info.Size()\n\tif inRepo {\n\t\tif v, ok := c.byPath(key, mtime, size, snapshot); ok {\n\t\t\treturn v, nil\n\t\t}\n\t}\n\tdata, err := os.ReadFile(path)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tck := contentKey(data, snapshot)\n\tif v, ok := c.byContent(ck, snapshot); ok {\n\t\tif inRepo {\n\t\t\tc.setPath(key, mtime, size, ck)\n\t\t}\n\t\treturn v, nil\n\t}\n\tv, err := parseFile(path, data, snapshot)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tif c.storeValue(ck, v) \u0026\u0026 inRepo {\n\t\tc.setPath(key, mtime, size, ck)\n\t}\n\treturn v, nil\n}",
+                "file": "record/indexcache.go",
+                "name": "load",
+                "receiver": "IndexCache"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "record/indexcache.go",
+          "action": "setMethod",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:8ea07fc52bbc260836983438ef08ad02746b86a1028c8b1a51b60eeb7b83cc2b",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "load",
+            "receiver": "IndexCache"
+          },
+          "kwargs": {
+            "code": "func (c *IndexCache) load(path string, snapshot bool) (any, error) {\n\tinfo, err := os.Stat(path)\n\tif err != nil {\n\t\tdata, rerr := os.ReadFile(path)\n\t\tif rerr != nil {\n\t\t\treturn nil, rerr\n\t\t}\n\t\tv, perr := parseFile(path, data, snapshot)\n\t\tif perr != nil {\n\t\t\treturn nil, perr\n\t\t}\n\t\treturn v, nil\n\t}\n\tkey, inRepo := c.relPath(path)\n\tmtime := info.ModTime().UnixNano()\n\tsize := info.Size()\n\tif inRepo {\n\t\tif v, ok := c.byPath(key, mtime, size, snapshot); ok {\n\t\t\treturn v, nil\n\t\t}\n\t}\n\tdata, err := os.ReadFile(path)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tck := contentKey(data, snapshot)\n\tif v, ok := c.byContent(ck, snapshot); ok {\n\t\tif inRepo {\n\t\t\tc.setPath(key, mtime, size, ck)\n\t\t}\n\t\treturn v, nil\n\t}\n\tv, err := parseFile(path, data, snapshot)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tif c.storeValue(ck, v) \u0026\u0026 inRepo {\n\t\tc.setPath(key, mtime, size, ck)\n\t}\n\treturn v, nil\n}",
+            "file": "record/indexcache.go",
+            "name": "load",
+            "receiver": "IndexCache"
+          },
+          "kwargs_hash": "sha256:e3326f74525981027e520dc2b99106014251b2e60539530da8e901ff2aa473d8",
+          "body": "sha256:ecf1d038dea7e8dc9b6e6b294d922d7bcf78495478d34873d4521a78ad402816"
+        }
+      ]
+    }
+  ]
+}

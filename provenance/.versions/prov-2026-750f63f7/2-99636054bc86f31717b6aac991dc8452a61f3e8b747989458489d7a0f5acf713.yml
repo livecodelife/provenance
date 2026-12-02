@@ -1,0 +1,34 @@
+id: prov-2026-750f63f7
+version: 2
+content_hash: sha256:99636054bc86f31717b6aac991dc8452a61f3e8b747989458489d7a0f5acf713
+parent_hash: sha256:7b7aa60944ea4704a64b5d09d86e83e4dfe9743b17f336949979e2d046edeb7f
+reason: The cache test stores JSON values
+author: calebcowen@gmail.com
+created_at: "2026-12-01T21:14:06Z"
+spec_hashes:
+  - sha256:64e125a392a118d84593e9a511a3ad5e341f21d444a898028b625c0fe8c9ba87
+content:
+  id: prov-2026-750f63f7
+  title: IndexCache type
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The IndexCache type holds one repository's parse cache in memory.
+  constraints:
+    - The file is record/indexcache.go and declares package record
+    - 'The type owns one value import: the standard library sync'
+    - IndexCache is an exported struct type
+    - 'IndexCache has a field root of type string: the absolute repository root'
+    - 'IndexCache has a field path of type string: the cache file path, empty when the cache is disabled'
+    - IndexCache has a field mu of type sync.Mutex, guarding idx, used and dirty
+    - 'IndexCache has a field idx of type pointer to indexFile: the entries in memory, never nil'
+    - 'IndexCache has a field used of type map from string to bool: the content keys hit or stored since the cache was opened'
+    - 'IndexCache has a field dirty of type bool: true when an entry was added or replaced since the cache was opened or last written'
+    - A cache is disabled exactly when its path field is the empty string; a disabled cache has an empty idx
+    - IndexCache has no other fields
+  affected_scope:
+    - record/indexcache.go
+  implements: prov-2026-5f281eb1
+  implements_version: 1
+  associated_specs:
+    - path: record/indexcache_test.go

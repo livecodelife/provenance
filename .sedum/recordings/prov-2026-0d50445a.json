@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-0d50445a",
+      "gen": "sha256:307939127bfb67b176356a2eb644a84eca36f9b2e0d90fe082732eebe115d1cd",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "record/indexcache.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "indexcache",
+            "pkg": "record"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func OpenIndexCache(root string) *IndexCache {\n\tabs, err := filepath.Abs(root)\n\tif err != nil {\n\t\tabs = root\n\t}\n\tempty := \u0026indexFile{\n\t\tFormat: indexFormat,\n\t\tPaths:  map[string]pathEntry{},\n\t\tValues: map[string][]byte{},\n\t}\n\tc := \u0026IndexCache{root: abs, used: map[string]bool{}, dirty: false}\n\tp, ok := indexCachePath(abs)\n\tif !ok {\n\t\tc.idx = empty\n\t\treturn c\n\t}\n\tc.path = p\n\tidx, ok := readIndexFile(p)\n\tif ok {\n\t\tc.idx = idx\n\t} else {\n\t\tc.idx = empty\n\t}\n\treturn c\n}",
+                "file": "record/indexcache.go",
+                "name": "OpenIndexCache"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "record/indexcache.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "OpenIndexCache"
+          },
+          "kwargs": {
+            "code": "func OpenIndexCache(root string) *IndexCache {\n\tabs, err := filepath.Abs(root)\n\tif err != nil {\n\t\tabs = root\n\t}\n\tempty := \u0026indexFile{\n\t\tFormat: indexFormat,\n\t\tPaths:  map[string]pathEntry{},\n\t\tValues: map[string][]byte{},\n\t}\n\tc := \u0026IndexCache{root: abs, used: map[string]bool{}, dirty: false}\n\tp, ok := indexCachePath(abs)\n\tif !ok {\n\t\tc.idx = empty\n\t\treturn c\n\t}\n\tc.path = p\n\tidx, ok := readIndexFile(p)\n\tif ok {\n\t\tc.idx = idx\n\t} else {\n\t\tc.idx = empty\n\t}\n\treturn c\n}",
+            "file": "record/indexcache.go",
+            "name": "OpenIndexCache"
+          },
+          "kwargs_hash": "sha256:a9ed19d1da03919814b5553c2acd0da34ad580bf25714009f9c969b67882d46b",
+          "body": "sha256:be539e737b5e5d554f1b59efed81ddd3f2453f83edc46ece354e4c68ea1c78d3"
+        }
+      ]
+    }
+  ]
+}

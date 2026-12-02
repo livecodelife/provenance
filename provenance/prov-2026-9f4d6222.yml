@@ -1,8 +1,8 @@
 id: prov-2026-9f4d6222
 title: 'Version snapshots and files store: format, bump rules, immutability'
 status: implemented
-version: 2
-reason: drop message ids, provisio-mgr attributions and history phrasing from the record text
+version: 6
+reason: Attach the proof test for the new behaviour
 created_at: "2026-10-15"
 author: calebcowen@gmail.com
 intent: |
@@ -30,19 +30,24 @@ constraints:
   - Append checks version = latest+1 and parent_hash = latest content_hash.
   - Reading a snapshot verifies its content_hash against content + spec_hashes.
   - Snapshot content drops every spec run_command, since snapshots are what publishing copies and run_command is never published.
+  - FilesStore has an optional field CacheRoot of type string, the repository root the parse cache belongs to
+  - An empty CacheRoot means the Root field is the cache root
 affected_scope:
   - record/snapshot.go
   - record/store.go
   - record/store_test.go
+  - record/store_cache_test.go
 forbidden_scope: []
 type: imprint
 implements: prov-2026-20c3360e
 implements_version: 6
 related: []
-sealed_at_sha: 92346f27584ec09f4ac566ed7267deff41c38cf1
+sealed_at_sha: 3ddc693ed6df419ffa57ea2ccf16249c7fadd2d0
 associated_specs:
   - path: record/store_test.go
     run_command: go test ./record/ -run Store
+  - path: record/store_cache_test.go
+    run_command: go test ./record -count=1 -run TestFilesStoreCacheRoot
 associated_traces: []
 monitors: []
 tags: []

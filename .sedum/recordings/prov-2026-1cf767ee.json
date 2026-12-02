@@ -1,0 +1,66 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-1cf767ee",
+      "gen": "sha256:ff40876c8efbcd00be305608b605ffac59e5d9f4008485b59993099fd3f54025",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "record/indexcache.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "indexcache",
+            "pkg": "record"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setMethod",
+              "kwargs": {
+                "code": "func (c *IndexCache) LoadRecord(path string) (*Record, error) {\n\tv, err := c.load(path, false)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treturn v.(*Record), nil\n}",
+                "file": "record/indexcache.go",
+                "name": "LoadRecord",
+                "receiver": "IndexCache"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "record/indexcache.go",
+          "action": "setMethod",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:8ea07fc52bbc260836983438ef08ad02746b86a1028c8b1a51b60eeb7b83cc2b",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "LoadRecord",
+            "receiver": "IndexCache"
+          },
+          "kwargs": {
+            "code": "func (c *IndexCache) LoadRecord(path string) (*Record, error) {\n\tv, err := c.load(path, false)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treturn v.(*Record), nil\n}",
+            "file": "record/indexcache.go",
+            "name": "LoadRecord",
+            "receiver": "IndexCache"
+          },
+          "kwargs_hash": "sha256:83fd7f1193b6dd8fe2daef4d57fe8ca897e976b1a3a88323d56ac80f7b5db3c2",
+          "body": "sha256:62462e109fad53b9c6507a903623b7d23e041293d45b207de9db1f4817c3eeab"
+        }
+      ]
+    }
+  ]
+}

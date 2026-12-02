@@ -1,0 +1,40 @@
+id: prov-2026-a0cc2c64
+version: 3
+content_hash: sha256:db695ebd8335d4f290ea55f643383f2397ba32d32d020c14a0e58d9badc8b683
+parent_hash: sha256:5acbb98618ad623d483a96cbd85e20595764b227916e1f0305c57bcb744590ca
+reason: The cache test stores JSON values
+author: calebcowen@gmail.com
+created_at: "2026-12-01T21:14:06Z"
+spec_hashes:
+  - sha256:64e125a392a118d84593e9a511a3ad5e341f21d444a898028b625c0fe8c9ba87
+content:
+  id: prov-2026-a0cc2c64
+  title: setPath method of IndexCache
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The setPath method records the path key of a file that was parsed or found by content.
+  constraints:
+    - The method is declared on the pointer receiver *IndexCache
+    - The method receives the repository-relative path key as a string, the modification time in nanoseconds as an int64, the size in bytes as an int64 and the content key as a string
+    - The method returns nothing
+    - The method adds no imports; time is imported once by another declaration in this file
+    - The method does nothing on a disabled cache
+    - The method does nothing when the moment of storing, time.Now, is not more than settleAge after the modification time
+    - The method builds the path entry from the modification time, the size and the content key
+    - The method stores the entry in Paths under the path key under the mutex
+    - The method sets the dirty field to true when there was no entry or the existing entry differed
+    - The method does not set the dirty field when the existing entry equals the new one
+    - settleAge is a constant of type time.Duration declared in record/indexcache.go, package record
+    - idx is the IndexCache field of type pointer to indexFile, never nil
+    - Paths is the field of indexFile of type map from string to pathEntry
+    - dirty is the IndexCache field of type bool
+    - mu is the IndexCache field of type sync.Mutex
+    - path is the IndexCache field of type string, empty when the cache is disabled
+    - The stored pathEntry has the fields MTime (int64), Size (int64) and Key (string); its Key is set from the content key parameter, and it has no field named Content
+  affected_scope:
+    - record/indexcache.go
+  implements: prov-2026-5f281eb1
+  implements_version: 1
+  associated_specs:
+    - path: record/indexcache_test.go

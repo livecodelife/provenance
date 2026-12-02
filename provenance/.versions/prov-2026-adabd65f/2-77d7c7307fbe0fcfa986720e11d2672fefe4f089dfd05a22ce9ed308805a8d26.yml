@@ -1,0 +1,41 @@
+id: prov-2026-adabd65f
+version: 2
+content_hash: sha256:77d7c7307fbe0fcfa986720e11d2672fefe4f089dfd05a22ce9ed308805a8d26
+parent_hash: sha256:823eba5c0a8c6a8cbbddf859ee8d64c57acc509ad9ca5f9e601036537b1cacee
+reason: The version command gains the --build and --json flags that print the build id
+author: calebcowen@gmail.com
+created_at: "2026-12-01T10:21:33Z"
+spec_hashes:
+  - sha256:10f180bf1c705664426070eef12ebcf6464c6f6d6510b361a0e836d08f3d2bd5
+content:
+  id: prov-2026-adabd65f
+  title: provenance version command
+  type: imprint
+  created_at: "2026-10-19"
+  author: calebcowen@gmail.com
+  intent: 'The provenance version command prints the program''s version, and with --build or --json also prints the build id: the commit and the build date.'
+  constraints:
+    - The command is a top-level command with use "version" and short description "Print the provenance version", defined in cmd/provenance/version_cmd.go, and takes no positional arguments, so an argument is refused
+    - The command has a boolean flag --build, default false, with a usage text saying it also prints the build id
+    - The command has a boolean flag --json, default false, with a usage text saying it prints the version and the build id as one JSON object
+    - 'The command runs runVersion (cmd/provenance/version_run.go, package main; parameters in order: an io.Writer, a pointer to cobra.Command, a slice of string; returns an error) with the command''s output writer, the command and the arguments'
+    - Without flags the command prints exactly the version string held by version.Version followed by a newline, and nothing else
+    - runVersion reads the build flag and the json flag from the command's flags as booleans and returns the error when reading either fails
+    - runVersion gets the commit and the date from version.BuildID (package github.com/livecodelife/provenance/version, imported as a value; no parameters; returns two strings, the commit and the date), and calls it only when --build or --json is given
+    - With --build and without --json the first line is the version string, exactly as without flags
+    - 'With --build and without --json a second line follows: the word build, a space, the abbreviated commit, a space and the date, ending with a newline'
+    - The abbreviated commit is the first 12 characters of the commit, or all of it when it is shorter, followed by -dirty when the commit ends with -dirty
+    - The abbreviated commit of the commit unknown is unknown
+    - With --json the command prints one JSON object on one line followed by a newline, and nothing else, whether or not --build is also given
+    - 'The JSON object has exactly three keys in this order: version (the version string), commit (the full commit as returned by version.BuildID, not abbreviated) and date (the date as returned by version.BuildID), each a string'
+    - 'The file cmd/provenance/version_run.go imports exactly these, each as a value: encoding/json, fmt, io and strings from the standard library, github.com/spf13/cobra and github.com/livecodelife/provenance/version'
+    - The output of the command without flags is unchanged from before the flags existed, so scripts that read the first line keep working
+  affected_scope:
+    - cmd/provenance/version_cmd.go
+    - cmd/provenance/version_run.go
+    - cmd/provenance/main.go
+    - cmd/provenance/version_build_test.go
+  implements: prov-2026-c8efa14f
+  implements_version: 7
+  associated_specs:
+    - path: cmd/provenance/version_test.go

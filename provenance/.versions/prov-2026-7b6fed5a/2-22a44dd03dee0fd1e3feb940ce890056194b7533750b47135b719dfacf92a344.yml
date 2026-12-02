@@ -1,0 +1,47 @@
+id: prov-2026-7b6fed5a
+version: 2
+content_hash: sha256:22a44dd03dee0fd1e3feb940ce890056194b7533750b47135b719dfacf92a344
+parent_hash: sha256:f19652bf3cad68b7d167617e31823658cc875d151bceb51772f01d3520f994e8
+reason: The cache test stores JSON values
+author: calebcowen@gmail.com
+created_at: "2026-12-01T21:14:06Z"
+spec_hashes:
+  - sha256:64e125a392a118d84593e9a511a3ad5e341f21d444a898028b625c0fe8c9ba87
+content:
+  id: prov-2026-7b6fed5a
+  title: load method of IndexCache
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The load method returns the parsed record or snapshot of a file, from the cache when that is exact and by parsing otherwise.
+  constraints:
+    - The method is declared on the pointer receiver *IndexCache
+    - The method receives a file path as a string and a boolean that is true for a snapshot and false for a record
+    - The method returns a value of type any and an error, in that order
+    - On success the value is a *Record for a record and a *Snapshot for a snapshot
+    - The method adds no imports; os is imported once by another declaration in this file
+    - The method calls os.Stat on the path
+    - When os.Stat fails the method reads the file with os.ReadFile and returns that read error
+    - When os.Stat fails the method does not touch the cache
+    - 'The method calls relPath (a method of IndexCache; parameter: the path string; returns the repository-relative key as a string and a boolean)'
+    - When byPath returns true the method returns its value and a nil error without reading the file
+    - When byPath misses the method reads the file with os.ReadFile and returns the read error on failure
+    - 'The method computes the content key with contentKey (parameters: a byte slice and the snapshot boolean; returns a string)'
+    - 'The method calls byContent (a method of IndexCache; parameters: the content key as a string and the snapshot boolean; returns a value of type any and a boolean)'
+    - 'When byContent returns true and relPath returned true, the method calls setPath (a method of IndexCache; parameters: the key as a string, the modification time as int64, the size as int64 and the content key as a string; returns nothing)'
+    - When byContent returns true the method returns its value and a nil error
+    - 'When byContent misses the method parses with parseFile (parameters: the path as a string, the bytes and the snapshot boolean; returns a value of type any and an error)'
+    - When parseFile returns an error the method returns a nil value and that error and caches nothing
+    - 'After a successful parse the method calls storeValue (a method of IndexCache; parameters: the content key as a string and the value as any; returns a boolean)'
+    - When storeValue returns true and relPath returned true, the method calls setPath with the key, the modification time, the size and the content key
+    - After a successful parse the method returns the freshly parsed value and a nil error
+    - The method does not hold the cache's mutex while it reads files, hashes or parses
+    - 'When relPath returns true the method calls byPath (a method of IndexCache; returns a value of type any and a boolean) with four arguments in order: the key as a string, the modification time as an int64, the size as an int64 and the snapshot boolean'
+    - The modification time given to byPath is the os.Stat result's ModTime converted with UnixNano
+    - The size given to byPath is the os.Stat result's Size
+  affected_scope:
+    - record/indexcache.go
+  implements: prov-2026-5f281eb1
+  implements_version: 1
+  associated_specs:
+    - path: record/indexcache_test.go

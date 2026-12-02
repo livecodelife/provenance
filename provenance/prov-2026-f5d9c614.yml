@@ -2,8 +2,8 @@ id: prov-2026-f5d9c614
 title: 'go: version constant'
 type: imprint
 status: implemented
-version: 6
-reason: Release 3.2.0, the version that adds an optional shape to the generation hash
+version: 7
+reason: State that the file declares only the Version constant
 created_at: "2026-10-19"
 author: calebcowen@gmail.com
 intent: The Version constant in package version holds the program's release version as a bare semantic version string.
@@ -21,13 +21,14 @@ constraints:
   - The file adds no imports
   - The version package test decides whether the value is correct
   - The value of Version is the string 3.2.0
+  - The file declares no exported name other than Version
 affected_scope:
   - version/version.go
 forbidden_scope: []
 implements: prov-2026-c8efa14f
 implements_version: 7
 related: []
-sealed_at_sha: 15318e572c47450dbcb632c98bdf6f025c22cf59
+sealed_at_sha: 0b3ae7de9c78821bc44d6a918d252d5862cfcdd1
 associated_specs:
   - path: version/version_test.go
     run_command: go test ./version/ -count=1

@@ -1,0 +1,37 @@
+id: prov-2026-1b6e6ec7
+version: 3
+content_hash: sha256:b231c17c3d8f13ce034369104830e8600c0e3a86ee32046fd5d84ff199f96fa9
+parent_hash: sha256:a6fd055a8ccee816a40c304114101abba998110dfdb694a88bb6abf7351e1c09
+reason: The cache test stores JSON values
+author: calebcowen@gmail.com
+created_at: "2026-12-01T21:14:04Z"
+spec_hashes:
+  - sha256:64e125a392a118d84593e9a511a3ad5e341f21d444a898028b625c0fe8c9ba87
+content:
+  id: prov-2026-1b6e6ec7
+  title: readIndexFile
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The readIndexFile function reads and decodes a cache file, and reports failure with a boolean rather than an error.
+  constraints:
+    - The function receives the cache file path as a string
+    - The function returns a pointer to indexFile and a boolean, in that order
+    - 'The function owns two value imports from the standard library: bytes and encoding/gob'
+    - The function reads the whole file with os.ReadFile
+    - The function decodes the bytes, through a bytes.Reader, with encoding/gob into an indexFile
+    - The function returns nil and false when the file cannot be read
+    - The function returns nil and false when the bytes cannot be decoded
+    - The function returns nil and false when the decoded Format differs from indexFormat
+    - When the decoded Paths map is nil the function replaces it with an empty map
+    - When the decoded Values map is nil the function replaces it with an empty map
+    - The function returns a pointer to the decoded value and true otherwise
+    - The function uses os, imported once by another declaration in this file, and adds no import for it
+    - When the decoded Paths is nil, it becomes an empty map from string to pathEntry
+    - When the decoded Values is nil, it becomes an empty map from string to byte slice
+  affected_scope:
+    - record/indexcache.go
+  implements: prov-2026-5f281eb1
+  implements_version: 1
+  associated_specs:
+    - path: record/indexcache_test.go

@@ -1,0 +1,33 @@
+id: prov-2026-489d752b
+version: 2
+content_hash: sha256:c663ffa536d5bce664529f43767671153f895173fadcefd8195c3ea9fe697ce2
+parent_hash: sha256:0b0fa8d43796906451e28eba378e478ff166c6b19225fe259c56eebfa3fce757
+reason: The cache test stores JSON values
+author: calebcowen@gmail.com
+created_at: "2026-12-01T21:14:05Z"
+spec_hashes:
+  - sha256:64e125a392a118d84593e9a511a3ad5e341f21d444a898028b625c0fe8c9ba87
+content:
+  id: prov-2026-489d752b
+  title: sharedIndexCache
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The sharedIndexCache function returns the one process-wide cache for a repository root.
+  constraints:
+    - The function receives a repository root as a string
+    - The function returns a pointer to IndexCache
+    - The function adds no imports; path/filepath is imported once by another declaration in this file
+    - The function makes the root absolute with filepath.Abs
+    - When filepath.Abs fails the function uses the root as given
+    - The function locks indexCachesMu while it reads and writes indexCaches
+    - The function returns the cache registered in indexCaches under that key when there is one
+    - 'Otherwise the function calls OpenIndexCache (parameter: the root string; returns a pointer to IndexCache), registers the result under the key and returns it'
+    - Two calls for the same root in one process return the same pointer
+    - indexCachesMu and indexCaches are variables declared in record/indexcache.go, package record
+  affected_scope:
+    - record/indexcache.go
+  implements: prov-2026-5f281eb1
+  implements_version: 1
+  associated_specs:
+    - path: record/indexcache_test.go

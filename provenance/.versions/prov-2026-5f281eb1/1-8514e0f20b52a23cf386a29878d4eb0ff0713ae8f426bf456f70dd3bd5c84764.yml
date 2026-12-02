@@ -1,0 +1,56 @@
+id: prov-2026-5f281eb1
+version: 1
+content_hash: sha256:8514e0f20b52a23cf386a29878d4eb0ff0713ae8f426bf456f70dd3bd5c84764
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-01T20:47:59Z"
+spec_hashes:
+  - sha256:719daf4151dba8e5fa63926afbfc0e688f8de8989445291cf14a0dd1fca24aa5
+content:
+  id: prov-2026-5f281eb1
+  title: Parse cache for records and version snapshots
+  type: blueprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: 'Commands that read many records and version snapshots re-parse the same YAML files on every run. The record package keeps a persistent cache of parsed records and parsed version snapshots, so a later process reuses the parse of a file that has not changed. A value that comes from the cache is indistinguishable from a value parsed afresh, and the cache never causes an error: when it cannot be used, files are parsed.'
+  constraints:
+    - The cache is kept in one file for each repository root
+    - The cache file name is the first 16 hexadecimal characters of the SHA-256 of the absolute repository root path, followed by the extension .idx
+    - The cache file is placed in the directory named provenance inside the directory returned by os.UserCacheDir
+    - When the environment variable PROVENANCE_CACHE_DIR is non-empty, the cache file is placed directly in that directory
+    - When the environment variable PROVENANCE_NO_CACHE is non-empty, nothing is read from or written to disk
+    - When the environment variable PROVENANCE_NO_CACHE is non-empty, every file is parsed afresh
+    - No cache problem is ever returned as an error to the caller
+    - 'A parsed value is first looked up by its path key: the repository-relative file path, the file''s modification time in nanoseconds and its size in bytes'
+    - A path key entry is stored only when the file's modification time is more than 2 seconds before the moment of storing
+    - 'When the path key misses, a parsed value is looked up by its content key: the SHA-256 of the file''s bytes'
+    - A content key lookup is exact and never returns a stale value
+    - A parse result is stored only when decoding its stored form gives a value deeply equal to the freshly parsed value
+    - A file whose stored form does not decode to an equal value is not cached
+    - A parse failure is never cached
+    - A parse failure repeated on the next lookup returns the same error
+    - A value returned from the cache is an independent copy, so changing it does not change what later lookups return
+    - A value returned from the cache is deeply equal to the value a fresh parse of the same file gives
+    - The cache file is written through a temporary file in the same directory that is renamed over the cache file
+    - The cache file is written only when entries were added or dropped
+    - The cache file is written at most once per process run, when the run ends
+    - When the cache file is written, path entries for files that no longer exist are dropped
+    - When the cache file is written, content entries that no remaining path entry points to and that were not used since the cache was opened are dropped
+    - Lookups from several goroutines at once are safe
+    - Parsing a file does not block other lookups
+    - The cache file is never written inside the repository
+    - A missing cache directory behaves as if there were no cache
+    - An unreadable cache file behaves as if there were no cache
+    - A corrupt cache file behaves as if there were no cache
+    - A cache file in a different format version behaves as if there were no cache
+    - A permission error behaves as if there were no cache
+    - A failed write behaves as if there were no cache
+    - A change to a file's content is seen by the next lookup
+    - A change to a file's size is seen by the next lookup
+    - A change to a file's modification time is seen by the next lookup
+  affected_scope:
+    - record/indexcache.go
+    - record/indexcache_test.go
+  associated_specs:
+    - path: record/indexcache_test.go

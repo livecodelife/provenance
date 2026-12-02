@@ -1,0 +1,49 @@
+id: prov-2026-90a2f51c
+title: stagedRecordIDs
+type: imprint
+status: implemented
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: 'The stagedRecordIDs function lists the ids of the records a staged change involves: those staged or tagged, their parents and children, and the locked records.'
+constraints:
+  - The function receives a pointer to a repo, the staged paths as a slice of strings relative to the repo root, and the commit message as a string, in that order
+  - The function returns the ids as a slice of strings and an error, in that order
+  - 'The function owns three value imports: the standard library sort and fmt, and github.com/livecodelife/provenance/lint'
+  - 'The function includes the id recordFileID (defined in check_run.go; parameters: a pointer to a repo and a path string; returns a string, empty when the path is not a record file) returns for a staged path'
+  - 'The function includes the id snapshotOwner (defined in check_run.go; parameters: a pointer to a repo and a path string; returns a string, empty when the path is not a snapshot file) returns for a staged path'
+  - 'The function includes the ID of each tag that lint.ParseCommitTags (parameter: the message string; returns a slice of lint.Tag, each with a string field ID) returns for the message'
+  - A staged record file that was deleted is included by its id
+  - 'For each tagged id the function reads the record with stagedRecord (parameters: a pointer to a repo and a record id string; returns a pointer to record.Record and a boolean)'
+  - When a tagged id has no readable record in the git index the function returns a nil slice and an error with the text "tag <id> has no record file in the staged index", with the id in place of <id>
+  - 'The function includes the children of each staged or tagged id, from stagedChildren (parameters: a pointer to a repo and a record id string; returns a slice of id strings and an error)'
+  - 'The function includes the locked records from stagedLocked (parameter: a pointer to a repo; returns a slice of id strings and an error)'
+  - The function reads the git index, never the working tree
+  - The considered ids are the staged, tagged, child and locked ids
+  - The function reads the record of each considered id with stagedRecord
+  - For each considered record the function includes the id in its Implements field
+  - The Implements id is included only when the record's ImplementsRepo field is empty
+  - The Implements id is included only when the record's ImplementsURI field is empty
+  - When an included Implements id has no readable record in the git index the function returns a nil slice and an error with the text "parent <parent> of <id> has no record file in the staged index", with the parent id and the record id in place of the placeholders
+  - For each considered record the function includes every id in its Related field that stagedRecord can read
+  - When a considered record has Schema 1 the function returns a nil slice and an error with the text "record <id> uses schema 1", with the id in place of <id>
+  - The function returns a nil slice and the error when stagedChildren fails
+  - The function returns a nil slice and the error when stagedLocked fails
+  - The ids are sorted
+  - The ids contain no duplicates
+  - The repo type is the struct defined in common_run.go of package main
+affected_scope:
+  - cmd/provenance/check_sparse_run.go
+  - cmd/provenance/check_sparse_test.go
+forbidden_scope: []
+implements: prov-2026-409e803e
+implements_version: 14
+related: []
+sealed_at_sha: 30cd1b8449ddce23f57cf19d9e80c2fe594f5890
+associated_specs:
+  - path: cmd/provenance/check_sparse_test.go
+    run_command: go test ./cmd/provenance -count=1 -run TestStagedRecordIDs
+associated_traces: []
+monitors: []
+tags: []

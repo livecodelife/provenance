@@ -1,0 +1,37 @@
+id: prov-2026-f379970e
+title: indexCachePath
+type: imprint
+status: implemented
+version: 2
+reason: The cache test stores JSON values
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The indexCachePath function computes where the cache file of a repository root lives, or reports that caching is off.
+constraints:
+  - The function receives the repository root as a string
+  - The function returns the cache file path as a string and a boolean, in that order
+  - 'The function owns four value imports from the standard library: os, path/filepath, crypto/sha256 and encoding/hex'
+  - The function returns an empty string and false when the environment variable PROVENANCE_NO_CACHE is non-empty
+  - The function makes the root absolute with filepath.Abs
+  - The function returns an empty string and false when filepath.Abs fails
+  - The directory is the value of the environment variable PROVENANCE_CACHE_DIR when it is non-empty
+  - Otherwise the directory is the join of the os.UserCacheDir result and the name provenance
+  - The function returns an empty string and false when os.UserCacheDir fails and PROVENANCE_CACHE_DIR is empty
+  - The file name is the first 16 characters of the lowercase hexadecimal SHA-256 of the absolute root path's bytes
+  - The file name ends with the extension .idx
+  - The function returns the join of the directory and the file name, and true
+  - The function does not create the directory
+  - The function does not read or write any file
+affected_scope:
+  - record/indexcache.go
+forbidden_scope: []
+implements: prov-2026-5f281eb1
+implements_version: 1
+related: []
+sealed_at_sha: a0469908b48e130b43e6c44a0f97b89f10838197
+associated_specs:
+  - path: record/indexcache_test.go
+    run_command: go test ./record -count=1 -race -run 'TestIndexCache|TestSharedIndexCache'
+associated_traces: []
+monitors: []
+tags: []

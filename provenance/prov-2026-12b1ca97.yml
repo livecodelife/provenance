@@ -1,8 +1,8 @@
 id: prov-2026-12b1ca97
 title: provenance status command
 status: implemented
-version: 2
-reason: drop sedum, code-generation, ticket and message-id wording, ownership and spec-file constraints from the record text
+version: 4
+reason: runStatus flushes the parse cache after loading records
 created_at: "2026-10-15"
 author: calebcowen@gmail.com
 intent: |
@@ -97,6 +97,12 @@ intent: |
   ([]string, error) and .Load(id) (*record.Record, *record.Document, error).
 constraints:
   - auto_affected_scope and --save-scope are not supported by status (they need scope observation).
+  - runStatus loads each record through r.Store.LoadRecord, where r.Store is a pointer to record.FilesStore (defined in package record; the repo's Store field, defined in common_run.go)
+  - LoadRecord takes a record id as a string and returns a pointer to record.Record and an error, in that order
+  - runStatus does not call r.Store.Load for records
+  - runStatus does not use the document that Load returns, because LoadRecord returns none
+  - When LoadRecord returns an error for a record, runStatus returns that error as it is
+  - After the loop that loads the records, runStatus calls record.FlushIndexCaches (a function of package record, already imported as a value; no parameters, returns nothing) once, also when a LoadRecord error ends the loop early, and uses no result of the call
 affected_scope:
   - cmd/provenance/main.go
   - cmd/provenance/status_cmd.go
@@ -107,7 +113,7 @@ type: imprint
 implements: prov-2026-60e72d0e
 implements_version: 1
 related: []
-sealed_at_sha: d94e4b039f575da6ec12954dfd801d6d78ebbd6c
+sealed_at_sha: 28dd821864d9988dae26a3934acff70f2e6a7295
 associated_specs:
   - path: cmd/provenance/status_test.go
     run_command: go test ./cmd/provenance/ -count=1

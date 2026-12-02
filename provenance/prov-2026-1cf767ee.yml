@@ -1,0 +1,31 @@
+id: prov-2026-1cf767ee
+title: LoadRecord method of IndexCache
+type: imprint
+status: implemented
+version: 2
+reason: The cache test stores JSON values
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The LoadRecord method returns the parsed record in a file, using the cache.
+constraints:
+  - The method is exported and declared on the pointer receiver *IndexCache
+  - The method receives a file path as a string
+  - The method returns a pointer to Record and an error, in that order
+  - The method adds no imports
+  - 'The method calls the load method (parameters: the path string and the boolean false; returns a value of type any and an error)'
+  - When load returns an error the method returns a nil record and that error
+  - When load succeeds the method returns the value as a *Record and a nil error
+  - The error for a file that does not parse has the text of the path, a colon, a space and the parse error
+affected_scope:
+  - record/indexcache.go
+forbidden_scope: []
+implements: prov-2026-5f281eb1
+implements_version: 1
+related: []
+sealed_at_sha: 4ffa5cce7eb14f616da6a178fe7ccf451729f052
+associated_specs:
+  - path: record/indexcache_test.go
+    run_command: go test ./record -count=1 -race -run 'TestIndexCache|TestSharedIndexCache'
+associated_traces: []
+monitors: []
+tags: []

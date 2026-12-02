@@ -1,8 +1,8 @@
 id: prov-2026-87577961
 title: Version manifest in record, shared by CLI/migrate, checked by PROV026
 status: implemented
-version: 2
-reason: drop message ids, provisio-mgr attributions and history phrasing from the record text
+version: 6
+reason: Attach the proof test for the new behaviour
 created_at: "2026-10-15"
 author: calebcowen@gmail.com
 intent: |
@@ -30,10 +30,45 @@ intent: |
   The CLI keeps writing the file; it can switch to BuildManifest and
   MarshalManifest so writer and checker cannot drift.
 constraints:
-  - 'MarshalManifest(BuildManifest(store)) is byte-identical to what prov-cli writeManifest produces today for the same store (checked in a test against a fixture copy of its output format).'
+  - MarshalManifest(BuildManifest(store)) is byte-identical to what prov-cli writeManifest produces today for the same store (checked in a test against a fixture copy of its output format).
   - 'Every PROV026 manifest finding has a test: missing file, missing line, stale version, stale hash, extra line, unsorted, unparseable; and a matching manifest yields none.'
-  - 'ResolveTag has tests for versioned, bare, alias, ambiguous alias, missing snapshot and unknown id.'
-  - 'Lint without ManifestPath behaves exactly as before (parity and migrated-output tests still pass).'
+  - ResolveTag has tests for versioned, bare, alias, ambiguous alias, missing snapshot and unknown id.
+  - Lint without ManifestPath behaves exactly as before (parity and migrated-output tests still pass).
+  - lint.Options has an optional field ManifestIDs of type map from string to bool
+  - A record id is in the ManifestIDs set when the map has it as a key with the value true
+  - 'With ManifestIDs nil, the expected manifest lines are the lines record.BuildManifest builds for every record of the store (parameter: the store; returns a slice of record.ManifestLine, each with a string ID, an int Version and a string ContentHash, and an error)'
+  - With ManifestIDs set, the expected lines are built only for the records in the set
+  - With ManifestIDs set, the record ids come from the store's List method (no parameters; returns the sorted record ids as a slice of strings and an error), keeping those in the set
+  - 'With ManifestIDs set, the versions of a record come from the store''s Versions method (parameter: a record id string; returns the versions as an ascending slice of int and an error)'
+  - With ManifestIDs set, a record in the set with no versions adds no expected line
+  - 'With ManifestIDs set, the latest snapshot of a record comes from the store''s Snapshot method (parameters: a record id string and a version int; returns a pointer to record.Snapshot and an error) called with the last version'
+  - With ManifestIDs set, the expected line of a record has the record id, the snapshot's Version and the snapshot's ContentHash
+  - With ManifestIDs set, an error from List, Versions or Snapshot is returned by the manifest check
+  - 'The manifest file is read from the path the linter''s path method returns for Options.ManifestPath (parameter: a path string; returns the path resolved against Options.Root as a string)'
+  - A manifest file that does not exist adds no issue when there are no expected lines
+  - A manifest file that does not exist ends the check with a nil error
+  - A manifest file that cannot be read for another reason ends the check with that read error
+  - 'The manifest bytes are parsed with record.ParseManifest (parameter: the bytes; returns a slice of record.ManifestLine and an error)'
+  - A manifest that fails to parse ends the check with a nil error
+  - With ManifestIDs set, manifest lines whose id is not in the set are ignored
+  - 'Issues are added through the linter''s add method (parameters: a rule string, a pointer to record.Record, a field string, a severity, a format string and format arguments; returns nothing)'
+  - Every issue of the manifest check has the rule PROV026
+  - Every issue of the manifest check has the severity error
+  - Every issue of the manifest check has the field manifest
+  - A manifest file that does not exist, with at least one expected line, adds one issue with no record id
+  - That issue's message is "Version manifest <path> is missing but <n> records have snapshots. Rebuild it from the snapshots.", with Options.ManifestPath in place of <path> and the number of expected lines in place of <n>
+  - A manifest that fails to parse adds one issue with no record id
+  - 'That issue''s message is "Version manifest <path> is malformed: <error>", with Options.ManifestPath in place of <path> and the parse error text in place of <error>'
+  - An expected line with no manifest line adds an issue on that record
+  - That issue's message is "Version manifest has no line for this record (snapshots are at version <n>).", with the snapshot version in place of <n>
+  - An expected line whose manifest line has another version or another content hash adds an issue on that record
+  - That issue's message is "Version manifest says version <v> (<hash>) but the latest snapshot is version <w> (<hash2>).", with the manifest line's version and hash in place of <v> and <hash>, and the snapshot's version and hash in place of <w> and <hash2>
+  - A manifest line whose id has no expected line and whose record is loaded adds an issue on that record
+  - That issue's message is "Version manifest lists version <n> but this record has no snapshots.", with the line's version in place of <n>
+  - A manifest line whose id has no expected line and whose record is not loaded adds an issue carrying that id
+  - That issue's message is "Version manifest lists <id>, which has no record file.", with the id in place of <id>
+  - With ManifestIDs set, the count in the missing-manifest message is the number of records in the set that have snapshots
+  - The manifest check adds no imports; record and sort are already imported by lint/lint.go
 affected_scope:
   - record/manifest.go
   - record/manifest_test.go
@@ -41,13 +76,16 @@ affected_scope:
   - lint/lint_test.go
   - lint/commit.go
   - migrate/apply.go
+  - lint/manifest_ids_test.go
 forbidden_scope: []
 type: blueprint
 related: []
-sealed_at_sha: 230fa768dce10cec5b1b03885d2a8f3ab0157e2f
+sealed_at_sha: 65470e8932599befdd761efb0d7d5ebdb0fd37ca
 associated_specs:
   - path: record/manifest_test.go
     run_command: go test ./record/ ./lint/ -count=1
+  - path: lint/manifest_ids_test.go
+    run_command: go test ./lint -count=1 -run TestManifestIDs
 associated_traces: []
 monitors: []
 tags: []

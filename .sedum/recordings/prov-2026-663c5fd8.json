@@ -1,0 +1,96 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-663c5fd8",
+      "gen": "sha256:daba186f74e64812a0b96fb1873d984fa568ce10c78c2f84c0e9788e65bc55ac",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "version/build.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "build",
+            "pkg": "version"
+          }
+        },
+        {
+          "path": "version/build_test.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "build_test",
+            "pkg": "version"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "version/build.go",
+                "path": "runtime/debug"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func BuildID() (string, string) {\n\tcommit, date := \"unknown\", \"unknown\"\n\tif Commit != \"\" {\n\t\tcommit = Commit\n\t}\n\tif Date != \"\" {\n\t\tdate = Date\n\t}\n\tinfo, ok := debug.ReadBuildInfo()\n\tif !ok {\n\t\treturn commit, date\n\t}\n\tvar revision, modified, buildTime string\n\tfor _, s := range info.Settings {\n\t\tswitch s.Key {\n\t\tcase \"vcs.revision\":\n\t\t\trevision = s.Value\n\t\tcase \"vcs.modified\":\n\t\t\tmodified = s.Value\n\t\tcase \"vcs.time\":\n\t\t\tbuildTime = s.Value\n\t\t}\n\t}\n\tif Commit == \"\" \u0026\u0026 revision != \"\" {\n\t\tcommit = revision\n\t\tif modified == \"true\" {\n\t\t\tcommit += \"-dirty\"\n\t\t}\n\t}\n\tif Date == \"\" \u0026\u0026 buildTime != \"\" {\n\t\tdate = buildTime\n\t}\n\treturn commit, date\n}",
+                "file": "version/build.go",
+                "name": "BuildID"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "version/build.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "version/build.go",
+            "path": "runtime/debug"
+          },
+          "kwargs": {
+            "file": "version/build.go",
+            "path": "runtime/debug"
+          },
+          "kwargs_hash": "sha256:c4ed9069801df7c31c557fc5e37f7184f01c74b38c527282b6a43d451b742ced",
+          "body": "sha256:5a6c5867ad8f454474eb1762fee676a079872dea227d64156a8d659ac0eb939a"
+        },
+        {
+          "path": "version/build.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "version/build.go",
+            "name": "BuildID"
+          },
+          "kwargs": {
+            "code": "func BuildID() (string, string) {\n\tcommit, date := \"unknown\", \"unknown\"\n\tif Commit != \"\" {\n\t\tcommit = Commit\n\t}\n\tif Date != \"\" {\n\t\tdate = Date\n\t}\n\tinfo, ok := debug.ReadBuildInfo()\n\tif !ok {\n\t\treturn commit, date\n\t}\n\tvar revision, modified, buildTime string\n\tfor _, s := range info.Settings {\n\t\tswitch s.Key {\n\t\tcase \"vcs.revision\":\n\t\t\trevision = s.Value\n\t\tcase \"vcs.modified\":\n\t\t\tmodified = s.Value\n\t\tcase \"vcs.time\":\n\t\t\tbuildTime = s.Value\n\t\t}\n\t}\n\tif Commit == \"\" \u0026\u0026 revision != \"\" {\n\t\tcommit = revision\n\t\tif modified == \"true\" {\n\t\t\tcommit += \"-dirty\"\n\t\t}\n\t}\n\tif Date == \"\" \u0026\u0026 buildTime != \"\" {\n\t\tdate = buildTime\n\t}\n\treturn commit, date\n}",
+            "file": "version/build.go",
+            "name": "BuildID"
+          },
+          "kwargs_hash": "sha256:77b4212479bedca3b8a7d26e571350321300ea7de5c1753cc2f03a0bb6903281",
+          "body": "sha256:283bbea7b8a2ada91d4a614d2af07c4b0d092d2df60cf085486c271c644a3708"
+        }
+      ]
+    }
+  ]
+}

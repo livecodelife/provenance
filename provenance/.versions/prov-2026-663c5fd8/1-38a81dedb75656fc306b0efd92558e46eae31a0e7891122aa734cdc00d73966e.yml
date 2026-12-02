@@ -1,0 +1,39 @@
+id: prov-2026-663c5fd8
+version: 1
+content_hash: sha256:38a81dedb75656fc306b0efd92558e46eae31a0e7891122aa734cdc00d73966e
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-01T20:48:01Z"
+spec_hashes:
+  - sha256:3a375c3ae6c8224b0ca68d7f88736a2da59be2931fca8a9ec26e88710eb5c3f0
+content:
+  id: prov-2026-663c5fd8
+  title: BuildID function
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The BuildID function returns the build's commit and build date, from link-time values, the Go build information or the word unknown.
+  constraints:
+    - The function is exported and takes no arguments
+    - 'The function returns two strings: the commit and the date, in that order'
+    - 'The function owns one value import: runtime/debug from the standard library'
+    - The function never returns an error and never panics
+    - The function calls debug.ReadBuildInfo (no parameters; returns a pointer to debug.BuildInfo and a boolean)
+    - The commit is the Commit variable (declared in version/build.go) when it is non-empty
+    - A commit taken from the Commit variable is returned as it is, without -dirty
+    - Otherwise the commit is the value of the vcs.revision build setting when that setting is present and non-empty
+    - When the commit comes from vcs.revision and the vcs.modified build setting has the value true, the string -dirty is appended
+    - Otherwise the commit is the word unknown
+    - The date is the Date variable (declared in version/build.go) when it is non-empty
+    - Otherwise the date is the value of the vcs.time build setting when that setting is present and non-empty
+    - Otherwise the date is the word unknown
+    - When debug.ReadBuildInfo returns false, a commit or date not set by a variable is the word unknown
+    - The commit and the date are decided independently of each other
+  affected_scope:
+    - version/build.go
+    - version/build_test.go
+  implements: prov-2026-c8efa14f
+  implements_version: 7
+  associated_specs:
+    - path: version/build_test.go

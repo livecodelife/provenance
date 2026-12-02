@@ -1,0 +1,39 @@
+id: prov-2026-663c5fd8
+title: BuildID function
+type: imprint
+status: implemented
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The BuildID function returns the build's commit and build date, from link-time values, the Go build information or the word unknown.
+constraints:
+  - The function is exported and takes no arguments
+  - 'The function returns two strings: the commit and the date, in that order'
+  - 'The function owns one value import: runtime/debug from the standard library'
+  - The function never returns an error and never panics
+  - The function calls debug.ReadBuildInfo (no parameters; returns a pointer to debug.BuildInfo and a boolean)
+  - The commit is the Commit variable (declared in version/build.go) when it is non-empty
+  - A commit taken from the Commit variable is returned as it is, without -dirty
+  - Otherwise the commit is the value of the vcs.revision build setting when that setting is present and non-empty
+  - When the commit comes from vcs.revision and the vcs.modified build setting has the value true, the string -dirty is appended
+  - Otherwise the commit is the word unknown
+  - The date is the Date variable (declared in version/build.go) when it is non-empty
+  - Otherwise the date is the value of the vcs.time build setting when that setting is present and non-empty
+  - Otherwise the date is the word unknown
+  - When debug.ReadBuildInfo returns false, a commit or date not set by a variable is the word unknown
+  - The commit and the date are decided independently of each other
+affected_scope:
+  - version/build.go
+  - version/build_test.go
+forbidden_scope: []
+implements: prov-2026-c8efa14f
+implements_version: 7
+related: []
+sealed_at_sha: 1c10428c5e82ff38286b3c8eeac33a3983574a0a
+associated_specs:
+  - path: version/build_test.go
+    run_command: go test ./version -count=1 -run TestBuild
+associated_traces: []
+monitors: []
+tags: []

@@ -1,0 +1,37 @@
+id: prov-2026-3cc9a1be
+version: 2
+content_hash: sha256:cff7152b2c765accaf1cc14e832f15e5769a373622ba8d09d37208e8aed55bf1
+parent_hash: sha256:0c9cabd13db905f877fca962d1ca643f14dc9a37492b4cfda9c210c803f15d7a
+reason: The cache test stores JSON values
+author: calebcowen@gmail.com
+created_at: "2026-12-01T21:14:05Z"
+spec_hashes:
+  - sha256:64e125a392a118d84593e9a511a3ad5e341f21d444a898028b625c0fe8c9ba87
+content:
+  id: prov-2026-3cc9a1be
+  title: byContent method of IndexCache
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The byContent method looks a parsed value up by the content key of a file.
+  constraints:
+    - The method is declared on the pointer receiver *IndexCache
+    - The method receives the content key as a string and a boolean that is true for a snapshot
+    - The method returns a value of type any and a boolean, in that order
+    - The method adds no imports
+    - The method returns nil and false on a disabled cache
+    - The method holds the mutex only while it reads the cache's maps
+    - The method returns nil and false when Values has no bytes for the content key
+    - The method adds the content key to the used map when Values has bytes for it
+    - 'The method decodes the bytes with decodeCached (parameters: a byte slice and the snapshot boolean; returns a value of type any and a boolean) and returns that value and boolean'
+    - The method returns nil and false when decodeCached returns false
+    - idx is the IndexCache field of type pointer to indexFile, never nil
+    - Values is the field of indexFile of type map from string to byte slice
+    - used is the IndexCache field of type map from string to bool
+    - mu is the IndexCache field of type sync.Mutex
+  affected_scope:
+    - record/indexcache.go
+  implements: prov-2026-5f281eb1
+  implements_version: 1
+  associated_specs:
+    - path: record/indexcache_test.go

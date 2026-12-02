@@ -1,0 +1,32 @@
+id: prov-2026-883ae043
+title: parseFile
+type: imprint
+status: implemented
+version: 2
+reason: The cache test stores JSON values
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The parseFile function parses a record file's or a snapshot file's bytes.
+constraints:
+  - The function receives the file path as a string, the file's bytes as a byte slice and a boolean that is true for a snapshot
+  - The function returns a value of type any and an error, in that order
+  - 'The function owns one value import: the standard library fmt'
+  - 'For a snapshot the function calls UnmarshalSnapshot (parameter: the bytes; returns a pointer to Snapshot and an error)'
+  - 'For a record the function calls Parse (parameter: the bytes; returns a pointer to Document and an error)'
+  - For a record the function returns a nil value and an error built with fmt.Errorf from the path, a colon, a space and the Parse error, with the Parse error wrapped using %w, on failure
+  - For a record the function returns the Document's Record method result (no parameters; returns a pointer to Record) as the value on success
+  - For a snapshot the function returns the *Snapshot that UnmarshalSnapshot returned as the value, on success
+  - For a snapshot the function returns a nil value and the error UnmarshalSnapshot returned, on failure
+affected_scope:
+  - record/indexcache.go
+forbidden_scope: []
+implements: prov-2026-5f281eb1
+implements_version: 1
+related: []
+sealed_at_sha: b6d39fc988e849fa4057a6ea81c92359b80e68c5
+associated_specs:
+  - path: record/indexcache_test.go
+    run_command: go test ./record -count=1 -race -run 'TestIndexCache|TestSharedIndexCache'
+associated_traces: []
+monitors: []
+tags: []

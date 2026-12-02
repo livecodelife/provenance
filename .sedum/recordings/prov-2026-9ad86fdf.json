@@ -1,5 +1,5 @@
 {
-  "sedum_version": "0.11.0",
+  "sedum_version": "0.14.0",
   "packages": {
     "go": {
       "extensions": [
@@ -10,7 +10,7 @@
   "records": [
     {
       "record_id": "prov-2026-9ad86fdf",
-      "gen": "sha256:c474cc49e6baca3817c91d3f96b6ec26ddc66be203e1bf57bda97310c10b1b22",
+      "gen": "sha256:1f5e4b764cd19a7c16195411221eac21fdd31ae8c656cb4c04c61cd70e91fcbd",
       "created_at": "2026-10-21",
       "files": [
         {
@@ -30,7 +30,7 @@
             {
               "action": "setFunction",
               "kwargs": {
-                "code": "func checkStaged(r *repo, message string) ([]violation, error) {\n\tparents := pendingMergeParents(r)\n\tif len(parents) == 2 {\n\t\tif tree, err := r.git(\"write-tree\"); err == nil {\n\t\t\tif mergeIsAutomatic(r, tree, parents) {\n\t\t\t\treturn nil, nil\n\t\t\t}\n\t\t}\n\t}\n\n\tpaths, err := stagedPaths(r)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\ttreePath, cleanup, err := stagedTree(r)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tdefer cleanup()\n\n\treturn checkChange(r, \"HEAD\", treePath, paths, message)\n}",
+                "code": "func checkStaged(r *repo, message string) ([]violation, error) {\n\tparents := pendingMergeParents(r)\n\tif len(parents) == 2 {\n\t\tif tree, err := r.git(\"write-tree\"); err == nil {\n\t\t\tif mergeIsAutomatic(r, tree, parents) {\n\t\t\t\treturn nil, nil\n\t\t\t}\n\t\t}\n\t}\n\n\tpaths, err := stagedPaths(r)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\tif ids, err := stagedRecordIDs(r, paths, message); err == nil {\n\t\tif needed, err := stagedNeededFiles(r, ids); err == nil {\n\t\t\tif sparseFiles, err := stagedSparseFiles(r, needed, paths); err == nil {\n\t\t\t\tif sparsePath, cleanup, err := stagedSparseTree(r, sparseFiles); err == nil {\n\t\t\t\t\tdefer cleanup()\n\t\t\t\t\tidSet := make(map[string]bool, len(ids))\n\t\t\t\t\tfor _, id := range ids {\n\t\t\t\t\t\tidSet[id] = true\n\t\t\t\t\t}\n\t\t\t\t\tif vs, err := checkChange(r, \"HEAD\", sparsePath, paths, message, idSet); err == nil {\n\t\t\t\t\t\treturn vs, nil\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\n\ttreePath, cleanup, err := stagedTree(r)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tdefer cleanup()\n\n\treturn checkChange(r, \"HEAD\", treePath, paths, message)\n}",
                 "file": "cmd/provenance/check_run.go",
                 "name": "checkStaged"
               }
@@ -50,12 +50,12 @@
             "name": "checkStaged"
           },
           "kwargs": {
-            "code": "func checkStaged(r *repo, message string) ([]violation, error) {\n\tparents := pendingMergeParents(r)\n\tif len(parents) == 2 {\n\t\tif tree, err := r.git(\"write-tree\"); err == nil {\n\t\t\tif mergeIsAutomatic(r, tree, parents) {\n\t\t\t\treturn nil, nil\n\t\t\t}\n\t\t}\n\t}\n\n\tpaths, err := stagedPaths(r)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\ttreePath, cleanup, err := stagedTree(r)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tdefer cleanup()\n\n\treturn checkChange(r, \"HEAD\", treePath, paths, message)\n}",
+            "code": "func checkStaged(r *repo, message string) ([]violation, error) {\n\tparents := pendingMergeParents(r)\n\tif len(parents) == 2 {\n\t\tif tree, err := r.git(\"write-tree\"); err == nil {\n\t\t\tif mergeIsAutomatic(r, tree, parents) {\n\t\t\t\treturn nil, nil\n\t\t\t}\n\t\t}\n\t}\n\n\tpaths, err := stagedPaths(r)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\tif ids, err := stagedRecordIDs(r, paths, message); err == nil {\n\t\tif needed, err := stagedNeededFiles(r, ids); err == nil {\n\t\t\tif sparseFiles, err := stagedSparseFiles(r, needed, paths); err == nil {\n\t\t\t\tif sparsePath, cleanup, err := stagedSparseTree(r, sparseFiles); err == nil {\n\t\t\t\t\tdefer cleanup()\n\t\t\t\t\tidSet := make(map[string]bool, len(ids))\n\t\t\t\t\tfor _, id := range ids {\n\t\t\t\t\t\tidSet[id] = true\n\t\t\t\t\t}\n\t\t\t\t\tif vs, err := checkChange(r, \"HEAD\", sparsePath, paths, message, idSet); err == nil {\n\t\t\t\t\t\treturn vs, nil\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\n\ttreePath, cleanup, err := stagedTree(r)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tdefer cleanup()\n\n\treturn checkChange(r, \"HEAD\", treePath, paths, message)\n}",
             "file": "cmd/provenance/check_run.go",
             "name": "checkStaged"
           },
-          "kwargs_hash": "sha256:4a0d9119f1f99af57e0a2a8bfe31df898de2282d9ee75d934f90006c0a56cd47",
-          "body": "sha256:13f92e7e65680ae3afb47b32e91c03f443bd1619a5c3e7b4988556c07da229b4"
+          "kwargs_hash": "sha256:f9548136242d6499478e8b9249c10f80d3abc460667a784d9fc1f847567faa04",
+          "body": "sha256:413b8494c5e0f78770e6e2bc72d009cbd5de016367ca09573d4d330eb0ed3a92"
         }
       ]
     }

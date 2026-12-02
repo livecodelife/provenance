@@ -1,0 +1,31 @@
+id: prov-2026-e7236be5
+title: decodeCached
+type: imprint
+status: implemented
+version: 2
+reason: The cache test stores JSON values
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The decodeCached function turns stored bytes back into a fresh Record or Snapshot value.
+constraints:
+  - The function is named decodeCached
+  - The function receives a byte slice and a boolean that is true for a snapshot and false for a record
+  - The function returns a value of type any and a boolean, in that order
+  - The function adds no imports; encoding/json is imported once by another declaration in this file
+  - For a record the function decodes the bytes with json.Unmarshal into a newly allocated Record and returns a pointer to it and true
+  - For a snapshot the function decodes the bytes with json.Unmarshal into a newly allocated Snapshot and returns a pointer to it and true
+  - The function returns nil and false when decoding fails
+  - Each call allocates a new value, and no value is shared between calls
+affected_scope:
+  - record/indexcache.go
+forbidden_scope: []
+implements: prov-2026-5f281eb1
+implements_version: 1
+related: []
+sealed_at_sha: 49b841d0b0fbb92104148b1cd0e4bca75491da00
+associated_specs:
+  - path: record/indexcache_test.go
+    run_command: go test ./record -count=1 -race -run 'TestIndexCache|TestSharedIndexCache'
+associated_traces: []
+monitors: []
+tags: []

@@ -1,0 +1,32 @@
+id: prov-2026-fcf1821e
+version: 2
+content_hash: sha256:54a057a1cff9c991d526d25260877b98c8f6965631f3c967e8c6200c3b588838
+parent_hash: sha256:f2694eb1800cf09f8ba4449a3f308ff8aa08454fdc43bd2fecc268b214a46530
+reason: State where ConfigPath lives
+author: calebcowen@gmail.com
+created_at: "2026-12-01T21:04:51Z"
+spec_hashes:
+  - sha256:c038003e3e23d2ea5355c411dcf869c3510838ea9e18286a3a8ce4a24a8d780b
+content:
+  id: prov-2026-fcf1821e
+  title: stagedBaseFiles
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The stagedBaseFiles function lists the config files and the version manifest that are in the git index.
+  constraints:
+    - The function receives a pointer to a repo and the indexed files as a map from string to bool
+    - The function returns a slice of strings
+    - 'The function owns one value import: the standard library path/filepath'
+    - The candidates are the file name of the repo's ConfigPath (taken with filepath.Base, when ConfigPath is non-empty), .provenance.yml, .linespec.yml and the manifestPath constant (common_run.go, a string)
+    - The function returns the distinct candidates whose path is a key of the map with the value true
+    - The function returns the candidates in the order listed above
+    - ConfigPath is a string field of the repo struct itself, defined in common_run.go of package main, and is read as r.ConfigPath
+    - ConfigPath is not a field of r.Config, so the function never reads r.Config.ConfigPath
+  affected_scope:
+    - cmd/provenance/check_sparse_run.go
+    - cmd/provenance/check_sparse_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/check_sparse_test.go

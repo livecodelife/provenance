@@ -1,0 +1,34 @@
+id: prov-2026-d20fa4bc
+version: 1
+content_hash: sha256:2839da2896273aaf9adbf304a295fc780eb86c280d370798e1acb4150fcb52ac
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-01T20:48:03Z"
+spec_hashes:
+  - sha256:c038003e3e23d2ea5355c411dcf869c3510838ea9e18286a3a8ce4a24a8d780b
+content:
+  id: prov-2026-d20fa4bc
+  title: stagedRecord
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The stagedRecord function reads one record from the git index, so the staged check sees what will be committed.
+  constraints:
+    - The file is cmd/provenance/check_sparse_run.go and declares package main
+    - The function receives a pointer to a repo (defined in common_run.go of package main) and a record id string
+    - The function returns a pointer to record.Record and a boolean, in that order
+    - 'The function owns one value import: github.com/livecodelife/provenance/record'
+    - The function reads the record file from the git index, never from the working tree
+    - 'The function runs the repo''s git method (defined in common_run.go of package main; parameters: a variadic list of string arguments; returns the trimmed standard output as a string and an error) with the arguments show and a path argument made of a colon, ./, the repo''s Config.Dir, a slash, the id and .yml'
+    - 'The function parses the output followed by a newline with record.Parse (parameter: a byte slice; returns a pointer to record.Document and an error)'
+    - The function returns the Document's Record method result (no parameters; returns a pointer to record.Record) and true on success
+    - The function returns nil and false when the git method returns an error
+    - The function returns nil and false when record.Parse returns an error
+  affected_scope:
+    - cmd/provenance/check_sparse_run.go
+    - cmd/provenance/check_sparse_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/check_sparse_test.go

@@ -115,6 +115,18 @@ type FilesStore struct {
 	// SpecRoot resolves associated spec paths; Root if empty. Migration sets
 	// it to the source repository while writing to a copy.
 	SpecRoot string
+	// CacheRoot is the repository root the parse cache belongs to; Root if
+	// empty. A staged check reads a temporary tree but keeps the cache of the
+	// real repository.
+	CacheRoot string
+}
+
+func (f *FilesStore) cache() *IndexCache {
+	root := f.CacheRoot
+	if root == "" {
+		root = f.Root
+	}
+	return sharedIndexCache(root)
 }
 
 func (f *FilesStore) dir() string {
@@ -159,6 +171,12 @@ func (f *FilesStore) Load(id string) (*Record, *Document, error) {
 		return nil, nil, err
 	}
 	return doc.Record(), doc, nil
+}
+
+// LoadRecord reads a record through the parse cache. It returns the record
+// Load returns, without the document, so it is for read-only callers.
+func (f *FilesStore) LoadRecord(id string) (*Record, error) {
+	return f.cache().LoadRecord(f.recordPath(id))
 }
 
 func (f *FilesStore) Save(r *Record, doc *Document) error {
@@ -215,11 +233,7 @@ func (f *FilesStore) Snapshot(id string, version int) (*Snapshot, error) {
 	if !ok {
 		return nil, fmt.Errorf("%s has no version %d", id, version)
 	}
-	data, err := os.ReadFile(filepath.Join(f.versionsDir(id), name))
-	if err != nil {
-		return nil, err
-	}
-	s, err := UnmarshalSnapshot(data)
+	s, err := f.cache().LoadSnapshot(filepath.Join(f.versionsDir(id), name))
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", name, err)
 	}

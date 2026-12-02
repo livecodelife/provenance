@@ -1,0 +1,113 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-f67a5b17",
+      "gen": "sha256:871e4f5c8cd7e0317addc9fd27cfad02bf508acbb59676e09e5706a88d878929",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "record/indexcache.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "indexcache",
+            "pkg": "record"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "record/indexcache.go",
+                "path": "time"
+              }
+            },
+            {
+              "action": "setConst",
+              "kwargs": {
+                "code": "const indexFormat int = 1",
+                "file": "record/indexcache.go",
+                "name": "indexFormat"
+              }
+            },
+            {
+              "action": "setConst",
+              "kwargs": {
+                "code": "const settleAge time.Duration = 2 * time.Second",
+                "file": "record/indexcache.go",
+                "name": "settleAge"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "record/indexcache.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "record/indexcache.go",
+            "path": "time"
+          },
+          "kwargs": {
+            "file": "record/indexcache.go",
+            "path": "time"
+          },
+          "kwargs_hash": "sha256:a8daf3b51214b5d67c4c8135956eed5c95b1808f09e5828378a7dc954f889356",
+          "body": "sha256:e99128ebf4e36998f40b33adf2eef57f4d6c315f1a4d1bdd3b7fc09a0d7bc82d"
+        },
+        {
+          "path": "record/indexcache.go",
+          "action": "setConst",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:51be1c18998d63cc558c253e211a6bd188d96cb251dad68c6ea88e03c2d5cc4c",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "indexFormat"
+          },
+          "kwargs": {
+            "code": "const indexFormat int = 1",
+            "file": "record/indexcache.go",
+            "name": "indexFormat"
+          },
+          "kwargs_hash": "sha256:93a3cc4236b75a8bb07640b1c781abe0ab29c844f59a96826a462111b2c1641a",
+          "body": "sha256:8f4bdfb7f32736eb7f902732e38448f5df207040ff12076bc9e5878f2f13b26c"
+        },
+        {
+          "path": "record/indexcache.go",
+          "action": "setConst",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:51be1c18998d63cc558c253e211a6bd188d96cb251dad68c6ea88e03c2d5cc4c",
+          "id": {
+            "file": "record/indexcache.go",
+            "name": "settleAge"
+          },
+          "kwargs": {
+            "code": "const settleAge time.Duration = 2 * time.Second",
+            "file": "record/indexcache.go",
+            "name": "settleAge"
+          },
+          "kwargs_hash": "sha256:9dab46aef832ed847c1d04c1dfe3e8e1b1d042e9298cd5937e9c8b268e62bd3c",
+          "body": "sha256:c37de961badcebc864df68b485208da848258e5a5591f35bab6d1ab68138e503"
+        }
+      ]
+    }
+  ]
+}

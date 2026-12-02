@@ -1,0 +1,28 @@
+id: prov-2026-44ff981a
+version: 1
+content_hash: sha256:c1abb283d5c19eaa0a1dc2631631aff63b3472f9f55d379272475528c3bd1b9e
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-01T20:48:08Z"
+spec_hashes:
+  - sha256:719daf4151dba8e5fa63926afbfc0e688f8de8989445291cf14a0dd1fca24aa5
+content:
+  id: prov-2026-44ff981a
+  title: cache registry variables
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The indexCaches and indexCachesMu variables hold the process-wide registry of open caches.
+  constraints:
+    - The declaration adds no imports; sync is imported once by another declaration in this file
+    - indexCaches is an unexported variable of type map from string to pointer to IndexCache, initialised to an empty map
+    - The keys of indexCaches are absolute repository root paths
+    - indexCachesMu is an unexported variable of type sync.Mutex guarding indexCaches
+    - The declaration adds no other names
+  affected_scope:
+    - record/indexcache.go
+  implements: prov-2026-5f281eb1
+  implements_version: 1
+  associated_specs:
+    - path: record/indexcache_test.go

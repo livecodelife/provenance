@@ -1,0 +1,35 @@
+id: prov-2026-eb167414
+version: 1
+content_hash: sha256:6f48e54719ea6be9e4534722d71b5bc709415127aabe2784962ff3dcbda0c367
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-01T20:48:09Z"
+spec_hashes:
+  - sha256:719daf4151dba8e5fa63926afbfc0e688f8de8989445291cf14a0dd1fca24aa5
+content:
+  id: prov-2026-eb167414
+  title: FlushIndexCaches
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The FlushIndexCaches function writes every open cache of the process to disk.
+  constraints:
+    - The function adds no imports
+    - The function locks indexCachesMu while it collects the registered caches into a slice
+    - The function releases indexCachesMu before it flushes any cache
+    - The function calls the Flush method of each collected cache
+    - The function does nothing when no cache was opened
+    - The function is exported and named FlushIndexCaches
+    - The function has no parameters
+    - The function returns nothing
+    - indexCachesMu and indexCaches are variables declared in record/indexcache.go, package record
+    - indexCaches is a variable of type map from string to pointer to IndexCache
+    - indexCachesMu is a variable of type sync.Mutex
+    - The Flush method of IndexCache called for each cache has no parameters and returns nothing
+  affected_scope:
+    - record/indexcache.go
+  implements: prov-2026-5f281eb1
+  implements_version: 1
+  associated_specs:
+    - path: record/indexcache_test.go
