@@ -1,7 +1,7 @@
 id: prov-2026-5d035282
 title: unsealedChildren finds the children of a blueprint that were not sealed
 type: imprint
-status: open
+status: implemented
 version: 3
 reason: decide the blueprint at its turn in the sealing loop using every failure recorded so far
 created_at: "2026-12-01"
@@ -30,7 +30,7 @@ forbidden_scope: []
 implements: prov-2026-22b77e30
 implements_version: 3
 related: []
-sealed_at_sha: ""
+sealed_at_sha: ae1c1e8ae5ed1ff79d58b2ce9f65882bd29c2ad0
 associated_specs:
   - path: cmd/provenance/complete_multi_test.go
     run_command: go test ./cmd/provenance/ -count=1
