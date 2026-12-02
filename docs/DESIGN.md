@@ -166,7 +166,7 @@ What `grow` does with each region it meets, for the record being grown:
 
 **Steering the model away from conflicts.** For each file a record may write to, the selection prompt lists the regions other records already own there, as action, selecting kwargs and owner, marked "already present, do not select". The hash stays out of the prompt; sedum uses it to decide current versus stale.
 
-**Handovers** are explicit, through an `adopts` list on the receiving imprint naming region identities. They cover splits and merges from the parent-change cascade. A retired record's regions become orphans for `--prune-orphans`.
+**Handovers** are explicit, through `sedum markers handover --from <old-record-id> --to <new-record-id> --region <file>:<name>`, run once for each receiving imprint (needs a sedum version that includes `markers handover`). They cover splits and merges from the parent-change cascade. A retired record's regions become orphans for `--prune-orphans`.
 
 **Order at a shared anchor** is fixed by owner creation time, then id, so regenerating from scratch reproduces the same file byte for byte.
 
