@@ -1,7 +1,7 @@
 id: prov-2026-29ea11ca
 title: runSharedSpecs runs the distinct specs of a plan once
 type: imprint
-status: open
+status: implemented
 version: 3
 reason: the batch completion tests changed on disk
 created_at: "2026-12-01"
@@ -39,7 +39,7 @@ forbidden_scope: []
 implements: prov-2026-22b77e30
 implements_version: 3
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 58f58f65cc030c36bb278f318a64f825c9cef6c2
 associated_specs:
   - path: cmd/provenance/complete_multi_test.go
     run_command: go test ./cmd/provenance/ -count=1
