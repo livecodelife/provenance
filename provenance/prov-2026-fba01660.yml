@@ -1,0 +1,34 @@
+id: prov-2026-fba01660
+title: specResults type
+type: imprint
+status: open
+version: 2
+reason: state field names, pointer and value types, and key lookup shapes in words
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The specResults type remembers which spec runs passed and which failed.
+constraints:
+  - The type lives in cmd/provenance/run_specs_run.go, package main
+  - The type adds no imports of its own
+  - The type specResults is a map from a text key to a boolean
+  - A specResults entry is true when the run with that key passed
+  - A specResults entry is false when the run with that key failed
+  - A key is the one built by specRunKey from the command and the content of the spec file
+  - cmd/provenance/run_specs_test.go is the spec
+  - specResults is a map type, and is passed and received by value everywhere, never as a pointer
+  - A nil specResults is allowed wherever a specResults is passed
+affected_scope:
+  - cmd/provenance/run_specs_run.go
+  - cmd/provenance/run_specs_test.go
+forbidden_scope: []
+implements: prov-2026-409e803e
+implements_version: 14
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: cmd/provenance/run_specs_test.go
+    run_command: go test ./cmd/provenance/ -count=1
+associated_traces: []
+monitors: []
+tags:
+  - cli
