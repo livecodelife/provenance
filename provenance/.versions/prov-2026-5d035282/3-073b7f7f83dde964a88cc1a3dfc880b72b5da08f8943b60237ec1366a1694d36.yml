@@ -1,0 +1,41 @@
+id: prov-2026-5d035282
+version: 3
+content_hash: sha256:073b7f7f83dde964a88cc1a3dfc880b72b5da08f8943b60237ec1366a1694d36
+parent_hash: sha256:d93066582bcf8938850fb5c8116c65446557ab298ac3e60c6b7993f4dbb1e523
+reason: decide the blueprint at its turn in the sealing loop using every failure recorded so far
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:33:58Z"
+spec_hashes:
+  - sha256:4949c2d31f179d9b6ffb37745a42196b926505a8a001686a951f0b0dfed498ee
+content:
+  id: prov-2026-5d035282
+  title: unsealedChildren finds the children of a blueprint that were not sealed
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The unsealedChildren function lists the target records that implement a blueprint and were not sealed.
+  constraints:
+    - The function lives in cmd/provenance/complete_multi_run.go, package main
+    - The function adds no imports of its own
+    - The function unsealedChildren takes a blueprint id string, a list of target records and a list of completeFailure values
+    - The function returns a list of id strings
+    - The record type comes from the record package
+    - The completeFailure type is defined in complete_multi_run.go
+    - A child is a target record other than the blueprint whose implements field equals the blueprint id
+    - A child is unsealed when its id is the ID field of an entry in the list of failures
+    - The returned ids are in the order of the target records
+    - The function returns an empty list when no child is unsealed
+    - The function writes nothing
+    - cmd/provenance/complete_multi_test.go is the spec (--with-children, blueprint skipped on child failure)
+    - The list of records is a list of pointers to records (the slice element type is a pointer to the record type of the record package)
+    - The list of failures may hold failures from pre-checks and failures returned by sealing, and both count as unsealed
+    - The function may be called repeatedly with a growing list of failures and returns only what that list shows
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_multi_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 2
+  associated_specs:
+    - path: cmd/provenance/complete_multi_test.go
+  tags:
+    - cli
