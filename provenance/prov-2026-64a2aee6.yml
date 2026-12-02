@@ -1,7 +1,7 @@
 id: prov-2026-64a2aee6
 title: runSpecList runs a list of specs with grouping and a result cache
 type: imprint
-status: open
+status: implemented
 version: 3
 reason: align printed text and command building with the original behaviour character for character
 created_at: "2026-12-01"
@@ -42,7 +42,7 @@ forbidden_scope: []
 implements: prov-2026-409e803e
 implements_version: 14
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 57a774ca8b45a6b1113be8309a69be4ca7876755
 associated_specs:
   - path: cmd/provenance/run_specs_test.go
     run_command: go test ./cmd/provenance/ -count=1
