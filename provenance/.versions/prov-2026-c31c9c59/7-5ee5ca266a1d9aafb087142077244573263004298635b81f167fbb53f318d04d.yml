@@ -1,0 +1,39 @@
+id: prov-2026-c31c9c59
+version: 7
+content_hash: sha256:5ee5ca266a1d9aafb087142077244573263004298635b81f167fbb53f318d04d
+parent_hash: sha256:2fc0cb6bd28b0e85e4d7fcb43ceee5f8f17d58e0c56ad543acc44804be566e29
+reason: narrow the record to one unit with single-requirement constraints
+author: calebcowen@gmail.com
+created_at: "2026-12-01T23:30:35Z"
+spec_hashes:
+  - sha256:16b8198d89b5e68ca307c67f4a343bc1436f382a898a235b1705834d8ab9c73e
+content:
+  id: prov-2026-c31c9c59
+  title: provenance run-specs command wiring
+  type: imprint
+  created_at: "2026-10-15"
+  author: calebcowen@gmail.com
+  intent: 'The wiring of the provenance run-specs command: its name, description, arguments, flag and run function.'
+  constraints:
+    - The wiring lives in cmd/provenance/run_specs_cmd.go, package main
+    - The function newRunSpecsCmd takes no arguments
+    - The function newRunSpecsCmd returns a pointer to a cobra command
+    - The file run_specs_cmd.go imports github.com/spf13/cobra as a value
+    - 'The command is used as: run-specs'
+    - 'The command''s short description is: Run a record''s associated specs (used by the pre-commit hook)'
+    - The command accepts no positional arguments
+    - 'The command has a string flag record with the usage text: Record whose associated specs to run'
+    - The flag record has no short form
+    - The flag record defaults to the empty string
+    - The run function calls runRunSpecs, defined in run_specs_run.go, with the command's output writer, the command and the positional args
+    - The run function returns the error of runRunSpecs unchanged
+    - cmd/provenance/run_specs_test.go is the spec
+  affected_scope:
+    - cmd/provenance/run_specs_cmd.go
+    - cmd/provenance/run_specs_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/run_specs_test.go
+  tags:
+    - cli
