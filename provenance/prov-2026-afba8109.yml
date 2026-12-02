@@ -1,7 +1,7 @@
 id: prov-2026-afba8109
 title: commitSealedRecord auto-commits a sealed record with its evidence
 type: imprint
-status: open
+status: implemented
 version: 3
 reason: align printed text and command building with the original behaviour character for character
 created_at: "2026-12-01"
@@ -37,7 +37,7 @@ forbidden_scope: []
 implements: prov-2026-22b77e30
 implements_version: 3
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 290d39ef3f1c58d31999910d5378c958ea6b272d
 associated_specs:
   - path: cmd/provenance/complete_multi_test.go
     run_command: go test ./cmd/provenance/ -count=1
