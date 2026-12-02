@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-0919a292",
+      "gen": "sha256:4659aa8b4b513b7985aba8371fc7d332f4e82ce434ac3a970c72da317a9880dc",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_multi_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func verifyPlannedSpecs(r *repo, rec *record.Record, plan specPlan, results specResults, rolledBack string) ([]specOutcome, error) {\n\tvar keys []string\n\tvar outcomes []specOutcome\n\tfor _, spec := range rec.AssociatedSpecs {\n\t\tkey, skip := specRunKey(r, spec)\n\t\tif skip {\n\t\t\toutcomes = append(outcomes, specOutcome{Path: spec.Path, Status: \"skipped\"})\n\t\t\tcontinue\n\t\t}\n\t\tkeys = append(keys, key)\n\t\toutcomes = append(outcomes, specOutcome{Path: spec.Path, Status: \"passed\"})\n\t}\n\n\tplanned := plan.Keys[rec.ID]\n\tchanged := len(planned) != len(keys)\n\tif !changed {\n\t\tfor i := range keys {\n\t\t\tif keys[i] != planned[i] {\n\t\t\t\tchanged = true\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t}\n\tif changed {\n\t\tr.fail(\"Cannot complete %s: an associated spec changed after it was run.\\n\\n%s\\n\", rec.ID, rolledBack)\n\t\treturn nil, errors.New(\"spec changed after it was run\")\n\t}\n\n\tvar failing []string\n\tfor _, spec := range rec.AssociatedSpecs {\n\t\tkey, skip := specRunKey(r, spec)\n\t\tif skip {\n\t\t\tcontinue\n\t\t}\n\t\tif !results[key] {\n\t\t\tfailing = append(failing, spec.Path)\n\t\t}\n\t}\n\tif len(failing) \u003e 0 {\n\t\tr.fail(\"Cannot complete %s: one or more of its own associated specs failed (%s).\\n\\n%s\\n\\n  Fix the failing spec(s) above and run 'provenance complete' again.\\n\", rec.ID, strings.Join(failing, \", \"), rolledBack)\n\t\treturn nil, errors.New(\"associated spec failed\")\n\t}\n\n\treturn outcomes, nil\n}",
+                "file": "cmd/provenance/complete_multi_run.go",
+                "name": "verifyPlannedSpecs"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "verifyPlannedSpecs"
+          },
+          "kwargs": {
+            "code": "func verifyPlannedSpecs(r *repo, rec *record.Record, plan specPlan, results specResults, rolledBack string) ([]specOutcome, error) {\n\tvar keys []string\n\tvar outcomes []specOutcome\n\tfor _, spec := range rec.AssociatedSpecs {\n\t\tkey, skip := specRunKey(r, spec)\n\t\tif skip {\n\t\t\toutcomes = append(outcomes, specOutcome{Path: spec.Path, Status: \"skipped\"})\n\t\t\tcontinue\n\t\t}\n\t\tkeys = append(keys, key)\n\t\toutcomes = append(outcomes, specOutcome{Path: spec.Path, Status: \"passed\"})\n\t}\n\n\tplanned := plan.Keys[rec.ID]\n\tchanged := len(planned) != len(keys)\n\tif !changed {\n\t\tfor i := range keys {\n\t\t\tif keys[i] != planned[i] {\n\t\t\t\tchanged = true\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t}\n\tif changed {\n\t\tr.fail(\"Cannot complete %s: an associated spec changed after it was run.\\n\\n%s\\n\", rec.ID, rolledBack)\n\t\treturn nil, errors.New(\"spec changed after it was run\")\n\t}\n\n\tvar failing []string\n\tfor _, spec := range rec.AssociatedSpecs {\n\t\tkey, skip := specRunKey(r, spec)\n\t\tif skip {\n\t\t\tcontinue\n\t\t}\n\t\tif !results[key] {\n\t\t\tfailing = append(failing, spec.Path)\n\t\t}\n\t}\n\tif len(failing) \u003e 0 {\n\t\tr.fail(\"Cannot complete %s: one or more of its own associated specs failed (%s).\\n\\n%s\\n\\n  Fix the failing spec(s) above and run 'provenance complete' again.\\n\", rec.ID, strings.Join(failing, \", \"), rolledBack)\n\t\treturn nil, errors.New(\"associated spec failed\")\n\t}\n\n\treturn outcomes, nil\n}",
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "verifyPlannedSpecs"
+          },
+          "kwargs_hash": "sha256:26784f3bb2ad040491ae67875debdb778230fce02cc569941b14a657df2e86ce",
+          "body": "sha256:ac07a6a288837692e02975152059af70fd2cc8e9a70331c2a0b8781a20eeb3d1"
+        }
+      ]
+    }
+  ]
+}

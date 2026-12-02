@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-ba5a9394",
+      "gen": "sha256:dc1f7a92180634f1b51d70d31ac436feda36680c86b3800b6d3bef78ace2c62f",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_multi_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func validateSealedRecord(r *repo, rec *record.Record, rolledBack string) error {\n\tres, err := lintRepo(r, \"\")\n\tif err != nil {\n\t\treturn err\n\t}\n\tres = recordLint(res, rec.ID)\n\tif res.ErrorCount == 0 {\n\t\treturn nil\n\t}\n\tvar b strings.Builder\n\tfmt.Fprintf(\u0026b, \"Cannot complete %s: sealing it would make it implemented, but it does not pass validation:\\n\\n\", rec.ID)\n\tfor _, issue := range res.Issues {\n\t\tif issue.Severity != lint.SeverityError {\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Fprintf(\u0026b, \"    · %s (%s)\\n\", issue.Message, issue.Field)\n\t}\n\tb.WriteString(\"\\n\")\n\tb.WriteString(rolledBack)\n\tb.WriteString(\"\\n  Fix the errors above and run 'provenance complete' again.\")\n\tr.fail(\"%s\", b.String())\n\treturn errors.New(\"record failed validation\")\n}",
+                "file": "cmd/provenance/complete_multi_run.go",
+                "name": "validateSealedRecord"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "validateSealedRecord"
+          },
+          "kwargs": {
+            "code": "func validateSealedRecord(r *repo, rec *record.Record, rolledBack string) error {\n\tres, err := lintRepo(r, \"\")\n\tif err != nil {\n\t\treturn err\n\t}\n\tres = recordLint(res, rec.ID)\n\tif res.ErrorCount == 0 {\n\t\treturn nil\n\t}\n\tvar b strings.Builder\n\tfmt.Fprintf(\u0026b, \"Cannot complete %s: sealing it would make it implemented, but it does not pass validation:\\n\\n\", rec.ID)\n\tfor _, issue := range res.Issues {\n\t\tif issue.Severity != lint.SeverityError {\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Fprintf(\u0026b, \"    · %s (%s)\\n\", issue.Message, issue.Field)\n\t}\n\tb.WriteString(\"\\n\")\n\tb.WriteString(rolledBack)\n\tb.WriteString(\"\\n  Fix the errors above and run 'provenance complete' again.\")\n\tr.fail(\"%s\", b.String())\n\treturn errors.New(\"record failed validation\")\n}",
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "validateSealedRecord"
+          },
+          "kwargs_hash": "sha256:1b2df9ce2757bdc5c5207898e9d79ae0482edb7263bd16456c0878b6abac7d7f",
+          "body": "sha256:9b641beb666298ad3adaec610e8926268b0669b3ba76270a09ad65a5dbb7f9eb"
+        }
+      ]
+    }
+  ]
+}

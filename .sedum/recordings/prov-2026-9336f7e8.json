@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-9336f7e8",
+      "gen": "sha256:b5f56455f2ee3dc8a33f70726fb2524e452202edebb7f8a398f872e48e1555c1",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_multi_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setType",
+              "kwargs": {
+                "code": "type specPlan struct {\n\tSpecs []record.AssociatedSpec\n\tKeys  map[string][]string\n}",
+                "file": "cmd/provenance/complete_multi_run.go",
+                "name": "specPlan"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "setType",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:ebb283283a745fdc09f0294b6e79bd879a830829cb964550ec6b4432fee5bb72",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "specPlan"
+          },
+          "kwargs": {
+            "code": "type specPlan struct {\n\tSpecs []record.AssociatedSpec\n\tKeys  map[string][]string\n}",
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "specPlan"
+          },
+          "kwargs_hash": "sha256:1a63dae969ff9bbc1f7a63d6d956471fecedd48dc151747f0e3e900b676bb37a",
+          "body": "sha256:5b655c22bbade1d396ff396507976c99a0b5e4c3218cc4f84c816c49519ed4bf"
+        }
+      ]
+    }
+  ]
+}

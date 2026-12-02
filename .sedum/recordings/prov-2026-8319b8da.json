@@ -1,0 +1,135 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-8319b8da",
+      "gen": "sha256:53a0e3be2ddee01e956071b3af95d522c3f76b4c32aa357e2f3fe8c323d92644",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/complete_run.go",
+                "path": "errors"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/complete_run.go",
+                "path": "io"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/complete_run.go",
+                "path": "github.com/spf13/cobra"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func runComplete(out io.Writer, cmd *cobra.Command, args []string) error {\n\tr, err := openRepo(cmd)\n\tif err != nil {\n\t\treturn err\n\t}\n\trecordID, _ := cmd.Flags().GetString(\"record\")\n\twithChildren, _ := cmd.Flags().GetString(\"with-children\")\n\tforce, _ := cmd.Flags().GetBool(\"force\")\n\n\tids := make([]string, 0, len(args)+1)\n\tids = append(ids, args...)\n\tif recordID != \"\" {\n\t\tids = append(ids, recordID)\n\t}\n\tif len(ids) == 0 \u0026\u0026 withChildren == \"\" {\n\t\treturn errors.New(\"required flag(s) \\\"record\\\" not set\")\n\t}\n\n\treturn runCompleteBatch(out, r, ids, withChildren, force)\n}\n",
+                "file": "cmd/provenance/complete_run.go",
+                "name": "runComplete"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/complete_run.go",
+            "path": "errors"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/complete_run.go",
+            "path": "errors"
+          },
+          "kwargs_hash": "sha256:434f14537fdc9f65b6fa657d48eed9ad220f6270c04a9ef06a6fec3d58991014",
+          "body": "sha256:2b718237ba0a56467c8fd494cc131e942ef410e6228c03b644d70476c71862dc"
+        },
+        {
+          "path": "cmd/provenance/complete_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/complete_run.go",
+            "path": "github.com/spf13/cobra"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/complete_run.go",
+            "path": "github.com/spf13/cobra"
+          },
+          "kwargs_hash": "sha256:0728149619db563a9f00b3f526c35ff08daa1e2ab486e6f0931f5ca2fe356913",
+          "body": "sha256:f361c02d0f8e1999cf3fb715393e16310eeec9debd5aaa13936af7617e2b46aa"
+        },
+        {
+          "path": "cmd/provenance/complete_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/complete_run.go",
+            "path": "io"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/complete_run.go",
+            "path": "io"
+          },
+          "kwargs_hash": "sha256:644008b3bf42a3295d538d1c73de014665d9d81ba65a272c741d373031d46c00",
+          "body": "sha256:ef8e8abf4ef5ee40a19dc85b49bf09c5df1fe32abfe834e0ab4c2175baf80ddf"
+        },
+        {
+          "path": "cmd/provenance/complete_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_run.go",
+            "name": "runComplete"
+          },
+          "kwargs": {
+            "code": "func runComplete(out io.Writer, cmd *cobra.Command, args []string) error {\n\tr, err := openRepo(cmd)\n\tif err != nil {\n\t\treturn err\n\t}\n\trecordID, _ := cmd.Flags().GetString(\"record\")\n\twithChildren, _ := cmd.Flags().GetString(\"with-children\")\n\tforce, _ := cmd.Flags().GetBool(\"force\")\n\n\tids := make([]string, 0, len(args)+1)\n\tids = append(ids, args...)\n\tif recordID != \"\" {\n\t\tids = append(ids, recordID)\n\t}\n\tif len(ids) == 0 \u0026\u0026 withChildren == \"\" {\n\t\treturn errors.New(\"required flag(s) \\\"record\\\" not set\")\n\t}\n\n\treturn runCompleteBatch(out, r, ids, withChildren, force)\n}\n",
+            "file": "cmd/provenance/complete_run.go",
+            "name": "runComplete"
+          },
+          "kwargs_hash": "sha256:661d1d5db60affb49e666b6a2407b9fd322ac384bcc9343570aba2ff97f87c55",
+          "body": "sha256:45bc29059d611b213c085576e169eb9d80f68b944d3128b33083332dc22454d5"
+        }
+      ]
+    }
+  ]
+}

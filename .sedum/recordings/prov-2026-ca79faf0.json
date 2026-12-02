@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-ca79faf0",
+      "gen": "sha256:448544d2962fad764077f8f2c69e87842fd83a814b758d3cba3088517c54f815",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_multi_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func pendingChildrenWarning(out io.Writer, rec *record.Record, all []*record.Record) {\n\tvar pending []*record.Record\n\tfor _, c := range all {\n\t\tif c.Implements != rec.ID {\n\t\t\tcontinue\n\t\t}\n\t\tif c.Status == \"implemented\" || c.Status == \"deprecated\" {\n\t\t\tcontinue\n\t\t}\n\t\tpending = append(pending, c)\n\t}\n\tif len(pending) == 0 {\n\t\treturn\n\t}\n\tsort.Slice(pending, func(i, j int) bool { return pending[i].ID \u003c pending[j].ID })\n\tfmt.Fprintf(out, \"\\n⚠ %d record(s) that implement %s are not implemented yet:\\n\", len(pending), rec.ID)\n\tfor _, c := range pending {\n\t\tfmt.Fprintf(out, \"    · %s  %s  %s\\n\", c.ID, c.Status, ctxClean(c.Title, 100))\n\t}\n\tfmt.Fprintf(out, \"  Complete the imprints first, then the record they implement.\\n\\n\")\n}",
+                "file": "cmd/provenance/complete_multi_run.go",
+                "name": "pendingChildrenWarning"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "pendingChildrenWarning"
+          },
+          "kwargs": {
+            "code": "func pendingChildrenWarning(out io.Writer, rec *record.Record, all []*record.Record) {\n\tvar pending []*record.Record\n\tfor _, c := range all {\n\t\tif c.Implements != rec.ID {\n\t\t\tcontinue\n\t\t}\n\t\tif c.Status == \"implemented\" || c.Status == \"deprecated\" {\n\t\t\tcontinue\n\t\t}\n\t\tpending = append(pending, c)\n\t}\n\tif len(pending) == 0 {\n\t\treturn\n\t}\n\tsort.Slice(pending, func(i, j int) bool { return pending[i].ID \u003c pending[j].ID })\n\tfmt.Fprintf(out, \"\\n⚠ %d record(s) that implement %s are not implemented yet:\\n\", len(pending), rec.ID)\n\tfor _, c := range pending {\n\t\tfmt.Fprintf(out, \"    · %s  %s  %s\\n\", c.ID, c.Status, ctxClean(c.Title, 100))\n\t}\n\tfmt.Fprintf(out, \"  Complete the imprints first, then the record they implement.\\n\\n\")\n}",
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "pendingChildrenWarning"
+          },
+          "kwargs_hash": "sha256:453d56113f84a8316ac553e4e9d1ade0e889a059090ad6b7ba8b1aa83f11db2d",
+          "body": "sha256:0311840b75eef43fc7410c99787931d87f693c145e9b4113830642d7df00a451"
+        }
+      ]
+    }
+  ]
+}

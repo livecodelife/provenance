@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-fdb7dca2",
+      "gen": "sha256:7240c8057e2182bb6b9878b9ea14039d8c27a4ebcdc7f438b6e5374ad7f019d2",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_multi_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func runOwnSpecs(out io.Writer, r *repo, rec *record.Record, results specResults, rolledBack string) ([]specOutcome, error) {\n\tspecs := rec.AssociatedSpecs\n\tfmt.Fprintf(out, \"\\nRunning %d associated spec(s) for %s...\\n\\n\", len(specs), rec.ID)\n\t_, failed, outcomes := runSpecList(out, r, specs, results)\n\tif failed {\n\t\tr.fail(\"Cannot complete %s: one or more of its own associated specs failed.\\n\\n%s\\n  Fix the failing spec(s) above and run 'provenance complete' again.\", rec.ID, rolledBack)\n\t\treturn outcomes, errors.New(\"associated spec failed\")\n\t}\n\treturn outcomes, nil\n}",
+                "file": "cmd/provenance/complete_multi_run.go",
+                "name": "runOwnSpecs"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "runOwnSpecs"
+          },
+          "kwargs": {
+            "code": "func runOwnSpecs(out io.Writer, r *repo, rec *record.Record, results specResults, rolledBack string) ([]specOutcome, error) {\n\tspecs := rec.AssociatedSpecs\n\tfmt.Fprintf(out, \"\\nRunning %d associated spec(s) for %s...\\n\\n\", len(specs), rec.ID)\n\t_, failed, outcomes := runSpecList(out, r, specs, results)\n\tif failed {\n\t\tr.fail(\"Cannot complete %s: one or more of its own associated specs failed.\\n\\n%s\\n  Fix the failing spec(s) above and run 'provenance complete' again.\", rec.ID, rolledBack)\n\t\treturn outcomes, errors.New(\"associated spec failed\")\n\t}\n\treturn outcomes, nil\n}",
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "runOwnSpecs"
+          },
+          "kwargs_hash": "sha256:71880cff9b4a446af150e641b0d96df1f4f685e56198869a0b50650f77d9aa35",
+          "body": "sha256:abcbded3471450e603b5b50cd50960bd480ca35587f88251e45618db42aebe06"
+        }
+      ]
+    }
+  ]
+}

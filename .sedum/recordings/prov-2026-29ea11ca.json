@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-29ea11ca",
+      "gen": "sha256:9e0d4b976cc2b66fe55387386267b82ad0e9bb1aab379b1b17adb2bc01eb0d6d",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_multi_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func runSharedSpecs(out io.Writer, r *repo, plan specPlan) specResults {\n\tresults := make(specResults)\n\tif len(plan.Specs) == 0 {\n\t\treturn results\n\t}\n\tfmt.Fprintln(out)\n\tfmt.Fprintf(out, \"Running %d distinct associated spec(s) for %d record(s)...\\n\", len(plan.Specs), len(plan.Keys))\n\tfmt.Fprintln(out)\n\trunSpecList(out, r, plan.Specs, results)\n\treturn results\n}",
+                "file": "cmd/provenance/complete_multi_run.go",
+                "name": "runSharedSpecs"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "runSharedSpecs"
+          },
+          "kwargs": {
+            "code": "func runSharedSpecs(out io.Writer, r *repo, plan specPlan) specResults {\n\tresults := make(specResults)\n\tif len(plan.Specs) == 0 {\n\t\treturn results\n\t}\n\tfmt.Fprintln(out)\n\tfmt.Fprintf(out, \"Running %d distinct associated spec(s) for %d record(s)...\\n\", len(plan.Specs), len(plan.Keys))\n\tfmt.Fprintln(out)\n\trunSpecList(out, r, plan.Specs, results)\n\treturn results\n}",
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "runSharedSpecs"
+          },
+          "kwargs_hash": "sha256:b93f1d8565499274f85fdf905aaf35a6f3b8252137d406d73af947690c226276",
+          "body": "sha256:571bc72bc7643444be88308dd7f5484afb5f5d1b639c9dca2718fce8fffc0de6"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-b3c32827",
+      "gen": "sha256:40233cb4df04c70b7e4df41d46d0a67c3966cea80d929770f41104545e2820ac",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "run_specs_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/run_specs_run.go",
+                "path": "path/filepath"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/run_specs_run.go",
+                "path": "crypto/sha256"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/run_specs_run.go",
+                "path": "encoding/hex"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func specRunKey(r *repo, spec record.AssociatedSpec) (string, bool) {\n\tcommand, skip := buildSpecCommand(spec)\n\tif skip {\n\t\treturn \"\", true\n\t}\n\tdata, err := os.ReadFile(filepath.Join(r.Root, spec.Path))\n\thash := \"missing\"\n\tif err == nil {\n\t\tsum := sha256.Sum256(data)\n\t\thash = hex.EncodeToString(sum[:])\n\t}\n\treturn command + \"\\n\" + hash, false\n}",
+                "file": "cmd/provenance/run_specs_run.go",
+                "name": "specRunKey"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "crypto/sha256"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "crypto/sha256"
+          },
+          "kwargs_hash": "sha256:53b00b4574330e4a3e068f246c52888018b84fc439a174ea9629ddd745187e1f",
+          "body": "sha256:449ec1ed24bf227b1713290d01a3cedc4fc91ebc26ceac7be6fe2ad3eedd60a1"
+        },
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "encoding/hex"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "encoding/hex"
+          },
+          "kwargs_hash": "sha256:578dc28d5dc8c2d2108ca694ea954a0fdafadfd6552b75612ca583a4350b5934",
+          "body": "sha256:5b4bad0c96848696f832da102bacefeeafa1eec6d331d5241ac31b3f4b803432"
+        },
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "path/filepath"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "path/filepath"
+          },
+          "kwargs_hash": "sha256:44132aa8b3412daba7b0be0856b1b374d4dd21666b60327b8f21496cdc060ee9",
+          "body": "sha256:a6d196b558491e646be93f56a321f339068c64c76aa9d49bb18046e7f9c777a1"
+        },
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "name": "specRunKey"
+          },
+          "kwargs": {
+            "code": "func specRunKey(r *repo, spec record.AssociatedSpec) (string, bool) {\n\tcommand, skip := buildSpecCommand(spec)\n\tif skip {\n\t\treturn \"\", true\n\t}\n\tdata, err := os.ReadFile(filepath.Join(r.Root, spec.Path))\n\thash := \"missing\"\n\tif err == nil {\n\t\tsum := sha256.Sum256(data)\n\t\thash = hex.EncodeToString(sum[:])\n\t}\n\treturn command + \"\\n\" + hash, false\n}",
+            "file": "cmd/provenance/run_specs_run.go",
+            "name": "specRunKey"
+          },
+          "kwargs_hash": "sha256:58eb3b29e641856b52a219e4c9b9ab749918277f937918a1399fb42ea7bdde81",
+          "body": "sha256:153b5ebddd74b792ae96c5bb98842d7313e56c22352fb989184f734a89492f40"
+        }
+      ]
+    }
+  ]
+}

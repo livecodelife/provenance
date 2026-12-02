@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-8d083241",
+      "gen": "sha256:834201780c88b203b4a51c96627ecf15b9337954b792b151e65461cfc569ee93",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_multi_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func overlapGate(out io.Writer, r *repo, rec *record.Record, all []*record.Record, results specResults, rolledBack string) error {\n\tmode := overlapMode(r.Config.OverlapSpecsOnComplete)\n\tif mode == \"off\" {\n\t\treturn nil\n\t}\n\ttouched := overlappingSealed(rec, all, filesInCommits(r, commitsForRecord(r, rec)))\n\tif len(touched) == 0 {\n\t\treturn nil\n\t}\n\tvar failed, unverified []*record.Record\n\tfor _, t := range touched {\n\t\tif !r.Config.RunAssociatedSpecsOnComplete || len(t.AssociatedSpecs) == 0 {\n\t\t\tunverified = append(unverified, t)\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Fprintf(out, \"\\nVerifying sealed record %s touched by this change (%s)...\\n\", t.ID, t.Title)\n\t\tran, runFailed, _ := runSpecList(out, r, t.AssociatedSpecs, results)\n\t\tswitch {\n\t\tcase !ran:\n\t\t\tunverified = append(unverified, t)\n\t\tcase runFailed:\n\t\t\tfailed = append(failed, t)\n\t\t}\n\t}\n\tif len(failed) \u003e 0 \u0026\u0026 mode == \"block\" {\n\t\tr.fail(\"Cannot complete %s: it changes files governed by a sealed record whose specs now fail.\\n%s\\n\\n  A sealed record's proven behavior appears broken by this change, so completion is blocked.\\n%s\\n  Fix the failing spec(s) above, or revise the affected record, then run 'provenance complete' again.\\n  (To downgrade this gate, set overlap_specs_on_complete: warn|off in .provenance.yml.)\\n\", rec.ID, recordList(failed), rolledBack)\n\t\treturn errors.New(\"overlapping sealed record spec failed\")\n\t}\n\tif len(failed) \u003e 0 {\n\t\tfmt.Fprint(out, \"\\nℹ Governance overlap (non-blocking, warn mode): specs of sealed record(s) you touched failed:\\n\\n\")\n\t\tfmt.Fprintf(out, \"%s\\n\\n\", recordList(failed))\n\t\tfmt.Fprint(out, \"  Completion proceeds because overlap_specs_on_complete is 'warn'. If the failure is real, fix it or revise the affected record.\\n\\n\")\n\t}\n\tif len(unverified) \u003e 0 {\n\t\tfmt.Fprint(out, \"\\nℹ Governance overlap (non-blocking): this change also touches files governed by sealed record(s):\\n\\n\")\n\t\tfmt.Fprintf(out, \"%s\\n\\n\", recordList(unverified))\n\t\tfmt.Fprint(out, \"  No runnable specs were available to auto-verify them. If your change conflicts with their intent, revise them.\\n\\n\")\n\t}\n\treturn nil\n}",
+                "file": "cmd/provenance/complete_multi_run.go",
+                "name": "overlapGate"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "overlapGate"
+          },
+          "kwargs": {
+            "code": "func overlapGate(out io.Writer, r *repo, rec *record.Record, all []*record.Record, results specResults, rolledBack string) error {\n\tmode := overlapMode(r.Config.OverlapSpecsOnComplete)\n\tif mode == \"off\" {\n\t\treturn nil\n\t}\n\ttouched := overlappingSealed(rec, all, filesInCommits(r, commitsForRecord(r, rec)))\n\tif len(touched) == 0 {\n\t\treturn nil\n\t}\n\tvar failed, unverified []*record.Record\n\tfor _, t := range touched {\n\t\tif !r.Config.RunAssociatedSpecsOnComplete || len(t.AssociatedSpecs) == 0 {\n\t\t\tunverified = append(unverified, t)\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Fprintf(out, \"\\nVerifying sealed record %s touched by this change (%s)...\\n\", t.ID, t.Title)\n\t\tran, runFailed, _ := runSpecList(out, r, t.AssociatedSpecs, results)\n\t\tswitch {\n\t\tcase !ran:\n\t\t\tunverified = append(unverified, t)\n\t\tcase runFailed:\n\t\t\tfailed = append(failed, t)\n\t\t}\n\t}\n\tif len(failed) \u003e 0 \u0026\u0026 mode == \"block\" {\n\t\tr.fail(\"Cannot complete %s: it changes files governed by a sealed record whose specs now fail.\\n%s\\n\\n  A sealed record's proven behavior appears broken by this change, so completion is blocked.\\n%s\\n  Fix the failing spec(s) above, or revise the affected record, then run 'provenance complete' again.\\n  (To downgrade this gate, set overlap_specs_on_complete: warn|off in .provenance.yml.)\\n\", rec.ID, recordList(failed), rolledBack)\n\t\treturn errors.New(\"overlapping sealed record spec failed\")\n\t}\n\tif len(failed) \u003e 0 {\n\t\tfmt.Fprint(out, \"\\nℹ Governance overlap (non-blocking, warn mode): specs of sealed record(s) you touched failed:\\n\\n\")\n\t\tfmt.Fprintf(out, \"%s\\n\\n\", recordList(failed))\n\t\tfmt.Fprint(out, \"  Completion proceeds because overlap_specs_on_complete is 'warn'. If the failure is real, fix it or revise the affected record.\\n\\n\")\n\t}\n\tif len(unverified) \u003e 0 {\n\t\tfmt.Fprint(out, \"\\nℹ Governance overlap (non-blocking): this change also touches files governed by sealed record(s):\\n\\n\")\n\t\tfmt.Fprintf(out, \"%s\\n\\n\", recordList(unverified))\n\t\tfmt.Fprint(out, \"  No runnable specs were available to auto-verify them. If your change conflicts with their intent, revise them.\\n\\n\")\n\t}\n\treturn nil\n}",
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "overlapGate"
+          },
+          "kwargs_hash": "sha256:e845ab97e3c718d4db9a2d4193f598fd3439a720204eea96f28f61945b32116f",
+          "body": "sha256:8a9b9d839199f81ab5d48ae1cc84c909e9fad9f0ac89dd95a3c766d96dbc8a15"
+        }
+      ]
+    }
+  ]
+}

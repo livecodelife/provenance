@@ -1,0 +1,111 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-52a59b1d",
+      "gen": "sha256:0b77513b12dbb3c72b844a8780c44937ea5b554404069c80e70f69392867c8b0",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "run_specs_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func specCommandBase(spec record.AssociatedSpec) (string, bool, bool) {\n\tif spec.RunCommand != \"\" {\n\t\tfor i := 0; i+len(\"{{path}}\") \u003c= len(spec.RunCommand); i++ {\n\t\t\tif spec.RunCommand[i:i+len(\"{{path}}\")] == \"{{path}}\" {\n\t\t\t\treturn \"\", true, false\n\t\t\t}\n\t\t}\n\t\treturn spec.RunCommand, false, false\n\t}\n\tswitch spec.Type {\n\tcase \"linespec\":\n\t\tif _, err := os.Stat(\"linespec\"); err == nil {\n\t\t\treturn \"./linespec test\", false, false\n\t\t}\n\t\treturn \"linespec test\", false, false\n\tcase \"rspec\":\n\t\treturn \"bundle exec rspec\", false, false\n\tcase \"pytest\":\n\t\treturn \"pytest\", false, false\n\tcase \"jest\":\n\t\treturn \"npx jest\", false, false\n\t}\n\treturn \"\", false, true\n}",
+                "file": "cmd/provenance/run_specs_run.go",
+                "name": "specCommandBase"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/run_specs_run.go",
+                "path": "os"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/run_specs_run.go",
+                "path": "github.com/livecodelife/provenance/record"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "github.com/livecodelife/provenance/record"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "github.com/livecodelife/provenance/record"
+          },
+          "kwargs_hash": "sha256:9adc6fd048b573d09dc2fc2883718fc5059819a28bb238bf78a3408fa5afedcb",
+          "body": "sha256:acbf8628061291d11aa39e9ea64ecc91095a117057cfe6f1958ef2c437fac003"
+        },
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "os"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "os"
+          },
+          "kwargs_hash": "sha256:69589300325a8ee9dbb4ee9698ec32b431667156c345a3697bec6c7253d0b30b",
+          "body": "sha256:7c6e309eb2575d4aa451ec2ab83161d13e9ae03bbca3a4d2ecf30ce12adf0905"
+        },
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "name": "specCommandBase"
+          },
+          "kwargs": {
+            "code": "func specCommandBase(spec record.AssociatedSpec) (string, bool, bool) {\n\tif spec.RunCommand != \"\" {\n\t\tfor i := 0; i+len(\"{{path}}\") \u003c= len(spec.RunCommand); i++ {\n\t\t\tif spec.RunCommand[i:i+len(\"{{path}}\")] == \"{{path}}\" {\n\t\t\t\treturn \"\", true, false\n\t\t\t}\n\t\t}\n\t\treturn spec.RunCommand, false, false\n\t}\n\tswitch spec.Type {\n\tcase \"linespec\":\n\t\tif _, err := os.Stat(\"linespec\"); err == nil {\n\t\t\treturn \"./linespec test\", false, false\n\t\t}\n\t\treturn \"linespec test\", false, false\n\tcase \"rspec\":\n\t\treturn \"bundle exec rspec\", false, false\n\tcase \"pytest\":\n\t\treturn \"pytest\", false, false\n\tcase \"jest\":\n\t\treturn \"npx jest\", false, false\n\t}\n\treturn \"\", false, true\n}",
+            "file": "cmd/provenance/run_specs_run.go",
+            "name": "specCommandBase"
+          },
+          "kwargs_hash": "sha256:382bf5d08a265f1297133d8c12707b6e49c7e96bd2d9a4cc3beb902b3ac1bcc4",
+          "body": "sha256:927a2613d7f0881bf7b4b7718523600a68a54b685112f558b50bd73318e89238"
+        }
+      ]
+    }
+  ]
+}
