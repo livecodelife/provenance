@@ -319,6 +319,17 @@ commit message tags, the records whose scope covers a staged file, and their
 parents and children, using a sparse checkout, instead of every record in the
 repository. The result is the same as a full check; only the work shrinks.
 
+## Splitting and finishing many records
+
+When a record hits the size limit, split it so that each imprint describes one function, method or type, then seal the set in one command:
+
+```sh
+provenance complete <id> <id> <id>                  # several records
+provenance complete --with-children <blueprint-id>  # every imprint of a blueprint, then the blueprint
+```
+
+Each distinct spec (same command, same spec file content) runs once for the whole set. A record is sealed only if the specs it points at passed and did not change before it was sealed; a failing record stays open, the rest are sealed, and the command exits non-zero. With `--with-children` the blueprint is sealed last and only when every child was sealed. Each record still gets its own commit and evidence, identical to completing them one at a time.
+
 ## Record size limit
 
 Large records tend to be revised far more often than small ones, so `lint` and
