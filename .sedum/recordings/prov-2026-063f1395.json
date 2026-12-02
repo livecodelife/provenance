@@ -1,5 +1,5 @@
 {
-  "sedum_version": "0.11.0",
+  "sedum_version": "0.14.0",
   "packages": {
     "cobra": {
       "extensions": [
@@ -10,7 +10,7 @@
   "records": [
     {
       "record_id": "prov-2026-063f1395",
-      "gen": "sha256:4239f75c5db7efc2453be01f153d0012da926ff1bd1870547582214fbf406657",
+      "gen": "sha256:be517b144383cb0df0d9b28ace77fa3b8ed6241714ea22ae7c36399540c330d9",
       "created_at": "2026-10-15",
       "files": [
         {
@@ -36,6 +36,15 @@
           "name": "default",
           "invocations": [
             {
+              "action": "createCommand",
+              "kwargs": {
+                "bin": "provenance",
+                "command": "check",
+                "short": "Check staged changes against provenance records (the commit-msg hook)",
+                "use": "check"
+              }
+            },
+            {
               "action": "setArgs",
               "kwargs": {
                 "arity": "none",
@@ -50,7 +59,7 @@
                 "command": "check",
                 "flag": "staged",
                 "type": "bool",
-                "usage": "Check the staged changes"
+                "usage": "Check the staged changes (loads only the records the commit needs)"
               }
             },
             {
@@ -175,10 +184,10 @@
             "command": "check",
             "flag": "staged",
             "type": "bool",
-            "usage": "Check the staged changes"
+            "usage": "Check the staged changes (loads only the records the commit needs)"
           },
-          "kwargs_hash": "sha256:360f9b484e0239fff0dc5baaf6cd500c6b483247a1b5314ebe8a0201b9c5633f",
-          "body": "sha256:468a25eb65a009df445ec4df16326c51b0368545dc8a8c0f21a775f312e54a11"
+          "kwargs_hash": "sha256:d84e81e6fe4a1c4e9b2ddb733c2140f96d5d3a5c50aaa57cf37b8216c7439954",
+          "body": "sha256:8b84fe9a024b698c7f4cbfa528a340383e99db369bbb7adc6d2887821c6827e7"
         },
         {
           "path": "cmd/provenance/check_cmd.go",
