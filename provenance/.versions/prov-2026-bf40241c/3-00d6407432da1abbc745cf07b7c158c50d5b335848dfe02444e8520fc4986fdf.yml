@@ -1,0 +1,53 @@
+id: prov-2026-bf40241c
+version: 3
+content_hash: sha256:00d6407432da1abbc745cf07b7c158c50d5b335848dfe02444e8520fc4986fdf
+parent_hash: sha256:a58f20633d65da0f7d9a720f319cc88934fd54f435dad0f5576bf89f2cfffd40
+reason: state which fields the outcomes of cached members set
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:33:05Z"
+spec_hashes:
+  - sha256:16b8198d89b5e68ca307c67f4a343bc1436f382a898a235b1705834d8ab9c73e
+content:
+  id: prov-2026-bf40241c
+  title: splitCachedSpecs separates cached specs from specs still to run
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The splitCachedSpecs function reports the members of a spec group whose result is already cached and returns the members that still need to run.
+  constraints:
+    - The function lives in cmd/provenance/run_specs_run.go, package main
+    - The function adds no imports of its own
+    - The function splitCachedSpecs takes an output writer, the repo, a list of associated specs and a specResults cache
+    - The cache may be nil
+    - The function returns a list of associated specs, a list of command strings, a failed boolean and a list of specOutcome values
+    - The specOutcome and specResults types are defined in run_specs_run.go
+    - The repo type is defined in common_run.go
+    - The buildSpecCommand function, defined in run_specs_run.go, takes one associated spec and returns a command string and a skip boolean
+    - The specRunKey function, defined in run_specs_run.go, takes the repo and one associated spec and returns a key string and a skip boolean
+    - Each member's command comes from buildSpecCommand
+    - Each member's key comes from specRunKey
+    - With a nil cache every member is returned to run
+    - A member whose key is not in the cache is returned to run with its command
+    - 'A member whose key is cached as true is printed as: two spaces, a middle dot, two spaces, the command, two spaces and (already verified), then a newline'
+    - 'A member whose key is cached as false is printed as: two spaces, a middle dot, two spaces, the command, two spaces and (already failed), then a newline'
+    - A member cached as false sets the failed boolean to true
+    - Members found in the cache are not returned to run
+    - The returned specs and commands keep the order of the members
+    - A changed spec file is a different key and so is not found in the cache
+    - cmd/provenance/run_specs_test.go is the spec
+    - specResults is a map type, and is passed and received by value everywhere, never as a pointer
+    - A member cached as true gets an outcome whose Path is that member's spec path
+    - A member cached as true gets an outcome whose Status is passed
+    - A member cached as false gets an outcome whose Path is that member's spec path
+    - A member cached as false gets an outcome whose Status is failed
+    - An outcome has no fields other than Path and Status
+    - specOutcome has exactly two fields, Path and Status, both strings
+  affected_scope:
+    - cmd/provenance/run_specs_run.go
+    - cmd/provenance/run_specs_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/run_specs_test.go
+  tags:
+    - cli
