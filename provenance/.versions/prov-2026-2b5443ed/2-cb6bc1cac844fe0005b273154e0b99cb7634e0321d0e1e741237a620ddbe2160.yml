@@ -1,0 +1,57 @@
+id: prov-2026-2b5443ed
+version: 2
+content_hash: sha256:cb6bc1cac844fe0005b273154e0b99cb7634e0321d0e1e741237a620ddbe2160
+parent_hash: sha256:7c2a626c8eb5765876cc5ae7bef980b8665637ea13e7930bd6f437aa4837d341
+reason: the batch completion tests changed on disk
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:34:32Z"
+spec_hashes:
+  - sha256:4949c2d31f179d9b6ffb37745a42196b926505a8a001686a951f0b0dfed498ee
+content:
+  id: prov-2026-2b5443ed
+  title: resolveCompleteTargets resolves the records to complete
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The resolveCompleteTargets function turns the ids given on the command line and an optional blueprint id into the ordered, deduplicated list of canonical record ids to complete.
+  constraints:
+    - The function lives in cmd/provenance/complete_multi_run.go, package main
+    - The function adds no imports of its own
+    - The function resolveCompleteTargets takes the repo, a list of id strings and a blueprint id string, which may be empty
+    - The function returns a list of id strings and an error
+    - The repo type is defined in common_run.go
+    - Each given id is resolved with the repo's resolve method, defined in common_run.go, which takes an id string and returns a record, a document and an error
+    - When resolving a given id fails the function returns no list
+    - When resolving a given id fails the function returns that error unchanged
+    - The returned ids are canonical record ids, never aliases
+    - The returned ids keep the order in which they were given
+    - An id that resolves to a record already in the list is dropped
+    - A repeated record stays at the position of its first appearance
+    - The function does not check statuses of the given ids, so an already implemented record stays in the list
+    - When the blueprint id is empty the function returns only the resolved given ids
+    - When the blueprint id is not empty it is resolved like a given id
+    - An error resolving the blueprint is returned unchanged
+    - The children of the blueprint are the records whose implements field, a text field of the record type of the record package, equals the blueprint's canonical id
+    - Only children whose status is neither implemented nor deprecated are added
+    - The repo's records are listed with the Store's List method, defined on the repo's Store in the record package, which takes no arguments and returns a list of id strings and an error
+    - An error from listing the records is returned unchanged
+    - Each record is loaded with the Store's Load method, which takes an id and returns a record, a document and an error
+    - An error from loading a record is returned unchanged
+    - The children are appended after the given ids in ascending order of record id
+    - Each child is added once
+    - The blueprint is the last id in the list
+    - A blueprint that was also given explicitly is moved to the end
+    - cmd/provenance/complete_multi_test.go is the spec (duplicate ids, --with-children order)
+    - A child that was also given explicitly keeps its given position
+    - A child that was also given explicitly is not added again
+    - The resolve method accepts a record id or an alias
+    - The blueprint is placed last even when it is already implemented or deprecated, because its status is not checked by this function
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_multi_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 3
+  associated_specs:
+    - path: cmd/provenance/complete_multi_test.go
+  tags:
+    - cli
