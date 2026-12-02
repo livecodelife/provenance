@@ -97,6 +97,8 @@ Both are computed, never written into the file. A shared conformance corpus, lik
 
 **Changes to the ported checks:** relax the four immutability checks; retire PROV006, PROV007, PROV014 and PROV020; add rules that a content change must bump `version` and that a bump needs a `reason`.
 
+**Size limit and speed:** PROV035 rejects a record body (intent, constraints, scope, shape, measured in the canonical bytes `gen_hash` covers) over `max_record_bytes` (default 16384; an error on a draft or open record, a warning on an implemented one), so large records are split into one imprint per function. PROV036 optionally warns (`record_growth_warn_percent`) when a body grew sharply over its previous version. Loading records goes through a per-repository index cache keyed by file content (`PROVENANCE_NO_CACHE` turns it off, `PROVENANCE_CACHE_DIR` moves it), and `check --staged` loads only the records a commit tags or whose scope covers the staged files, plus their parents and children. `provenance version --build` prints the build id.
+
 **CLI commands for versioning.** Changing content goes through commands that bump the version, record the reason and reopen the record in one step. `provenance` is the Provenance product's CLI (see Products, repos and CLIs).
 
 | Command | What it does | Bumps version / reopens |

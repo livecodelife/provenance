@@ -302,6 +302,23 @@ failing commit blocks the push. This repository sets
 `pre_push_command: go build ./...`, so every pushed commit builds. Other
 repositories leave it unset and are not slowed down.
 
+## Index cache and scoped checks
+
+Commands that read many records (`lint`, `status`, `next`, `check`) keep a
+per-repository index cache under your user cache directory
+(`<user cache dir>/provenance/<hash of the repo path>.idx`). Entries are keyed by
+file content, so a stale entry is never used; deleting the file is always safe.
+
+| Variable | Effect |
+| --- | --- |
+| `PROVENANCE_NO_CACHE=1` | Any non-empty value turns the cache off (every record is parsed each run). |
+| `PROVENANCE_CACHE_DIR=<dir>` | Keep the cache files in `<dir>` instead of the user cache directory. |
+
+`check --staged` (the `commit-msg` hook) is scoped: it loads only the records the
+commit message tags, the records whose scope covers a staged file, and their
+parents and children, using a sparse checkout, instead of every record in the
+repository. The result is the same as a full check; only the work shrinks.
+
 ## Record size limit
 
 Large records tend to be revised far more often than small ones, so `lint` and

@@ -88,6 +88,13 @@ provenance complete --with-children <blueprint-id> # every imprint of a blueprin
 - **Equivalence:** each record gets its own commit and evidence, exactly as if completed one at a time.
 - **When to use which:** one id for a single record; several ids for records that share specs; `--with-children` to finish a whole blueprint (the usual end of a feature). `--force` skips spec runs as before.
 
+## Record size and checks
+
+- A record body (intent, constraints, scope, shape) over `max_record_bytes` (default 16384 bytes; set in `.provenance.yml`, negative turns it off) fails `lint` as **PROV035** (an error on a draft or open record, a warning on an implemented one). Split it: one imprint per function. `record_growth_warn_percent` (off by default) adds **PROV036**, a warning when a draft or open record grew by more than that percentage since its previous version.
+- `check --staged` is scoped: it loads only the records the commit tags, the records whose scope covers staged files, and their parents and children.
+- Record parsing is cached per repository in the user cache directory. `PROVENANCE_NO_CACHE=1` turns the cache off and `PROVENANCE_CACHE_DIR=<dir>` moves it.
+- `provenance version --build` also prints the build id (commit and build date); `--json` prints both as one object.
+
 ## Commit messages
 
 Every commit except standalone provenance bookkeeping carries the governing record in square brackets: `Short description [prov-YYYY-XXXXXXXX]` or with the version `[prov-YYYY-XXXXXXXX@N]`. The commit-msg hook enforces it when `commit_tag_required: true`. A commit that changes an implemented record's own file must be a new version (revise first). Merge commits are checked only for paths that differ from both parents.
