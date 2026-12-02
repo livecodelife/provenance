@@ -1,0 +1,48 @@
+id: prov-2026-4dfb95b8
+title: recordSealEvidence records evidence for a sealed record or warns that none was recorded
+type: imprint
+status: open
+version: 2
+reason: the batch completion tests changed on disk
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The recordSealEvidence function records the evidence of a verified completion, or warns why no evidence was recorded.
+constraints:
+  - The function lives in cmd/provenance/complete_multi_run.go, package main
+  - The function adds no imports of its own
+  - The function recordSealEvidence takes an output writer, the repo, a record, a verified boolean, a force boolean and the rolled-back note text
+  - The function returns a list of evidence file path strings and an error
+  - The repo type and its fail method are defined in common_run.go
+  - The record type comes from the record package
+  - The function rolls nothing back
+  - When verified is true it calls recordEvidence, defined in evidence_run.go, which takes the repo, a record and a passed boolean and returns a list of the absolute paths of the evidence files it added and an error
+  - recordEvidence is called with passed true
+  - On success the function returns the added evidence file paths and a nil error
+  - 'When recordEvidence fails it prints through fail: Cannot complete <id>: recording its evidence failed: followed by the error'
+  - After that message come a blank line and the rolled-back note
+  - When recordEvidence fails the function returns that error
+  - When verified is false no evidence is recorded
+  - 'When verified is false it prints a blank line and then: ⚠ No evidence recorded for <id>: <why>. check --evidence will report it missing.'
+  - The reason is --force skipped the spec runs when force is true
+  - Otherwise the reason is run_associated_specs_on_complete is not true in the config when the RunAssociatedSpecsOnComplete boolean of the repo's configuration, defined in common_run.go, is false
+  - Otherwise the reason is the record has no associated specs
+  - When verified is false the function returns an empty list and a nil error
+  - cmd/provenance/complete_test.go is the spec
+affected_scope:
+  - cmd/provenance/complete_multi_run.go
+  - cmd/provenance/complete_multi_test.go
+  - cmd/provenance/complete_test.go
+forbidden_scope: []
+implements: prov-2026-22b77e30
+implements_version: 3
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: cmd/provenance/complete_multi_test.go
+    run_command: go test ./cmd/provenance/ -count=1
+  - path: cmd/provenance/complete_test.go
+    run_command: go test ./cmd/provenance/ -count=1
+associated_traces: []
+monitors: []
+tags:
+  - cli
