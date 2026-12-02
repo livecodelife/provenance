@@ -1,0 +1,52 @@
+id: prov-2026-64a2aee6
+version: 1
+content_hash: sha256:d70968e1be7ba8784cca481e75a927e9c90dfb001cf1b357f6d5bcb6bbf31319
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:09:11Z"
+spec_hashes:
+  - sha256:16b8198d89b5e68ca307c67f4a343bc1436f382a898a235b1705834d8ab9c73e
+content:
+  id: prov-2026-64a2aee6
+  title: runSpecList runs a list of specs with grouping and a result cache
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The runSpecList function runs a list of associated specs, grouping specs that share a command, localizing failures and remembering results in a cache.
+  constraints:
+    - The function lives in cmd/provenance/run_specs_run.go, package main
+    - The function adds no imports of its own
+    - The function runSpecList takes an output writer, the repo, a list of associated specs and a specResults cache
+    - The cache may be nil
+    - The function returns a ran boolean, a failed boolean and a list of specOutcome values
+    - The specOutcome and specResults types are defined in run_specs_run.go
+    - The repo type is defined in common_run.go
+    - The specCommandBase function, defined in run_specs_run.go, takes one associated spec and returns a base command string, a templated boolean and a skip boolean
+    - The buildSpecCommand function, defined in run_specs_run.go, takes one associated spec and returns a command string and a skip boolean
+    - The specs are walked in order
+    - 'A spec for which buildSpecCommand reports skip is printed as: two spaces, a middle dot, two spaces, the path, two spaces and (skipped — no type or run_command), then a newline'
+    - A skipped spec gets an outcome with status skipped
+    - Any other spec starts a group
+    - The group's base command and templated boolean come from specCommandBase
+    - A group takes only specs that are consecutive
+    - A spec whose run command contains the path placeholder is a group of its own
+    - The variable ran is set to true when a group is formed
+    - Each group is passed to splitCachedSpecs, which takes an output writer, the repo, a list of associated specs and a specResults cache and returns the specs still to run, their commands, a failed boolean and a list of specOutcome values
+    - The specs still to run are passed to runSpecGroup, which takes an output writer, the repo, the base command string, a list of associated specs, their commands and a specResults cache and returns a failed boolean and a list of specOutcome values
+    - runSpecGroup is called only when specs are still to run
+    - The variable failed is set to true when splitCachedSpecs or runSpecGroup reports failed
+    - The outcomes are collected in the order they were produced
+    - cmd/provenance/run_specs_test.go is the spec
+    - A group that is not templated also takes the following specs that are not skipped
+    - A group that is not templated also takes the following specs that are not templated
+    - A group that is not templated also takes the following specs that have the same base command as the first spec
+  affected_scope:
+    - cmd/provenance/run_specs_run.go
+    - cmd/provenance/run_specs_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/run_specs_test.go
+  tags:
+    - cli

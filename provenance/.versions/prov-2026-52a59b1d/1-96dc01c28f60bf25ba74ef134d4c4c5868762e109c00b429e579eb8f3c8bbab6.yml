@@ -1,0 +1,41 @@
+id: prov-2026-52a59b1d
+version: 1
+content_hash: sha256:96dc01c28f60bf25ba74ef134d4c4c5868762e109c00b429e579eb8f3c8bbab6
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:09:10Z"
+spec_hashes:
+  - sha256:16b8198d89b5e68ca307c67f4a343bc1436f382a898a235b1705834d8ab9c73e
+content:
+  id: prov-2026-52a59b1d
+  title: specCommandBase picks the base command for a spec
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The specCommandBase function decides the base command used to run one associated spec, or that the spec is skipped.
+  constraints:
+    - The function lives in cmd/provenance/run_specs_run.go, package main
+    - The function adds no imports of its own
+    - The function specCommandBase takes one associated spec, the associated spec type of the record package
+    - The function returns a base command string, a templated boolean and a skip boolean
+    - When the spec has a run command containing the path placeholder, the result is an empty base, templated true and skip false
+    - The path placeholder is the word path between double curly braces
+    - When the spec has a run command without the placeholder, the base is the run command, templated false and skip false
+    - Without a run command, type linespec gives the local ./linespec test command when a file named linespec exists in the working directory
+    - The existence of that file is checked with the os package's Stat function
+    - Without a run command, type linespec gives linespec test otherwise
+    - 'Without a run command, type rspec gives: bundle exec rspec'
+    - 'Without a run command, type pytest gives: pytest'
+    - 'Without a run command, type jest gives: npx jest'
+    - Without a run command, any other type gives skip true
+    - cmd/provenance/run_specs_test.go is the spec
+  affected_scope:
+    - cmd/provenance/run_specs_run.go
+    - cmd/provenance/run_specs_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/run_specs_test.go
+  tags:
+    - cli

@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-c46784a9",
+      "gen": "sha256:3a5f976e1c0a4e6e2713027d428f31f114051a7a609b4c6a6dda189e344300b1",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "run_specs_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setType",
+              "kwargs": {
+                "code": "type specOutcome struct {\n\tPath   string\n\tStatus string\n}",
+                "file": "cmd/provenance/run_specs_run.go",
+                "name": "specOutcome"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "action": "setType",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:ebb283283a745fdc09f0294b6e79bd879a830829cb964550ec6b4432fee5bb72",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "name": "specOutcome"
+          },
+          "kwargs": {
+            "code": "type specOutcome struct {\n\tPath   string\n\tStatus string\n}",
+            "file": "cmd/provenance/run_specs_run.go",
+            "name": "specOutcome"
+          },
+          "kwargs_hash": "sha256:2ad438aa7e88e7daeec94e585ae3f40cad887c635a6be76f4bce369f590ef230",
+          "body": "sha256:9e210623896492ac0c84c616583c8a9013a5754f9126b1a8e5dff84ca40a126f"
+        }
+      ]
+    }
+  ]
+}

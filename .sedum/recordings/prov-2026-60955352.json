@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-60955352",
+      "gen": "sha256:a1b713e69b3ff3d955d6cea09daa93b03611d92559ad3a7cc61a3c27531955c4",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "run_specs_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func buildSpecCommand(spec record.AssociatedSpec) (string, bool) {\n\tbase, _, skip := specCommandBase(spec)\n\tif skip {\n\t\treturn \"\", true\n\t}\n\tconst placeholder = \"{{path}}\"\n\trun := spec.RunCommand\n\tvar out []byte\n\tfound := false\n\tfor i := 0; i \u003c len(run); {\n\t\tif i+len(placeholder) \u003c= len(run) \u0026\u0026 run[i:i+len(placeholder)] == placeholder {\n\t\t\tout = append(out, spec.Path...)\n\t\t\tfound = true\n\t\t\ti += len(placeholder)\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, run[i])\n\t\ti++\n\t}\n\tif !found {\n\t\treturn base + \" \" + spec.Path, false\n\t}\n\treturn string(out), false\n}",
+                "file": "cmd/provenance/run_specs_run.go",
+                "name": "buildSpecCommand"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "name": "buildSpecCommand"
+          },
+          "kwargs": {
+            "code": "func buildSpecCommand(spec record.AssociatedSpec) (string, bool) {\n\tbase, _, skip := specCommandBase(spec)\n\tif skip {\n\t\treturn \"\", true\n\t}\n\tconst placeholder = \"{{path}}\"\n\trun := spec.RunCommand\n\tvar out []byte\n\tfound := false\n\tfor i := 0; i \u003c len(run); {\n\t\tif i+len(placeholder) \u003c= len(run) \u0026\u0026 run[i:i+len(placeholder)] == placeholder {\n\t\t\tout = append(out, spec.Path...)\n\t\t\tfound = true\n\t\t\ti += len(placeholder)\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, run[i])\n\t\ti++\n\t}\n\tif !found {\n\t\treturn base + \" \" + spec.Path, false\n\t}\n\treturn string(out), false\n}",
+            "file": "cmd/provenance/run_specs_run.go",
+            "name": "buildSpecCommand"
+          },
+          "kwargs_hash": "sha256:11ed15fc33abc72dd5bcbbf242e4a4d30fc659cb28cc6b31e2c76311b65c1d59",
+          "body": "sha256:ed71c12ef6b186ffcf57a9a320998b6dbf2072abf481c34b224784e010387217"
+        }
+      ]
+    }
+  ]
+}

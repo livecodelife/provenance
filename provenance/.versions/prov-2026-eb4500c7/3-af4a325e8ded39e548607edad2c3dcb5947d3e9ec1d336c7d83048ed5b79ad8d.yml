@@ -1,0 +1,64 @@
+id: prov-2026-eb4500c7
+version: 3
+content_hash: sha256:af4a325e8ded39e548607edad2c3dcb5947d3e9ec1d336c7d83048ed5b79ad8d
+parent_hash: sha256:360bffce305f5879b5d45b8f91e209d164eeaac8748e992df59cd64a326151d6
+reason: state field names, pointer and value types, and key lookup shapes in words
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:30:02Z"
+spec_hashes:
+  - sha256:16b8198d89b5e68ca307c67f4a343bc1436f382a898a235b1705834d8ab9c73e
+content:
+  id: prov-2026-eb4500c7
+  title: runSpecGroup runs a group of specs and records the results
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The runSpecGroup function runs the specs of a group that still need to run, as one command or one batch, and stores each result in the cache.
+  constraints:
+    - The function lives in cmd/provenance/run_specs_run.go, package main
+    - The function adds no imports of its own
+    - The function runSpecGroup takes an output writer, the repo, a base command string, a list of associated specs, a list of their commands and a specResults cache
+    - The cache may be nil
+    - The function returns a failed boolean and a list of specOutcome values
+    - The specOutcome and specResults types are defined in run_specs_run.go
+    - The repo's root directory is its Root field, defined in common_run.go
+    - The specRunKey function, defined in run_specs_run.go, takes the repo and one associated spec and returns a key string and a skip boolean
+    - Commands run in the repo's root directory through runShell, defined in run_specs_run.go, which takes an output writer, a directory and a command and returns an error
+    - With one spec the function prints two spaces, a middle dot, a space, the path, then a newline
+    - With one spec it then prints four spaces and the command, then a newline
+    - A failed single run prints four spaces, ✗ failed, a newline and a blank line
+    - A failed single run sets failed to true
+    - A failed single run gives an outcome with status failed
+    - A failed single run is stored in the cache as false under the spec's key
+    - A passed single run prints four spaces, ✓ passed, a newline and a blank line
+    - A passed single run gives an outcome with status passed
+    - A passed single run is stored in the cache as true under the spec's key
+    - With several specs the batch command is the base, a space and the paths joined by single spaces
+    - With several specs it prints two spaces, a middle dot, a space, the paths joined by comma and space, then a newline
+    - With several specs it then prints four spaces and the batch command, then a newline
+    - A passed batch prints for each path four spaces, ✓, a space, the path and the word passed, each on its own line
+    - A passed batch is followed by a blank line
+    - A passed batch gives each spec an outcome with status passed
+    - A passed batch is stored in the cache as true under each spec's own key
+    - A failed batch sets failed to true
+    - 'A failed batch prints four spaces and: ✗ batch failed — localizing per spec:'
+    - A failed batch then runs each spec on its own command
+    - A localized failure prints four spaces, ✗, a space, the path and the word failed
+    - A localized pass prints four spaces, ✓, a space, the path and the word passed
+    - Each localized run gives an outcome with the matching status
+    - Each localized run is stored in the cache under that spec's own key with its own result
+    - A failed batch is followed by a blank line
+    - With a nil cache nothing is stored
+    - cmd/provenance/run_specs_test.go is the spec
+    - specResults is a map type, and is passed and received by value everywhere, never as a pointer
+    - specOutcome has exactly two fields, Path and Status, both strings
+    - specOutcome has no command field
+  affected_scope:
+    - cmd/provenance/run_specs_run.go
+    - cmd/provenance/run_specs_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/run_specs_test.go
+  tags:
+    - cli

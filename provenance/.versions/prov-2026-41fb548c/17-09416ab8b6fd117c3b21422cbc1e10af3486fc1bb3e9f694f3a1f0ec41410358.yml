@@ -1,0 +1,45 @@
+id: prov-2026-41fb548c
+version: 17
+content_hash: sha256:09416ab8b6fd117c3b21422cbc1e10af3486fc1bb3e9f694f3a1f0ec41410358
+parent_hash: sha256:3594cdcbecd793bb268a31040f65b9e10bf0157f7c68fe852254acae2896aa49
+reason: narrow the record to one unit with single-requirement constraints
+author: calebcowen@gmail.com
+created_at: "2026-12-01T23:30:34Z"
+spec_hashes:
+  - sha256:5033605788782cdfcb6265ae9e9a9ca9482270e13b5c8e496ad1063ae3e81fde
+content:
+  id: prov-2026-41fb548c
+  title: provenance complete command wiring
+  type: imprint
+  created_at: "2026-10-15"
+  author: calebcowen@gmail.com
+  intent: 'The wiring of the provenance complete command: its name, description, arguments, flags and run function.'
+  constraints:
+    - The wiring lives in cmd/provenance/complete_cmd.go, package main
+    - The function newCompleteCmd takes no arguments
+    - The function newCompleteCmd returns a pointer to a cobra command
+    - The file complete_cmd.go imports github.com/spf13/cobra as a value
+    - 'The command is used as: complete [id ...]'
+    - 'The command''s short description is: Mark an open record as implemented (seals it at HEAD)'
+    - The command accepts any number of positional record ids
+    - 'The command has a string flag record with the usage text: Record to mark as implemented'
+    - The flag record has no short form
+    - The flag record defaults to the empty string
+    - 'The command has a string flag with-children with the usage text: Complete every record that implements this blueprint, then the blueprint itself'
+    - The flag with-children has no short form
+    - The flag with-children defaults to the empty string
+    - 'The command has a boolean flag force with the usage text: Skip the spec existence check and spec runs'
+    - The flag force has no short form
+    - The flag force defaults to false
+    - The run function calls runComplete, defined in complete_run.go, with the command's output writer, the command and the positional args
+    - The run function returns the error of runComplete unchanged
+    - cmd/provenance/complete_test.go is the spec
+  affected_scope:
+    - cmd/provenance/complete_cmd.go
+    - cmd/provenance/complete_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/complete_test.go
+  tags:
+    - cli

@@ -1,0 +1,87 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-5f67c78e",
+      "gen": "sha256:293a0ad01f58387e06f93229b4814a69a96cdab82b53708bf1ebca67edfc5d7f",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "run_specs_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/run_specs_run.go",
+                "path": "os/exec"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func runShell(out io.Writer, dir string, command string) error {\n\tcmd := exec.Command(\"sh\", \"-c\", command)\n\tcmd.Dir = dir\n\tcmd.Env = specEnv()\n\tcmd.Stdout = out\n\tcmd.Stderr = out\n\treturn cmd.Run()\n}",
+                "file": "cmd/provenance/run_specs_run.go",
+                "name": "runShell"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "os/exec"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "os/exec"
+          },
+          "kwargs_hash": "sha256:51dcedffde2fc70ebe546c590a9443efecc3cf01f1c4fa79f00b0f8344c07f8e",
+          "body": "sha256:5970e9ca793f55e2beb08de623e98bdbc0ced178860fedd953eef7e15026ee19"
+        },
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "name": "runShell"
+          },
+          "kwargs": {
+            "code": "func runShell(out io.Writer, dir string, command string) error {\n\tcmd := exec.Command(\"sh\", \"-c\", command)\n\tcmd.Dir = dir\n\tcmd.Env = specEnv()\n\tcmd.Stdout = out\n\tcmd.Stderr = out\n\treturn cmd.Run()\n}",
+            "file": "cmd/provenance/run_specs_run.go",
+            "name": "runShell"
+          },
+          "kwargs_hash": "sha256:f0e71d93c9939c6b528e2bb0c28f5f9383a52e3032034bf52b5efc125a1e4234",
+          "body": "sha256:df2b845e892cdb246d2059ceb36906e129e04903eb4bd33103a4c44d9944053e"
+        }
+      ]
+    }
+  ]
+}

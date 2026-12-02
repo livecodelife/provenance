@@ -1,0 +1,159 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-09442ec1",
+      "gen": "sha256:d2f512e5092de1235964160bf3ff6b8dc5db74931ae7a93862f0c9c03909d6a6",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "run_specs_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/run_specs_run.go",
+                "path": "errors"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/run_specs_run.go",
+                "path": "fmt"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/run_specs_run.go",
+                "path": "io"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/run_specs_run.go",
+                "path": "github.com/spf13/cobra"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func runRunSpecs(out io.Writer, cmd *cobra.Command, args []string) error {\n\tr, err := openRepo(cmd)\n\tif err != nil {\n\t\treturn err\n\t}\n\tid, _ := cmd.Flags().GetString(\"record\")\n\tif id == \"\" {\n\t\treturn errors.New(\"required flag(s) \\\"record\\\" not set\")\n\t}\n\trec, _, err := r.resolve(id)\n\tif err != nil {\n\t\treturn err\n\t}\n\tif !r.Config.RunAssociatedSpecsOnComplete || len(rec.AssociatedSpecs) == 0 {\n\t\treturn nil\n\t}\n\tfmt.Fprintf(out, \"\\nRunning %d associated spec(s) for %s...\\n\\n\", len(rec.AssociatedSpecs), id)\n\t_, failed, _ := runRecordSpecs(out, r, rec, nil)\n\tif failed {\n\t\treturn errors.New(\"one or more associated specs failed — commit blocked\")\n\t}\n\tfmt.Fprintf(out, \"All associated specs passed.\\n\\n\")\n\treturn nil\n}\n",
+                "file": "cmd/provenance/run_specs_run.go",
+                "name": "runRunSpecs"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "errors"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "errors"
+          },
+          "kwargs_hash": "sha256:0860696790834c8c40b76be4c7cfcc8fc079c2ba7ec16781d6a698b886b4a368",
+          "body": "sha256:2b718237ba0a56467c8fd494cc131e942ef410e6228c03b644d70476c71862dc"
+        },
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "fmt"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "fmt"
+          },
+          "kwargs_hash": "sha256:ec505cee1b4dbd35210701d5b776a9a0f97f2d7387dfda42a0ced675b57239db",
+          "body": "sha256:bcbac51883cbf8064e9196b371cb880cee429866652447ad557533d817857609"
+        },
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "github.com/spf13/cobra"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "github.com/spf13/cobra"
+          },
+          "kwargs_hash": "sha256:4d2f5a1ad2ab56bfe65af520bde3ddf1e14eb568f13da5f5d2cf8ecad59f4639",
+          "body": "sha256:f361c02d0f8e1999cf3fb715393e16310eeec9debd5aaa13936af7617e2b46aa"
+        },
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "io"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "io"
+          },
+          "kwargs_hash": "sha256:339bee8e6d44392ae275f2db5a522da91c973168999ff8b53073984fdf5d69a0",
+          "body": "sha256:ef8e8abf4ef5ee40a19dc85b49bf09c5df1fe32abfe834e0ab4c2175baf80ddf"
+        },
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "name": "runRunSpecs"
+          },
+          "kwargs": {
+            "code": "func runRunSpecs(out io.Writer, cmd *cobra.Command, args []string) error {\n\tr, err := openRepo(cmd)\n\tif err != nil {\n\t\treturn err\n\t}\n\tid, _ := cmd.Flags().GetString(\"record\")\n\tif id == \"\" {\n\t\treturn errors.New(\"required flag(s) \\\"record\\\" not set\")\n\t}\n\trec, _, err := r.resolve(id)\n\tif err != nil {\n\t\treturn err\n\t}\n\tif !r.Config.RunAssociatedSpecsOnComplete || len(rec.AssociatedSpecs) == 0 {\n\t\treturn nil\n\t}\n\tfmt.Fprintf(out, \"\\nRunning %d associated spec(s) for %s...\\n\\n\", len(rec.AssociatedSpecs), id)\n\t_, failed, _ := runRecordSpecs(out, r, rec, nil)\n\tif failed {\n\t\treturn errors.New(\"one or more associated specs failed — commit blocked\")\n\t}\n\tfmt.Fprintf(out, \"All associated specs passed.\\n\\n\")\n\treturn nil\n}\n",
+            "file": "cmd/provenance/run_specs_run.go",
+            "name": "runRunSpecs"
+          },
+          "kwargs_hash": "sha256:8cc52db1670ff3a47a2856c8ca9170b218b4df7dea540178b54d7367429fcd34",
+          "body": "sha256:9bb266239cc0082421d7ecdf6c42c9c3f960c01434719b4385357fa96c1ccb37"
+        }
+      ]
+    }
+  ]
+}

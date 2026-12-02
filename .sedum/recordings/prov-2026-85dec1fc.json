@@ -1,0 +1,279 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-85dec1fc",
+      "gen": "sha256:7a7b331a81f47d9a1d19ebc85e60e94a08ad22b74ee7c81d0de0e698f1a62734",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_multi_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/complete_multi_run.go",
+                "path": "errors"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/complete_multi_run.go",
+                "path": "fmt"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/complete_multi_run.go",
+                "path": "io"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/complete_multi_run.go",
+                "path": "os"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/complete_multi_run.go",
+                "path": "path/filepath"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/complete_multi_run.go",
+                "path": "sort"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/complete_multi_run.go",
+                "path": "strings"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/complete_multi_run.go",
+                "path": "github.com/livecodelife/provenance/lint"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/complete_multi_run.go",
+                "path": "github.com/livecodelife/provenance/record"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func runCompleteBatch(out io.Writer, r *repo, ids []string, blueprint string, force bool) error {\n\ttargets, err := resolveCompleteTargets(r, ids, blueprint)\n\tif err != nil {\n\t\treturn err\n\t}\n\tif len(targets) == 1 {\n\t\trec, _, err := r.resolve(targets[0])\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tif err := precheckComplete(r, rec, force); err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn sealRecord(out, r, rec.ID, specPlan{}, specResults{}, specResults{}, force)\n\t}\n\tvar recs []*record.Record\n\tvar passed []*record.Record\n\tvar unsealed []completeFailure\n\tfor _, id := range targets {\n\t\trec, _, err := r.resolve(id)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\trecs = append(recs, rec)\n\t\tif err := precheckComplete(r, rec, force); err != nil {\n\t\t\tunsealed = append(unsealed, completeFailure{ID: rec.ID, Err: err})\n\t\t\tcontinue\n\t\t}\n\t\tpassed = append(passed, rec)\n\t}\n\tplan := specPlan{}\n\truns, planned := 0, 0\n\tif !force \u0026\u0026 r.Config.RunAssociatedSpecsOnComplete \u0026\u0026 len(passed) \u003e 0 {\n\t\tplan = planSpecRuns(r, passed)\n\t\truns = len(plan.Specs)\n\t\tplanned = len(passed)\n\t}\n\tvar sealed []string\n\tif len(passed) \u003e 0 {\n\t\tspecRes := runSharedSpecs(out, r, plan)\n\t\tfor _, rec := range passed {\n\t\t\tif blueprint != \"\" \u0026\u0026 rec.ID == blueprint {\n\t\t\t\tif skipped := unsealedChildren(blueprint, recs, unsealed); len(skipped) \u003e 0 {\n\t\t\t\t\tmsg := \"records that implement it were not sealed: \" + strings.Join(skipped, \", \")\n\t\t\t\t\tr.fail(\"Cannot complete %s: %s\", blueprint, msg)\n\t\t\t\t\tunsealed = append(unsealed, completeFailure{ID: blueprint, Err: errors.New(msg)})\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t}\n\t\t\tif err := sealRecord(out, r, rec.ID, plan, specRes, specResults{}, force); err != nil {\n\t\t\t\tunsealed = append(unsealed, completeFailure{ID: rec.ID, Err: err})\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tsealed = append(sealed, rec.ID)\n\t\t}\n\t}\n\treturn printCompleteSummary(out, sealed, unsealed, runs, planned)\n}",
+                "file": "cmd/provenance/complete_multi_run.go",
+                "name": "runCompleteBatch"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "path": "errors"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "path": "errors"
+          },
+          "kwargs_hash": "sha256:12470d35f7380914fcd1f95f01d129024db1502be54a982862fac780e72fa74c",
+          "body": "sha256:2b718237ba0a56467c8fd494cc131e942ef410e6228c03b644d70476c71862dc"
+        },
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "path": "fmt"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "path": "fmt"
+          },
+          "kwargs_hash": "sha256:9f6f1da0d61f7aa4f839ee3656ded1333d28a2201ba1b1b43006516cd62e0067",
+          "body": "sha256:bcbac51883cbf8064e9196b371cb880cee429866652447ad557533d817857609"
+        },
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "path": "github.com/livecodelife/provenance/lint"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "path": "github.com/livecodelife/provenance/lint"
+          },
+          "kwargs_hash": "sha256:a6325ba4dffae722a064498bce36f2324ed147ecf397b9b3c8af3aa0151ab1eb",
+          "body": "sha256:9abff5a2d82dd8a4177704699227186fed48d7e0d093d2d2d5c565b09ff787d7"
+        },
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "path": "github.com/livecodelife/provenance/record"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "path": "github.com/livecodelife/provenance/record"
+          },
+          "kwargs_hash": "sha256:a894508bfd69bd07899e6467a4f88f7ad6b37af8e64acfaf163c0c1903242456",
+          "body": "sha256:acbf8628061291d11aa39e9ea64ecc91095a117057cfe6f1958ef2c437fac003"
+        },
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "path": "io"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "path": "io"
+          },
+          "kwargs_hash": "sha256:06a8e15cb694b82f98f21e534752d8d78166161c1a17f1f7810b361c3d9354a1",
+          "body": "sha256:ef8e8abf4ef5ee40a19dc85b49bf09c5df1fe32abfe834e0ab4c2175baf80ddf"
+        },
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "path": "os"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "path": "os"
+          },
+          "kwargs_hash": "sha256:bb58ac9999e9ff3bdbc02b262fa6c360c5a61f15ce890e076e07ad70495518d9",
+          "body": "sha256:7c6e309eb2575d4aa451ec2ab83161d13e9ae03bbca3a4d2ecf30ce12adf0905"
+        },
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "path": "path/filepath"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "path": "path/filepath"
+          },
+          "kwargs_hash": "sha256:8ea156fe5cd14298c0396f5dc24fe0730dd4fb21b155d4c27f06efd677656e24",
+          "body": "sha256:a6d196b558491e646be93f56a321f339068c64c76aa9d49bb18046e7f9c777a1"
+        },
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "path": "sort"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "path": "sort"
+          },
+          "kwargs_hash": "sha256:4800fb933030afd5a15411fbbbeb2dfe6a3be17638e5848e7e5c0e3f582e01ec",
+          "body": "sha256:f197172617ae21ef23b1855b09aafb14571020ae81bff877d63d3ff81f4bf63c"
+        },
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "path": "strings"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "path": "strings"
+          },
+          "kwargs_hash": "sha256:4b912a8fd821390937b0d06c087dd1afff33e768fc93ae3b1ec9479bf61882ad",
+          "body": "sha256:a9af3c0bc4bf9342df9d7e89a324523fdba7941a9ca4190270e68ff3c4a25ea6"
+        },
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "runCompleteBatch"
+          },
+          "kwargs": {
+            "code": "func runCompleteBatch(out io.Writer, r *repo, ids []string, blueprint string, force bool) error {\n\ttargets, err := resolveCompleteTargets(r, ids, blueprint)\n\tif err != nil {\n\t\treturn err\n\t}\n\tif len(targets) == 1 {\n\t\trec, _, err := r.resolve(targets[0])\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tif err := precheckComplete(r, rec, force); err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn sealRecord(out, r, rec.ID, specPlan{}, specResults{}, specResults{}, force)\n\t}\n\tvar recs []*record.Record\n\tvar passed []*record.Record\n\tvar unsealed []completeFailure\n\tfor _, id := range targets {\n\t\trec, _, err := r.resolve(id)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\trecs = append(recs, rec)\n\t\tif err := precheckComplete(r, rec, force); err != nil {\n\t\t\tunsealed = append(unsealed, completeFailure{ID: rec.ID, Err: err})\n\t\t\tcontinue\n\t\t}\n\t\tpassed = append(passed, rec)\n\t}\n\tplan := specPlan{}\n\truns, planned := 0, 0\n\tif !force \u0026\u0026 r.Config.RunAssociatedSpecsOnComplete \u0026\u0026 len(passed) \u003e 0 {\n\t\tplan = planSpecRuns(r, passed)\n\t\truns = len(plan.Specs)\n\t\tplanned = len(passed)\n\t}\n\tvar sealed []string\n\tif len(passed) \u003e 0 {\n\t\tspecRes := runSharedSpecs(out, r, plan)\n\t\tfor _, rec := range passed {\n\t\t\tif blueprint != \"\" \u0026\u0026 rec.ID == blueprint {\n\t\t\t\tif skipped := unsealedChildren(blueprint, recs, unsealed); len(skipped) \u003e 0 {\n\t\t\t\t\tmsg := \"records that implement it were not sealed: \" + strings.Join(skipped, \", \")\n\t\t\t\t\tr.fail(\"Cannot complete %s: %s\", blueprint, msg)\n\t\t\t\t\tunsealed = append(unsealed, completeFailure{ID: blueprint, Err: errors.New(msg)})\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t}\n\t\t\tif err := sealRecord(out, r, rec.ID, plan, specRes, specResults{}, force); err != nil {\n\t\t\t\tunsealed = append(unsealed, completeFailure{ID: rec.ID, Err: err})\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tsealed = append(sealed, rec.ID)\n\t\t}\n\t}\n\treturn printCompleteSummary(out, sealed, unsealed, runs, planned)\n}",
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "runCompleteBatch"
+          },
+          "kwargs_hash": "sha256:19556918b2490113d4685c5f006a1cda086437ce6faf19499065b909df34b2a0",
+          "body": "sha256:17a90e9450f3c16a8c44287ca97ffd0bfc291109f83bd0d8dd1e8a0487288b7e"
+        }
+      ]
+    }
+  ]
+}

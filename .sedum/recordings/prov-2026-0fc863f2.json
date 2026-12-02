@@ -1,0 +1,87 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-0fc863f2",
+      "gen": "sha256:ba154d0e81bd6c77e8d45b02506c2c3c1bd2a9b39696760f1c210d81a893abf2",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/complete_run.go",
+                "path": "github.com/livecodelife/provenance/record"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func commitsForRecord(r *repo, rec *record.Record) []string {\n\ttrim := func(s string) string {\n\t\tfor len(s) \u003e 0 \u0026\u0026 (s[0] == ' ' || s[0] == '\\t' || s[0] == '\\r' || s[0] == '\\n') {\n\t\t\ts = s[1:]\n\t\t}\n\t\tfor len(s) \u003e 0 {\n\t\t\tc := s[len(s)-1]\n\t\t\tif c == ' ' || c == '\\t' || c == '\\r' || c == '\\n' {\n\t\t\t\ts = s[:len(s)-1]\n\t\t\t} else {\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t\treturn s\n\t}\n\n\tvar hashes []string\n\tseen := map[string]bool{}\n\tids := append([]string{rec.ID}, rec.Aliases...)\n\tfor _, id := range ids {\n\t\tpattern := \"\\\\[\" + id + \"(@[0-9]+)?\\\\]\"\n\t\ttext, err := r.git(\"log\", \"--all\", \"--extended-regexp\", \"--grep=\"+pattern, \"--format=%H\")\n\t\tif err != nil {\n\t\t\tcontinue\n\t\t}\n\t\tline := \"\"\n\t\tfor i := 0; i \u003c= len(text); i++ {\n\t\t\tif i == len(text) || text[i] == '\\n' {\n\t\t\t\th := trim(line)\n\t\t\t\tline = \"\"\n\t\t\t\tif h != \"\" \u0026\u0026 !seen[h] {\n\t\t\t\t\tseen[h] = true\n\t\t\t\t\thashes = append(hashes, h)\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tline += text[i : i+1]\n\t\t\t}\n\t\t}\n\t}\n\treturn hashes\n}",
+                "file": "cmd/provenance/complete_run.go",
+                "name": "commitsForRecord"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/complete_run.go",
+            "path": "github.com/livecodelife/provenance/record"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/complete_run.go",
+            "path": "github.com/livecodelife/provenance/record"
+          },
+          "kwargs_hash": "sha256:221bca2f3e0d49a6885141f398c1c070b1622b3d6c611259e2066c480af704ea",
+          "body": "sha256:acbf8628061291d11aa39e9ea64ecc91095a117057cfe6f1958ef2c437fac003"
+        },
+        {
+          "path": "cmd/provenance/complete_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_run.go",
+            "name": "commitsForRecord"
+          },
+          "kwargs": {
+            "code": "func commitsForRecord(r *repo, rec *record.Record) []string {\n\ttrim := func(s string) string {\n\t\tfor len(s) \u003e 0 \u0026\u0026 (s[0] == ' ' || s[0] == '\\t' || s[0] == '\\r' || s[0] == '\\n') {\n\t\t\ts = s[1:]\n\t\t}\n\t\tfor len(s) \u003e 0 {\n\t\t\tc := s[len(s)-1]\n\t\t\tif c == ' ' || c == '\\t' || c == '\\r' || c == '\\n' {\n\t\t\t\ts = s[:len(s)-1]\n\t\t\t} else {\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t\treturn s\n\t}\n\n\tvar hashes []string\n\tseen := map[string]bool{}\n\tids := append([]string{rec.ID}, rec.Aliases...)\n\tfor _, id := range ids {\n\t\tpattern := \"\\\\[\" + id + \"(@[0-9]+)?\\\\]\"\n\t\ttext, err := r.git(\"log\", \"--all\", \"--extended-regexp\", \"--grep=\"+pattern, \"--format=%H\")\n\t\tif err != nil {\n\t\t\tcontinue\n\t\t}\n\t\tline := \"\"\n\t\tfor i := 0; i \u003c= len(text); i++ {\n\t\t\tif i == len(text) || text[i] == '\\n' {\n\t\t\t\th := trim(line)\n\t\t\t\tline = \"\"\n\t\t\t\tif h != \"\" \u0026\u0026 !seen[h] {\n\t\t\t\t\tseen[h] = true\n\t\t\t\t\thashes = append(hashes, h)\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tline += text[i : i+1]\n\t\t\t}\n\t\t}\n\t}\n\treturn hashes\n}",
+            "file": "cmd/provenance/complete_run.go",
+            "name": "commitsForRecord"
+          },
+          "kwargs_hash": "sha256:73df3b75e99844f295cb220d05b1733626031c66e42296bde82ea204556dea92",
+          "body": "sha256:c436c0df1c768f1531be611b13e2d80cd4edb0db0899fa81d61df8bb611a51e5"
+        }
+      ]
+    }
+  ]
+}

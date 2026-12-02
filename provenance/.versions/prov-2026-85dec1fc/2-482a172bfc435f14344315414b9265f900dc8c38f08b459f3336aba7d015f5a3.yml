@@ -1,0 +1,75 @@
+id: prov-2026-85dec1fc
+version: 2
+content_hash: sha256:482a172bfc435f14344315414b9265f900dc8c38f08b459f3336aba7d015f5a3
+parent_hash: sha256:b750f4cf3f9600d8c54ee4f860497f46cedf06448b66b4127014678a8eb0a397
+reason: state field names, pointer and value types, and key lookup shapes in words
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:29:59Z"
+spec_hashes:
+  - sha256:ba2d754eb842bf687c7109432d12eb45836649d934e98e85fca34a595a198b3a
+content:
+  id: prov-2026-85dec1fc
+  title: runCompleteBatch completes the resolved records in order
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: 'The runCompleteBatch function completes the given records: it resolves and checks the targets, runs the shared specs once, seals each target in order and reports the outcome.'
+  constraints:
+    - The function lives in cmd/provenance/complete_multi_run.go, package main
+    - The function is where the file's imports are declared
+    - The file complete_multi_run.go imports errors, fmt, io, os, path/filepath, sort, strings, github.com/livecodelife/provenance/lint (as a value) and github.com/livecodelife/provenance/record (for its types and status constants), each as its own import
+    - The function runCompleteBatch takes an output writer, the repo, a list of id strings, a blueprint id string for children and a force boolean
+    - The function returns an error
+    - The repo type is defined in common_run.go
+    - The ordered ids come from resolveCompleteTargets, which takes the repo, a list of ids and a blueprint id and returns a list of id strings and an error
+    - An error from resolveCompleteTargets is returned unchanged
+    - Each target is loaded with the repo's resolve method, which takes an id and returns a record, a document and an error
+    - Each target is checked with precheckComplete, which takes the repo, a record and a force boolean and returns an error after printing its own message
+    - A target that fails its check is added to the unsealed list, a list of completeFailure values (type defined in complete_multi_run.go), with the check's error
+    - A target that fails its check is not sealed
+    - A failing check does not stop the other targets
+    - When exactly one id remains after merging, deduplication and with-children expansion, the function seals that one target directly
+    - For that single target a failed check returns the check's error unchanged
+    - For that single target the error of sealRecord is returned unchanged
+    - For that single target no summary is printed
+    - For that single target sealRecord receives an empty specPlan and two empty specResults
+    - The specResults type is defined in run_specs_run.go
+    - sealRecord takes an output writer, the repo, a record id string, a specPlan, a specResults for spec runs, a specResults for the overlap check and a force boolean
+    - sealRecord returns an error that is nil when the record was sealed
+    - With several targets the spec plan is built only when force is false
+    - With several targets the spec plan is built only when the RunAssociatedSpecsOnComplete boolean of the repo's configuration, defined in common_run.go, is true
+    - When either condition is not met no plan is built and every sealRecord call receives an empty specPlan
+    - The plan is built with planSpecRuns, which takes the repo and a list of records and returns a specPlan
+    - The records given to planSpecRuns are the targets that passed their check
+    - The plan's specs are run once before any record is sealed
+    - That run is runSharedSpecs, which takes an output writer, the repo and a specPlan and returns a specResults
+    - The specResults returned by runSharedSpecs is passed to every sealRecord call as its spec-run results
+    - When no target passed its check nothing is sealed
+    - The targets that passed their check are sealed one at a time in order with sealRecord
+    - One new, empty specResults is passed to every sealRecord call as its overlap results
+    - A target for which sealRecord returned nil is added to the sealed list
+    - A target for which sealRecord returned an error is added to the unsealed list with that error
+    - When a blueprint id is given, the blueprint is not sealed when unsealedChildren, which takes the blueprint id, the list of target records and the unsealed list and returns a list of id strings, returns a non-empty list
+    - The list of target records passed to unsealedChildren includes the targets that failed their pre-check, so a child that failed its check blocks the blueprint
+    - The blueprint id compared with each record's implements field is the canonical id obtained from resolution, not the text the user gave
+    - 'A skipped blueprint is added to the unsealed list with an error whose message is: records that implement it were not sealed: followed by their ids joined by comma and space'
+    - 'A skipped blueprint also prints through the repo''s fail method: Cannot complete <id>: records that implement it were not sealed: followed by the ids'
+    - A blueprint that fails its own check is listed as unsealed
+    - The children of a blueprint that fails its own check are still sealed
+    - A skipped or unsealed record is never saved
+    - A skipped or unsealed record's files are not modified
+    - The function returns the result of printCompleteSummary, which takes an output writer, the sealed list, the unsealed list, a runs number and a planned number and returns an error
+    - The runs number passed is the number of specs in the plan, or zero when no plan was built
+    - The planned number passed is the number of records given to planSpecRuns, or zero when no plan was built
+    - A record already sealed and committed is never rolled back
+    - cmd/provenance/complete_multi_test.go is the spec
+    - specResults is a map type, and is passed and received by value everywhere, never as a pointer
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_multi_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 2
+  associated_specs:
+    - path: cmd/provenance/complete_multi_test.go
+  tags:
+    - cli

@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-afba8109",
+      "gen": "sha256:47c8af2d1125e621693648a45157a609286bb303d7a831e214108f7fae856595",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_multi_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func commitSealedRecord(r *repo, rec *record.Record, recordFile string, evidence []string, rolledBack string) error {\n\tif !r.Config.CommitOnStatusChange {\n\t\treturn nil\n\t}\n\tpaths := []string{recordFile}\n\trels := make([]string, 0, len(evidence))\n\tfor _, e := range evidence {\n\t\trel, err := filepath.Rel(r.Root, e)\n\t\tif err != nil {\n\t\t\trel = e\n\t\t}\n\t\trels = append(rels, rel)\n\t\tpaths = append(paths, rel)\n\t}\n\tmsg := \"Complete provenance record \" + tag(rec.ID, rec.Version)\n\tif err := r.commit(msg, paths...); err != nil {\n\t\tfor _, rel := range rels {\n\t\t\t_ = os.Remove(filepath.Join(r.Root, rel))\n\t\t}\n\t\tr.fail(\"Cannot complete %s: the auto-commit was rejected:\\n\\n    %v\\n\\n%s Nothing was staged.\\n  Resolve the issue above (e.g. a failing pre-commit hook) and run 'provenance complete' again.\\n\", rec.ID, err, rolledBack)\n\t\treturn err\n\t}\n\treturn nil\n}",
+                "file": "cmd/provenance/complete_multi_run.go",
+                "name": "commitSealedRecord"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "commitSealedRecord"
+          },
+          "kwargs": {
+            "code": "func commitSealedRecord(r *repo, rec *record.Record, recordFile string, evidence []string, rolledBack string) error {\n\tif !r.Config.CommitOnStatusChange {\n\t\treturn nil\n\t}\n\tpaths := []string{recordFile}\n\trels := make([]string, 0, len(evidence))\n\tfor _, e := range evidence {\n\t\trel, err := filepath.Rel(r.Root, e)\n\t\tif err != nil {\n\t\t\trel = e\n\t\t}\n\t\trels = append(rels, rel)\n\t\tpaths = append(paths, rel)\n\t}\n\tmsg := \"Complete provenance record \" + tag(rec.ID, rec.Version)\n\tif err := r.commit(msg, paths...); err != nil {\n\t\tfor _, rel := range rels {\n\t\t\t_ = os.Remove(filepath.Join(r.Root, rel))\n\t\t}\n\t\tr.fail(\"Cannot complete %s: the auto-commit was rejected:\\n\\n    %v\\n\\n%s Nothing was staged.\\n  Resolve the issue above (e.g. a failing pre-commit hook) and run 'provenance complete' again.\\n\", rec.ID, err, rolledBack)\n\t\treturn err\n\t}\n\treturn nil\n}",
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "commitSealedRecord"
+          },
+          "kwargs_hash": "sha256:8e0500181c40f57e696a576834a5398bfd24a3b1130dc458048cd110a5346001",
+          "body": "sha256:76cae8dcec4261a65a832fcf9308a9cbca7753808c0c9bb53383c3c94ae00b19"
+        }
+      ]
+    }
+  ]
+}

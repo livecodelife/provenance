@@ -1,0 +1,87 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-4a77cd9f",
+      "gen": "sha256:1922553638fc6ac573b22a7c5668a05b14584c2b8263a28666fe841c6f1b0846",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func overlappingSealed(self *record.Record, all []*record.Record, paths []string) []*record.Record {\n\tvar out []*record.Record\n\tfor _, r := range all {\n\t\tif r == self || r.Status != \"implemented\" || r.SealedAtSHA == \"\" {\n\t\t\tcontinue\n\t\t}\n\t\tfor _, p := range paths {\n\t\t\tok, err := scope.InScope(r, p)\n\t\t\tif err == nil \u0026\u0026 ok {\n\t\t\t\tout = append(out, r)\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t}\n\treturn out\n}",
+                "file": "cmd/provenance/complete_run.go",
+                "name": "overlappingSealed"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/complete_run.go",
+                "path": "github.com/livecodelife/provenance/scope"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/complete_run.go",
+            "path": "github.com/livecodelife/provenance/scope"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/complete_run.go",
+            "path": "github.com/livecodelife/provenance/scope"
+          },
+          "kwargs_hash": "sha256:46f14b460e60e0eee0f4d302b273787a536c0cb91820187e271a1479bec8ba64",
+          "body": "sha256:4ec0116f2b0d829a4ed0e1f2a40f17d465f6f981c35c8fd5427721c94a450e53"
+        },
+        {
+          "path": "cmd/provenance/complete_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_run.go",
+            "name": "overlappingSealed"
+          },
+          "kwargs": {
+            "code": "func overlappingSealed(self *record.Record, all []*record.Record, paths []string) []*record.Record {\n\tvar out []*record.Record\n\tfor _, r := range all {\n\t\tif r == self || r.Status != \"implemented\" || r.SealedAtSHA == \"\" {\n\t\t\tcontinue\n\t\t}\n\t\tfor _, p := range paths {\n\t\t\tok, err := scope.InScope(r, p)\n\t\t\tif err == nil \u0026\u0026 ok {\n\t\t\t\tout = append(out, r)\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t}\n\treturn out\n}",
+            "file": "cmd/provenance/complete_run.go",
+            "name": "overlappingSealed"
+          },
+          "kwargs_hash": "sha256:6115dad34336bbd97a8d447b2ff6b19fb928b74b97e6cfaf77081fd8c8484f21",
+          "body": "sha256:d7f1f5be13638542759bff130613eb8d7286758d0ddb1eb4db441fad73b8d5c1"
+        }
+      ]
+    }
+  ]
+}

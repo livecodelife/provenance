@@ -1,0 +1,33 @@
+id: prov-2026-0020aa76
+version: 1
+content_hash: sha256:a928e9a99d7d3f1f6d03b55e874e38527b045ac44746ccff490fb8e9718fccf1
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:09:07Z"
+spec_hashes:
+  - sha256:ba2d754eb842bf687c7109432d12eb45836649d934e98e85fca34a595a198b3a
+content:
+  id: prov-2026-0020aa76
+  title: completeFailure records why a record was not sealed
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The completeFailure type pairs a record id with the reason that record was not sealed.
+  constraints:
+    - The type lives in cmd/provenance/complete_multi_run.go, package main
+    - The type adds no imports of its own
+    - The type completeFailure is a record type with two fields
+    - The field ID is a string holding a record id
+    - The field Err is an error holding why the record was not sealed
+    - The message of Err is what the summary prints for the record
+    - cmd/provenance/complete_multi_test.go is the spec (one failing spec, others sealed, exit non-zero)
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_multi_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 1
+  associated_specs:
+    - path: cmd/provenance/complete_multi_test.go
+  tags:
+    - cli

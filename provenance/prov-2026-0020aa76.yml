@@ -1,0 +1,32 @@
+id: prov-2026-0020aa76
+title: completeFailure records why a record was not sealed
+type: imprint
+status: implemented
+version: 2
+reason: the batch completion tests changed on disk
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The completeFailure type pairs a record id with the reason that record was not sealed.
+constraints:
+  - The type lives in cmd/provenance/complete_multi_run.go, package main
+  - The type adds no imports of its own
+  - The type completeFailure is a record type with two fields
+  - The field ID is a string holding a record id
+  - The field Err is an error holding why the record was not sealed
+  - The message of Err is what the summary prints for the record
+  - cmd/provenance/complete_multi_test.go is the spec (one failing spec, others sealed, exit non-zero)
+affected_scope:
+  - cmd/provenance/complete_multi_run.go
+  - cmd/provenance/complete_multi_test.go
+forbidden_scope: []
+implements: prov-2026-22b77e30
+implements_version: 3
+related: []
+sealed_at_sha: 833fc66cdeb506ab6c9edac77d15ec8daa1a861a
+associated_specs:
+  - path: cmd/provenance/complete_multi_test.go
+    run_command: go test ./cmd/provenance/ -count=1
+associated_traces: []
+monitors: []
+tags:
+  - cli

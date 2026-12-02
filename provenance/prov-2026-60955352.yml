@@ -1,0 +1,39 @@
+id: prov-2026-60955352
+title: buildSpecCommand builds the command line for a spec
+type: imprint
+status: implemented
+version: 3
+reason: align printed text and command building with the original behaviour character for character
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The buildSpecCommand function builds the full command line that runs one associated spec.
+constraints:
+  - The function lives in cmd/provenance/run_specs_run.go, package main
+  - The function adds no imports of its own
+  - The function buildSpecCommand takes one associated spec
+  - The function returns a command string and a skip boolean
+  - The function uses specCommandBase, defined in run_specs_run.go, which takes one associated spec and returns a base string, a templated boolean and a skip boolean
+  - The skip boolean is true when specCommandBase reports skip
+  - cmd/provenance/run_specs_test.go is the spec
+  - 'The associated spec type of the record package has three string fields: Path, Type and RunCommand'
+  - The field holding a spec's run command is named RunCommand, not Run
+  - For a spec whose RunCommand contains the path placeholder (two opening curly braces, the word path, two closing curly braces) the command is the spec's own RunCommand
+  - In that command every occurrence of the placeholder is replaced by the spec's Path
+  - That command does not use the base string
+  - For any other runnable spec the command is the base string, one space and the spec's Path
+  - When specCommandBase reports skip the function returns the empty string and skip true
+affected_scope:
+  - cmd/provenance/run_specs_run.go
+  - cmd/provenance/run_specs_test.go
+forbidden_scope: []
+implements: prov-2026-409e803e
+implements_version: 14
+related: []
+sealed_at_sha: c0c24763a7b17ac6a745e43726dac12d8620a18c
+associated_specs:
+  - path: cmd/provenance/run_specs_test.go
+    run_command: go test ./cmd/provenance/ -count=1
+associated_traces: []
+monitors: []
+tags:
+  - cli

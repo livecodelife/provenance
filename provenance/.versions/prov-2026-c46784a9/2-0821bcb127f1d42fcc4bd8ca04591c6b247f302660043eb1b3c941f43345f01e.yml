@@ -1,0 +1,34 @@
+id: prov-2026-c46784a9
+version: 2
+content_hash: sha256:0821bcb127f1d42fcc4bd8ca04591c6b247f302660043eb1b3c941f43345f01e
+parent_hash: sha256:7d580c6355d0fdb8bfc1865839430aa1a84816e5f44d19d1bb7a44eda46aabfb
+reason: state field names, pointer and value types, and key lookup shapes in words
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:30:02Z"
+spec_hashes:
+  - sha256:16b8198d89b5e68ca307c67f4a343bc1436f382a898a235b1705834d8ab9c73e
+content:
+  id: prov-2026-c46784a9
+  title: specOutcome type
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The specOutcome type carries the outcome of one spec run.
+  constraints:
+    - The type lives in cmd/provenance/run_specs_run.go, package main
+    - The type adds no imports of its own
+    - The type specOutcome is a record type with two text fields
+    - The specOutcome field Path holds the spec's path
+    - The specOutcome field Status holds passed, failed or skipped
+    - cmd/provenance/run_specs_test.go is the spec
+    - specOutcome has exactly two fields, Path and Status, both strings
+    - specOutcome has no command field
+  affected_scope:
+    - cmd/provenance/run_specs_run.go
+    - cmd/provenance/run_specs_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/run_specs_test.go
+  tags:
+    - cli

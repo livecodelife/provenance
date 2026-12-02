@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-95659062",
+      "gen": "sha256:56c77d55aedbd7741f8444b3c39e020bfca04a52cb33a6d55fb9360b7b8d40c0",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_multi_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func planSpecRuns(r *repo, recs []*record.Record) specPlan {\n\tplan := specPlan{Keys: map[string][]string{}}\n\tseen := map[string]bool{}\n\tfor _, rec := range recs {\n\t\tkeys := []string{}\n\t\tfor _, s := range rec.AssociatedSpecs {\n\t\t\tkey, skip := specRunKey(r, s)\n\t\t\tif skip {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tkeys = append(keys, key)\n\t\t\tif seen[key] {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tseen[key] = true\n\t\t\tplan.Specs = append(plan.Specs, s)\n\t\t}\n\t\tplan.Keys[rec.ID] = keys\n\t}\n\treturn plan\n}",
+                "file": "cmd/provenance/complete_multi_run.go",
+                "name": "planSpecRuns"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "planSpecRuns"
+          },
+          "kwargs": {
+            "code": "func planSpecRuns(r *repo, recs []*record.Record) specPlan {\n\tplan := specPlan{Keys: map[string][]string{}}\n\tseen := map[string]bool{}\n\tfor _, rec := range recs {\n\t\tkeys := []string{}\n\t\tfor _, s := range rec.AssociatedSpecs {\n\t\t\tkey, skip := specRunKey(r, s)\n\t\t\tif skip {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tkeys = append(keys, key)\n\t\t\tif seen[key] {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tseen[key] = true\n\t\t\tplan.Specs = append(plan.Specs, s)\n\t\t}\n\t\tplan.Keys[rec.ID] = keys\n\t}\n\treturn plan\n}",
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "planSpecRuns"
+          },
+          "kwargs_hash": "sha256:880f7566dbf5a3dffe063908222eea70f035e88ca34a64e80d3bd88526415802",
+          "body": "sha256:f02261aad981b680e55f42a403fc9b4359a36194b25808f705d76dfe42947051"
+        }
+      ]
+    }
+  ]
+}

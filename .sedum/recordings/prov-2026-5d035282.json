@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-5d035282",
+      "gen": "sha256:a2b918bfe1b961a049d5b64ea89f2dcfaec55733baa751d496848815b6cded99",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_multi_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func unsealedChildren(blueprintID string, targets []*record.Record, failures []completeFailure) []string {\n\tfailed := make(map[string]bool, len(failures))\n\tfor _, f := range failures {\n\t\tfailed[f.ID] = true\n\t}\n\tids := []string{}\n\tfor _, t := range targets {\n\t\tif t == nil || t.ID == blueprintID || t.Implements != blueprintID {\n\t\t\tcontinue\n\t\t}\n\t\tif failed[t.ID] {\n\t\t\tids = append(ids, t.ID)\n\t\t}\n\t}\n\treturn ids\n}",
+                "file": "cmd/provenance/complete_multi_run.go",
+                "name": "unsealedChildren"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "unsealedChildren"
+          },
+          "kwargs": {
+            "code": "func unsealedChildren(blueprintID string, targets []*record.Record, failures []completeFailure) []string {\n\tfailed := make(map[string]bool, len(failures))\n\tfor _, f := range failures {\n\t\tfailed[f.ID] = true\n\t}\n\tids := []string{}\n\tfor _, t := range targets {\n\t\tif t == nil || t.ID == blueprintID || t.Implements != blueprintID {\n\t\t\tcontinue\n\t\t}\n\t\tif failed[t.ID] {\n\t\t\tids = append(ids, t.ID)\n\t\t}\n\t}\n\treturn ids\n}",
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "unsealedChildren"
+          },
+          "kwargs_hash": "sha256:80fac1806bee1bfb69cdf62bdf5633ee43ec8e70b181653c71210354696a5d9f",
+          "body": "sha256:8f603d66b7fb725a040051d78f8e1eae2fedd452ba6db8eedb2b20383fe055a4"
+        }
+      ]
+    }
+  ]
+}

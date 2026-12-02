@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-2b5443ed",
+      "gen": "sha256:90de420a62d3b3f75be77eb7084958873dcbe0dc969ead7c4f7619f7f4d3cf25",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_multi_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func resolveCompleteTargets(r *repo, ids []string, blueprint string) ([]string, error) {\n\tseen := map[string]bool{}\n\tvar out []string\n\tvar bpID string\n\tif blueprint != \"\" {\n\t\tbp, _, err := r.resolve(blueprint)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\tbpID = bp.ID\n\t\tseen[bpID] = true\n\t}\n\tfor _, id := range ids {\n\t\trec, _, err := r.resolve(id)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\tif seen[rec.ID] {\n\t\t\tcontinue\n\t\t}\n\t\tseen[rec.ID] = true\n\t\tout = append(out, rec.ID)\n\t}\n\tif blueprint == \"\" {\n\t\treturn out, nil\n\t}\n\tall, err := r.Store.List()\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tsorted := make([]string, len(all))\n\tcopy(sorted, all)\n\tfor i := 1; i \u003c len(sorted); i++ {\n\t\tfor j := i; j \u003e 0 \u0026\u0026 sorted[j-1] \u003e sorted[j]; j-- {\n\t\t\tsorted[j-1], sorted[j] = sorted[j], sorted[j-1]\n\t\t}\n\t}\n\tfor _, id := range sorted {\n\t\trec, _, err := r.Store.Load(id)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\tif rec.Implements != bpID {\n\t\t\tcontinue\n\t\t}\n\t\tif rec.Status == \"implemented\" || rec.Status == \"deprecated\" {\n\t\t\tcontinue\n\t\t}\n\t\tif seen[rec.ID] {\n\t\t\tcontinue\n\t\t}\n\t\tseen[rec.ID] = true\n\t\tout = append(out, rec.ID)\n\t}\n\treturn append(out, bpID), nil\n}\n",
+                "file": "cmd/provenance/complete_multi_run.go",
+                "name": "resolveCompleteTargets"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "resolveCompleteTargets"
+          },
+          "kwargs": {
+            "code": "func resolveCompleteTargets(r *repo, ids []string, blueprint string) ([]string, error) {\n\tseen := map[string]bool{}\n\tvar out []string\n\tvar bpID string\n\tif blueprint != \"\" {\n\t\tbp, _, err := r.resolve(blueprint)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\tbpID = bp.ID\n\t\tseen[bpID] = true\n\t}\n\tfor _, id := range ids {\n\t\trec, _, err := r.resolve(id)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\tif seen[rec.ID] {\n\t\t\tcontinue\n\t\t}\n\t\tseen[rec.ID] = true\n\t\tout = append(out, rec.ID)\n\t}\n\tif blueprint == \"\" {\n\t\treturn out, nil\n\t}\n\tall, err := r.Store.List()\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tsorted := make([]string, len(all))\n\tcopy(sorted, all)\n\tfor i := 1; i \u003c len(sorted); i++ {\n\t\tfor j := i; j \u003e 0 \u0026\u0026 sorted[j-1] \u003e sorted[j]; j-- {\n\t\t\tsorted[j-1], sorted[j] = sorted[j], sorted[j-1]\n\t\t}\n\t}\n\tfor _, id := range sorted {\n\t\trec, _, err := r.Store.Load(id)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\tif rec.Implements != bpID {\n\t\t\tcontinue\n\t\t}\n\t\tif rec.Status == \"implemented\" || rec.Status == \"deprecated\" {\n\t\t\tcontinue\n\t\t}\n\t\tif seen[rec.ID] {\n\t\t\tcontinue\n\t\t}\n\t\tseen[rec.ID] = true\n\t\tout = append(out, rec.ID)\n\t}\n\treturn append(out, bpID), nil\n}\n",
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "resolveCompleteTargets"
+          },
+          "kwargs_hash": "sha256:e03a45ccc1f6f7c1cc803dd086d4fa41e01f87fa603f646ba609b5dd48f8bd18",
+          "body": "sha256:6b9b915e0eaf97e154d680540004b7672f7e9134dbcea35e0908c842c776d63e"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-64a2aee6",
+      "gen": "sha256:ca96a65a1c864a6bf8754668e583564ef25afa8687e416520c02948f498f9b1d",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "run_specs_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func runSpecList(out io.Writer, r *repo, specs []record.AssociatedSpec, cache specResults) (bool, bool, []specOutcome) {\n\tran := false\n\tfailed := false\n\tvar outcomes []specOutcome\n\ti := 0\n\tfor i \u003c len(specs) {\n\t\tspec := specs[i]\n\t\t_, skip := buildSpecCommand(spec)\n\t\tif skip {\n\t\t\tfmt.Fprintf(out, \"  · %s  (skipped — no type or run_command)\\n\", spec.Path)\n\t\t\toutcomes = append(outcomes, specOutcome{Path: spec.Path, Status: \"skipped\"})\n\t\t\ti++\n\t\t\tcontinue\n\t\t}\n\t\tbase, templated, _ := specCommandBase(spec)\n\t\tgroup := []record.AssociatedSpec{spec}\n\t\tj := i + 1\n\t\tif !templated {\n\t\t\tfor j \u003c len(specs) {\n\t\t\t\tnext := specs[j]\n\t\t\t\t_, nextSkip := buildSpecCommand(next)\n\t\t\t\tnextBase, nextTemplated, _ := specCommandBase(next)\n\t\t\t\tif nextSkip || nextTemplated || nextBase != base {\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t\tgroup = append(group, next)\n\t\t\t\tj++\n\t\t\t}\n\t\t}\n\t\ti = j\n\t\tran = true\n\t\tpending, cmds, splitFailed, splitOutcomes := splitCachedSpecs(out, r, group, cache)\n\t\toutcomes = append(outcomes, splitOutcomes...)\n\t\tif splitFailed {\n\t\t\tfailed = true\n\t\t}\n\t\tif len(pending) \u003e 0 {\n\t\t\trunFailed, runOutcomes := runSpecGroup(out, r, base, pending, cmds, cache)\n\t\t\toutcomes = append(outcomes, runOutcomes...)\n\t\t\tif runFailed {\n\t\t\t\tfailed = true\n\t\t\t}\n\t\t}\n\t}\n\treturn ran, failed, outcomes\n}",
+                "file": "cmd/provenance/run_specs_run.go",
+                "name": "runSpecList"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "name": "runSpecList"
+          },
+          "kwargs": {
+            "code": "func runSpecList(out io.Writer, r *repo, specs []record.AssociatedSpec, cache specResults) (bool, bool, []specOutcome) {\n\tran := false\n\tfailed := false\n\tvar outcomes []specOutcome\n\ti := 0\n\tfor i \u003c len(specs) {\n\t\tspec := specs[i]\n\t\t_, skip := buildSpecCommand(spec)\n\t\tif skip {\n\t\t\tfmt.Fprintf(out, \"  · %s  (skipped — no type or run_command)\\n\", spec.Path)\n\t\t\toutcomes = append(outcomes, specOutcome{Path: spec.Path, Status: \"skipped\"})\n\t\t\ti++\n\t\t\tcontinue\n\t\t}\n\t\tbase, templated, _ := specCommandBase(spec)\n\t\tgroup := []record.AssociatedSpec{spec}\n\t\tj := i + 1\n\t\tif !templated {\n\t\t\tfor j \u003c len(specs) {\n\t\t\t\tnext := specs[j]\n\t\t\t\t_, nextSkip := buildSpecCommand(next)\n\t\t\t\tnextBase, nextTemplated, _ := specCommandBase(next)\n\t\t\t\tif nextSkip || nextTemplated || nextBase != base {\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t\tgroup = append(group, next)\n\t\t\t\tj++\n\t\t\t}\n\t\t}\n\t\ti = j\n\t\tran = true\n\t\tpending, cmds, splitFailed, splitOutcomes := splitCachedSpecs(out, r, group, cache)\n\t\toutcomes = append(outcomes, splitOutcomes...)\n\t\tif splitFailed {\n\t\t\tfailed = true\n\t\t}\n\t\tif len(pending) \u003e 0 {\n\t\t\trunFailed, runOutcomes := runSpecGroup(out, r, base, pending, cmds, cache)\n\t\t\toutcomes = append(outcomes, runOutcomes...)\n\t\t\tif runFailed {\n\t\t\t\tfailed = true\n\t\t\t}\n\t\t}\n\t}\n\treturn ran, failed, outcomes\n}",
+            "file": "cmd/provenance/run_specs_run.go",
+            "name": "runSpecList"
+          },
+          "kwargs_hash": "sha256:1bf3a8b2a62f83256fae6426cb39b2dbef1cd53933473332cff66373c7ee603f",
+          "body": "sha256:955b77bd6f7be2e21c4a64e71263d2be9af779dae16d11e1c215b121e89e4917"
+        }
+      ]
+    }
+  ]
+}

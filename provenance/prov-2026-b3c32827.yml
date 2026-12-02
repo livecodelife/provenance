@@ -1,0 +1,44 @@
+id: prov-2026-b3c32827
+title: specRunKey identifies a spec run by command and content
+type: imprint
+status: implemented
+version: 2
+reason: state field names, pointer and value types, and key lookup shapes in words
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The specRunKey function builds the key that identifies a spec run by its built command and the content of its spec file.
+constraints:
+  - The function lives in cmd/provenance/run_specs_run.go, package main
+  - The function adds no imports of its own
+  - The function specRunKey takes the repo and one associated spec
+  - The function returns a key string and a skip boolean
+  - The repo type is defined in common_run.go
+  - The repo's root directory is its Root field
+  - The command comes from buildSpecCommand, defined in run_specs_run.go, which takes one associated spec and returns a command string and a skip boolean
+  - When buildSpecCommand reports skip, the function returns an empty key and skip true
+  - Otherwise the key is the built command, a newline and a hash string
+  - The hash string is the lowercase hexadecimal SHA-256 of the content of the spec file
+  - The hash is computed with the sha256 package and the hex package
+  - The spec file is the repo root joined with the spec's path
+  - 'When the spec file cannot be read the hash part is the word: missing'
+  - A changed spec file gives a different key
+  - cmd/provenance/run_specs_test.go is the spec
+  - The spec file is read with the ReadFile function of the os package
+  - The spec file's path is built with the Join function of the path/filepath package from the repo root and the spec's path
+  - 'The associated spec type of the record package has three string fields: Path, Type and RunCommand'
+  - The field holding a spec's run command is named RunCommand, not Run
+affected_scope:
+  - cmd/provenance/run_specs_run.go
+  - cmd/provenance/run_specs_test.go
+forbidden_scope: []
+implements: prov-2026-409e803e
+implements_version: 14
+related: []
+sealed_at_sha: 6b7bbf9c0c697beee31e7c82469aeb57370c0ab2
+associated_specs:
+  - path: cmd/provenance/run_specs_test.go
+    run_command: go test ./cmd/provenance/ -count=1
+associated_traces: []
+monitors: []
+tags:
+  - cli

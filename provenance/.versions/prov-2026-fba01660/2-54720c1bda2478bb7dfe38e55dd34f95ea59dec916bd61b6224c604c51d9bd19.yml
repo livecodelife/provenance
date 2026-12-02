@@ -1,0 +1,35 @@
+id: prov-2026-fba01660
+version: 2
+content_hash: sha256:54720c1bda2478bb7dfe38e55dd34f95ea59dec916bd61b6224c604c51d9bd19
+parent_hash: sha256:d12174f00acfb39220a68dde16e063b238c95ff0164f69b82e2b8dfa9e8a64db
+reason: state field names, pointer and value types, and key lookup shapes in words
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:29:57Z"
+spec_hashes:
+  - sha256:16b8198d89b5e68ca307c67f4a343bc1436f382a898a235b1705834d8ab9c73e
+content:
+  id: prov-2026-fba01660
+  title: specResults type
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The specResults type remembers which spec runs passed and which failed.
+  constraints:
+    - The type lives in cmd/provenance/run_specs_run.go, package main
+    - The type adds no imports of its own
+    - The type specResults is a map from a text key to a boolean
+    - A specResults entry is true when the run with that key passed
+    - A specResults entry is false when the run with that key failed
+    - A key is the one built by specRunKey from the command and the content of the spec file
+    - cmd/provenance/run_specs_test.go is the spec
+    - specResults is a map type, and is passed and received by value everywhere, never as a pointer
+    - A nil specResults is allowed wherever a specResults is passed
+  affected_scope:
+    - cmd/provenance/run_specs_run.go
+    - cmd/provenance/run_specs_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/run_specs_test.go
+  tags:
+    - cli

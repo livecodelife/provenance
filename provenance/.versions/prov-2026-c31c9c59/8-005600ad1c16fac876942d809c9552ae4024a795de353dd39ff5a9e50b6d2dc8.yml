@@ -1,0 +1,44 @@
+id: prov-2026-c31c9c59
+version: 8
+content_hash: sha256:005600ad1c16fac876942d809c9552ae4024a795de353dd39ff5a9e50b6d2dc8
+parent_hash: sha256:5ee5ca266a1d9aafb087142077244573263004298635b81f167fbb53f318d04d
+reason: state that the command is registered on the root command in main.go and add main.go to scope
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:24:49Z"
+spec_hashes:
+  - sha256:16b8198d89b5e68ca307c67f4a343bc1436f382a898a235b1705834d8ab9c73e
+content:
+  id: prov-2026-c31c9c59
+  title: provenance run-specs command wiring
+  type: imprint
+  created_at: "2026-10-15"
+  author: calebcowen@gmail.com
+  intent: 'The wiring of the provenance run-specs command: a top-level command that is described (use and short description), registered on the root command in cmd/provenance/main.go by a root AddCommand call of newRunSpecsCmd() with no arguments, and run by calling runRunSpecs.'
+  constraints:
+    - The wiring lives in cmd/provenance/run_specs_cmd.go, package main
+    - The function newRunSpecsCmd takes no arguments
+    - The function newRunSpecsCmd returns a pointer to a cobra command
+    - The file run_specs_cmd.go imports github.com/spf13/cobra as a value
+    - 'The command is used as: run-specs'
+    - 'The command''s short description is: Run a record''s associated specs (used by the pre-commit hook)'
+    - The command accepts no positional arguments
+    - 'The command has a string flag record with the usage text: Record whose associated specs to run'
+    - The flag record has no short form
+    - The flag record defaults to the empty string
+    - The run function calls runRunSpecs, defined in run_specs_run.go, with the command's output writer, the command and the positional args
+    - The run function returns the error of runRunSpecs unchanged
+    - cmd/provenance/run_specs_test.go is the spec
+    - The command is a top-level command
+    - The command is registered on the root command in cmd/provenance/main.go
+    - The registration in main.go calls newRunSpecsCmd with no arguments
+    - The registration in main.go is a call of the root command's AddCommand method
+  affected_scope:
+    - cmd/provenance/run_specs_cmd.go
+    - cmd/provenance/run_specs_test.go
+    - cmd/provenance/main.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/run_specs_test.go
+  tags:
+    - cli

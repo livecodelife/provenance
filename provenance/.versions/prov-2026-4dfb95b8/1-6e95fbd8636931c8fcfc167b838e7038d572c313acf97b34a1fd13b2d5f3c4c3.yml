@@ -1,0 +1,49 @@
+id: prov-2026-4dfb95b8
+version: 1
+content_hash: sha256:6e95fbd8636931c8fcfc167b838e7038d572c313acf97b34a1fd13b2d5f3c4c3
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:09:09Z"
+spec_hashes:
+  - sha256:ba2d754eb842bf687c7109432d12eb45836649d934e98e85fca34a595a198b3a
+  - sha256:5033605788782cdfcb6265ae9e9a9ca9482270e13b5c8e496ad1063ae3e81fde
+content:
+  id: prov-2026-4dfb95b8
+  title: recordSealEvidence records evidence for a sealed record or warns that none was recorded
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The recordSealEvidence function records the evidence of a verified completion, or warns why no evidence was recorded.
+  constraints:
+    - The function lives in cmd/provenance/complete_multi_run.go, package main
+    - The function adds no imports of its own
+    - The function recordSealEvidence takes an output writer, the repo, a record, a verified boolean, a force boolean and the rolled-back note text
+    - The function returns a list of evidence file path strings and an error
+    - The repo type and its fail method are defined in common_run.go
+    - The record type comes from the record package
+    - The function rolls nothing back
+    - When verified is true it calls recordEvidence, defined in evidence_run.go, which takes the repo, a record and a passed boolean and returns a list of the absolute paths of the evidence files it added and an error
+    - recordEvidence is called with passed true
+    - On success the function returns the added evidence file paths and a nil error
+    - 'When recordEvidence fails it prints through fail: Cannot complete <id>: recording its evidence failed: followed by the error'
+    - After that message come a blank line and the rolled-back note
+    - When recordEvidence fails the function returns that error
+    - When verified is false no evidence is recorded
+    - 'When verified is false it prints a blank line and then: ⚠ No evidence recorded for <id>: <why>. check --evidence will report it missing.'
+    - The reason is --force skipped the spec runs when force is true
+    - Otherwise the reason is run_associated_specs_on_complete is not true in the config when the RunAssociatedSpecsOnComplete boolean of the repo's configuration, defined in common_run.go, is false
+    - Otherwise the reason is the record has no associated specs
+    - When verified is false the function returns an empty list and a nil error
+    - cmd/provenance/complete_test.go is the spec
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_multi_test.go
+    - cmd/provenance/complete_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 1
+  associated_specs:
+    - path: cmd/provenance/complete_multi_test.go
+    - path: cmd/provenance/complete_test.go
+  tags:
+    - cli

@@ -1,0 +1,49 @@
+id: prov-2026-29ea11ca
+title: runSharedSpecs runs the distinct specs of a plan once
+type: imprint
+status: implemented
+version: 3
+reason: the batch completion tests changed on disk
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The runSharedSpecs function runs the distinct specs of a spec plan once and returns the results for later reuse.
+constraints:
+  - The function lives in cmd/provenance/complete_multi_run.go, package main
+  - The function adds no imports of its own
+  - The function runSharedSpecs takes an output writer, the repo and a specPlan
+  - The function returns a specResults
+  - The specPlan type is defined in complete_multi_run.go
+  - The specResults type is defined in run_specs_run.go
+  - The repo type is defined in common_run.go
+  - The returned specResults is new
+  - Otherwise it prints a blank line
+  - 'Then it prints: Running <n> distinct associated spec(s) for <m> record(s)..., where n is the number of specs in the plan and m the number of entries in the plan''s Keys'
+  - Then it prints a blank line
+  - It runs the plan's specs with runSpecList, defined in run_specs_run.go, which takes an output writer, the repo, a list of associated specs and a specResults and returns a ran boolean, a failed boolean and a list of specOutcome values
+  - runSpecList is given the plan's specs
+  - runSpecList is given the new specResults
+  - The booleans and outcomes returned by runSpecList are ignored
+  - A failed run does not stop the function
+  - cmd/provenance/complete_multi_test.go is the spec
+  - When the plan has no specs the function prints nothing
+  - When the plan has no specs the function runs nothing
+  - When the plan has no specs the function returns the new, empty specResults
+  - The returned specResults is never nil
+  - A plan whose list of specs is empty is not an error
+  - specResults is a map type, and is passed and received by value everywhere, never as a pointer
+affected_scope:
+  - cmd/provenance/complete_multi_run.go
+  - cmd/provenance/complete_multi_test.go
+  - cmd/provenance/complete_test.go
+forbidden_scope: []
+implements: prov-2026-22b77e30
+implements_version: 3
+related: []
+sealed_at_sha: 58f58f65cc030c36bb278f318a64f825c9cef6c2
+associated_specs:
+  - path: cmd/provenance/complete_multi_test.go
+    run_command: go test ./cmd/provenance/ -count=1
+associated_traces: []
+monitors: []
+tags:
+  - cli

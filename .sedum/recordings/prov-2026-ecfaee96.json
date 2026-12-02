@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-ecfaee96",
+      "gen": "sha256:60bd7ba6a31ce393cf9afe05650060ee7cb7d601daaea7e0456ae47e0b042c0f",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func filesInCommits(r *repo, commits []string) []string {\n\tseen := map[string]bool{}\n\tvar paths []string\n\tfor _, c := range commits {\n\t\tout, err := r.git(\"show\", \"--name-only\", \"--format=\", c)\n\t\tif err != nil {\n\t\t\tcontinue\n\t\t}\n\t\tstart := 0\n\t\tfor i := 0; i \u003c= len(out); i++ {\n\t\t\tif i == len(out) || out[i] == '\\n' {\n\t\t\t\tp := out[start:i]\n\t\t\t\tstart = i + 1\n\t\t\t\tlo, hi := 0, len(p)\n\t\t\t\tfor lo \u003c hi \u0026\u0026 (p[lo] == ' ' || p[lo] == '\\t' || p[lo] == '\\r') {\n\t\t\t\t\tlo++\n\t\t\t\t}\n\t\t\t\tfor hi \u003e lo \u0026\u0026 (p[hi-1] == ' ' || p[hi-1] == '\\t' || p[hi-1] == '\\r') {\n\t\t\t\t\thi--\n\t\t\t\t}\n\t\t\t\tp = p[lo:hi]\n\t\t\t\tif p == \"\" || seen[p] {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tseen[p] = true\n\t\t\t\tpaths = append(paths, p)\n\t\t\t}\n\t\t}\n\t}\n\tfor i := 1; i \u003c len(paths); i++ {\n\t\tfor j := i; j \u003e 0 \u0026\u0026 paths[j] \u003c paths[j-1]; j-- {\n\t\t\tpaths[j], paths[j-1] = paths[j-1], paths[j]\n\t\t}\n\t}\n\treturn paths\n}",
+                "file": "cmd/provenance/complete_run.go",
+                "name": "filesInCommits"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_run.go",
+            "name": "filesInCommits"
+          },
+          "kwargs": {
+            "code": "func filesInCommits(r *repo, commits []string) []string {\n\tseen := map[string]bool{}\n\tvar paths []string\n\tfor _, c := range commits {\n\t\tout, err := r.git(\"show\", \"--name-only\", \"--format=\", c)\n\t\tif err != nil {\n\t\t\tcontinue\n\t\t}\n\t\tstart := 0\n\t\tfor i := 0; i \u003c= len(out); i++ {\n\t\t\tif i == len(out) || out[i] == '\\n' {\n\t\t\t\tp := out[start:i]\n\t\t\t\tstart = i + 1\n\t\t\t\tlo, hi := 0, len(p)\n\t\t\t\tfor lo \u003c hi \u0026\u0026 (p[lo] == ' ' || p[lo] == '\\t' || p[lo] == '\\r') {\n\t\t\t\t\tlo++\n\t\t\t\t}\n\t\t\t\tfor hi \u003e lo \u0026\u0026 (p[hi-1] == ' ' || p[hi-1] == '\\t' || p[hi-1] == '\\r') {\n\t\t\t\t\thi--\n\t\t\t\t}\n\t\t\t\tp = p[lo:hi]\n\t\t\t\tif p == \"\" || seen[p] {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tseen[p] = true\n\t\t\t\tpaths = append(paths, p)\n\t\t\t}\n\t\t}\n\t}\n\tfor i := 1; i \u003c len(paths); i++ {\n\t\tfor j := i; j \u003e 0 \u0026\u0026 paths[j] \u003c paths[j-1]; j-- {\n\t\t\tpaths[j], paths[j-1] = paths[j-1], paths[j]\n\t\t}\n\t}\n\treturn paths\n}",
+            "file": "cmd/provenance/complete_run.go",
+            "name": "filesInCommits"
+          },
+          "kwargs_hash": "sha256:44a7f8b00b265a098a49460652843858ddd18d9cac50d61e9a5151634cd4269a",
+          "body": "sha256:ade36c997a377b6ad549fb80676be5a61452bb763365d711f4ed03ccb22e75e3"
+        }
+      ]
+    }
+  ]
+}

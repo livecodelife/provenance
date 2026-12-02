@@ -1,0 +1,35 @@
+id: prov-2026-78885493
+version: 1
+content_hash: sha256:690e3c798facda1f3dfc807feab205159eec6f3c21873d59ecf26f150b6e57b2
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:09:11Z"
+spec_hashes:
+  - sha256:5033605788782cdfcb6265ae9e9a9ca9482270e13b5c8e496ad1063ae3e81fde
+content:
+  id: prov-2026-78885493
+  title: overlapMode normalizes the overlap setting
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The overlapMode function turns the configured overlap setting into one of block, warn or off.
+  constraints:
+    - The function lives in cmd/provenance/complete_run.go, package main
+    - The function adds no imports of its own
+    - The function overlapMode takes a string
+    - The function returns a string
+    - The value warn is returned as warn
+    - The value off is returned as off
+    - Any other value is returned as block
+    - The empty string is returned as block
+    - cmd/provenance/complete_test.go is the spec
+  affected_scope:
+    - cmd/provenance/complete_run.go
+    - cmd/provenance/complete_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/complete_test.go
+  tags:
+    - cli

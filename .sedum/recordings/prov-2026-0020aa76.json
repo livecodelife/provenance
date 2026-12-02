@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-0020aa76",
+      "gen": "sha256:2de834a5783524453a34b57803a7c50ac05aa9bd332e0659431a2a0ae2c154c3",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_multi_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setType",
+              "kwargs": {
+                "code": "type completeFailure struct {\n\tID  string\n\tErr error\n}",
+                "file": "cmd/provenance/complete_multi_run.go",
+                "name": "completeFailure"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "setType",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:ebb283283a745fdc09f0294b6e79bd879a830829cb964550ec6b4432fee5bb72",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "completeFailure"
+          },
+          "kwargs": {
+            "code": "type completeFailure struct {\n\tID  string\n\tErr error\n}",
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "completeFailure"
+          },
+          "kwargs_hash": "sha256:dbcee6d59add779a4ef03b6add9a19679956db180eb41aaa539c696b0c881bff",
+          "body": "sha256:9f3c709099e6f949c832f8b45705e85577ff8e3a29ab8ce5baac478775912fa9"
+        }
+      ]
+    }
+  ]
+}

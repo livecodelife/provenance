@@ -1,0 +1,38 @@
+id: prov-2026-5d035282
+version: 1
+content_hash: sha256:b33ea8c9aadeb45db57832d49859f0505579a6b998903dd8b2acfd425ccea1f8
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:09:10Z"
+spec_hashes:
+  - sha256:ba2d754eb842bf687c7109432d12eb45836649d934e98e85fca34a595a198b3a
+content:
+  id: prov-2026-5d035282
+  title: unsealedChildren finds the children of a blueprint that were not sealed
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The unsealedChildren function lists the target records that implement a blueprint and were not sealed.
+  constraints:
+    - The function lives in cmd/provenance/complete_multi_run.go, package main
+    - The function adds no imports of its own
+    - The function unsealedChildren takes a blueprint id string, a list of target records and a list of completeFailure values
+    - The function returns a list of id strings
+    - The record type comes from the record package
+    - The completeFailure type is defined in complete_multi_run.go
+    - A child is a target record other than the blueprint whose implements field equals the blueprint id
+    - A child is unsealed when its id is the ID field of an entry in the list of failures
+    - The returned ids are in the order of the target records
+    - The function returns an empty list when no child is unsealed
+    - The function writes nothing
+    - cmd/provenance/complete_multi_test.go is the spec (--with-children, blueprint skipped on child failure)
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_multi_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 1
+  associated_specs:
+    - path: cmd/provenance/complete_multi_test.go
+  tags:
+    - cli

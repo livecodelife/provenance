@@ -1,0 +1,39 @@
+id: prov-2026-ecfaee96
+version: 1
+content_hash: sha256:f60da854dcfc637fdd95ebf7ee340d98510715686e8b4a5bf21662ac0952f2c5
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:09:15Z"
+spec_hashes:
+  - sha256:5033605788782cdfcb6265ae9e9a9ca9482270e13b5c8e496ad1063ae3e81fde
+content:
+  id: prov-2026-ecfaee96
+  title: filesInCommits lists the files changed by commits
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The filesInCommits function lists the repo-relative paths changed by a list of commits.
+  constraints:
+    - The function lives in cmd/provenance/complete_run.go, package main
+    - The function adds no imports of its own
+    - The function filesInCommits takes the repo and a list of commit hash strings
+    - The function returns a list of path strings
+    - The repo type and its git method are defined in common_run.go
+    - The git method takes git arguments as separate strings and returns the output text and an error
+    - The changed paths of each commit come from git show with the names-only option and an empty format
+    - A git failure for one commit is skipped
+    - Each path is trimmed
+    - Empty lines are dropped
+    - The paths are deduplicated
+    - The paths are sorted in ascending order
+    - cmd/provenance/complete_test.go is the spec
+  affected_scope:
+    - cmd/provenance/complete_run.go
+    - cmd/provenance/complete_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/complete_test.go
+  tags:
+    - cli

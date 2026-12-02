@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-78885493",
+      "gen": "sha256:934f062048ab6606fc9d4f1ebcd3c98003ddc94c7da5ef9a0cc2af5ce29909b3",
+      "created_at": "2026-12-01",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func overlapMode(mode string) string {\n\tswitch mode {\n\tcase \"warn\":\n\t\treturn \"warn\"\n\tcase \"off\":\n\t\treturn \"off\"\n\tdefault:\n\t\treturn \"block\"\n\t}\n}",
+                "file": "cmd/provenance/complete_run.go",
+                "name": "overlapMode"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_run.go",
+            "name": "overlapMode"
+          },
+          "kwargs": {
+            "code": "func overlapMode(mode string) string {\n\tswitch mode {\n\tcase \"warn\":\n\t\treturn \"warn\"\n\tcase \"off\":\n\t\treturn \"off\"\n\tdefault:\n\t\treturn \"block\"\n\t}\n}",
+            "file": "cmd/provenance/complete_run.go",
+            "name": "overlapMode"
+          },
+          "kwargs_hash": "sha256:d174aec88e34fc54516e0c0135574d4cbddab34ad97c5095dc0f780f22e1523f",
+          "body": "sha256:09a58070365ffc9e283294b3ffded025799c67c39a09397492a17c60c3028ddc"
+        }
+      ]
+    }
+  ]
+}

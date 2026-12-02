@@ -1,0 +1,44 @@
+id: prov-2026-997bf866
+title: printSealResult prints the outcome of a sealed record
+type: imprint
+status: implemented
+version: 2
+reason: the batch completion tests changed on disk
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The printSealResult function prints the success message of a sealed record and the outcome of its verified specs.
+constraints:
+  - The function lives in cmd/provenance/complete_multi_run.go, package main
+  - The function adds no imports of its own
+  - The function printSealResult takes an output writer, a record and a list of specOutcome values
+  - The function returns nothing
+  - The specOutcome type is defined in run_specs_run.go
+  - The record type comes from the record package
+  - The function prints a blank line
+  - 'The function then prints: ✓ <id> marked as implemented'
+  - The function then prints a blank line
+  - When the list of outcomes is nil nothing more is printed
+  - 'Otherwise the function prints, indented by two spaces: Associated specs verified:'
+  - Then it prints one line per outcome in order
+  - Each line is four spaces, a middle dot, a space, the path left-aligned in 50 columns, a space and the status text
+  - The status text is ✓ passed for passed
+  - The status text is ✗ failed for failed
+  - The status text is (skipped — no type or run_command) for any other status
+  - The outcome lines are followed by a blank line
+  - cmd/provenance/complete_multi_test.go is the spec
+affected_scope:
+  - cmd/provenance/complete_multi_run.go
+  - cmd/provenance/complete_multi_test.go
+  - cmd/provenance/complete_test.go
+forbidden_scope: []
+implements: prov-2026-22b77e30
+implements_version: 3
+related: []
+sealed_at_sha: 37fe5e1d870924b109d3fbd68d504136523a3b62
+associated_specs:
+  - path: cmd/provenance/complete_multi_test.go
+    run_command: go test ./cmd/provenance/ -count=1
+associated_traces: []
+monitors: []
+tags:
+  - cli

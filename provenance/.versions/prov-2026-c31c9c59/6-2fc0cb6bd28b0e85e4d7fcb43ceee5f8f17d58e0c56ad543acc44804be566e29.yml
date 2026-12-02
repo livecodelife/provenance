@@ -1,0 +1,69 @@
+id: prov-2026-c31c9c59
+version: 6
+content_hash: sha256:2fc0cb6bd28b0e85e4d7fcb43ceee5f8f17d58e0c56ad543acc44804be566e29
+parent_hash: sha256:89093c1b18aa6056a1746e1aa6c98621ea6f1e5fbaa2db50845671a174b37e4a
+reason: split compound constraints, separate types and helper functions, name collaborator files
+author: calebcowen@gmail.com
+created_at: "2026-12-01T23:18:17Z"
+spec_hashes:
+  - sha256:16b8198d89b5e68ca307c67f4a343bc1436f382a898a235b1705834d8ab9c73e
+content:
+  id: prov-2026-c31c9c59
+  title: provenance run-specs command
+  type: imprint
+  created_at: "2026-10-15"
+  author: calebcowen@gmail.com
+  intent: |-
+    The provenance run-specs command and its spec runner.
+
+    Wiring, in cmd/provenance/run_specs_cmd.go: a top-level command named run-specs with the short description "Run a record's associated specs (used by the pre-commit hook)", no positional arguments, and one string flag named record with the usage "Record whose associated specs to run", no short form and no default.
+
+    Logic, in cmd/provenance/run_specs_run.go (package main). All output goes to the writer given to each function. It declares:
+    - specOutcome, a type with a Path text field and a Status text field holding passed, failed or skipped.
+    - specResults, a map type from a spec run key (text) to a boolean that is true when that run passed.
+    - specCommandBase, which takes one associated spec and returns a base command text, a templated boolean and a skip boolean. When the spec has a run command: if it contains the path placeholder (written with double braces around the word path) the result is an empty base, templated true, skip false; otherwise the base is the run command itself. Without a run command the base depends on the spec's type: linespec gives the local linespec executable followed by test when a file named linespec exists in the working directory, else the linespec command followed by test; rspec gives bundle exec rspec; pytest gives pytest; jest gives npx jest; any other type gives skip true.
+    - buildSpecCommand, which takes one associated spec and returns the command text and a skip boolean. It skips when specCommandBase skips. A templated command is the run command with every path placeholder replaced by the spec's path. Otherwise the command is the base, a space and the spec's path.
+    - specRunKey, which takes the repo and one associated spec and returns a key text and a skip boolean. Skip is true, with an empty key, when buildSpecCommand skips. Otherwise the key is the built command, a newline and the lowercase hexadecimal SHA-256 of the content of the spec file (the repo root joined with the spec's path); when the file cannot be read that hash part is the word missing.
+    - specEnv, which returns the process environment without any entry whose name starts with GIT_. Under the pre-commit hook git exports GIT_DIR and GIT_INDEX_FILE, and a spec must never act on the hooked repository through them.
+    - runShell, which takes an output writer, a directory and a command text and returns an error: it runs the command with sh -c in that directory with the environment from specEnv, with both standard output and standard error going to the writer, and returns the run's error.
+    - runSpecList, which takes an output writer, the repo, a list of associated specs and a specResults cache (which may be nil) and returns ran and failed booleans and a list of specOutcome values. It runs the specs in the repo root, walking them in order. A spec that buildSpecCommand skips is printed as skipped (a line with the path and the note skipped, no type or run_command) and given a skipped outcome. Otherwise it forms a group of consecutive specs: the group starts with this spec and, unless the spec is templated, takes the following specs that are not skipped, not templated and have the same base; ran becomes true. For each group member it computes its key and its command. When the cache holds the member's key, a true entry prints the member as already verified with its command and gives a passed outcome, and a false entry prints it as already failed with its command, gives a failed outcome and sets failed true; those members leave the group. If one member is left, its path and command are printed and the command is run; a failure prints a failed note, sets failed and gives a failed outcome, otherwise a passed note and a passed outcome follow. If several members are left, one batch command (the base, a space and their paths joined by spaces) is printed with the paths and run; on success each path is reported passed with a passed outcome, on failure failed is set, a note says the batch failed and is being localized per spec, and each member is run on its own command and reported passed or failed with its own outcome. Each run result is stored in the cache under the member's key when the cache is not nil.
+    - runRecordSpecs, which takes an output writer, the repo, a record and a specResults cache (which may be nil) and returns ran and failed booleans and a list of specOutcome values: it returns what runSpecList returns for the record's associated specs and the cache.
+    - runRunSpecs, which takes an output writer, the command and the positional args and returns an error. It opens the repo with openRepo and reads the record flag; an empty flag returns an error whose message is: required flag(s) "record" not set. It resolves the record with the repo's resolve method, returning its error. When RunAssociatedSpecsOnComplete is false in the repo's configuration, or the record has no associated specs, it returns nil and prints nothing. Otherwise it prints a blank line, Running <n> associated spec(s) for <id>..., and a blank line, then runs runRecordSpecs with a nil cache; on failure it returns an error whose message is: one or more associated specs failed — commit blocked; on success it prints All associated specs passed. and returns nil.
+
+    Collaborators from package main: openRepo (takes the command, returns the repo and an error) and the repo's resolve method (takes an id, returns a record, a document and an error, and prints its own message), the repo's Root path and its configuration with the RunAssociatedSpecsOnComplete boolean. From the record package: the record type with its ID and AssociatedSpecs fields, and the associated spec type with Path, Type and RunCommand text fields.
+  constraints:
+    - run-specs prints nothing and runs no spec when run_associated_specs_on_complete is false or the record has no associated specs.
+    - Consecutive specs that are not templated and share the same base command are run as one batch command.
+    - A spec whose run_command contains the path placeholder has every occurrence replaced by the spec path and is run on its own.
+    - A spec with no run_command and no known type is skipped and reported as skipped.
+    - When a batch fails, each member is rerun with its own command so the failure is localized to the failing spec.
+    - No environment variable whose name starts with GIT_ reaches a spec.
+    - runSpecList runs an arbitrary list of associated specs given to it, not only the specs of one record
+    - runRecordSpecs calls runSpecList with the record's associated specs
+    - runRecordSpecs passes the cache it was given to runSpecList
+    - A spec run is identified by its built command together with the SHA-256 of the spec file content
+    - A changed spec file is a different run
+    - A spec whose key is cached as passed is reported as already verified
+    - A spec whose key is cached as passed is counted as passed
+    - A spec whose key is cached as passed is not run again
+    - A spec whose key is cached as failed is reported as already failed
+    - A spec whose key is cached as failed is counted as failed
+    - A spec whose key is cached as failed is not run again
+    - A failed spec run is stored in the cache as failed
+    - A passed spec run is stored in the cache as passed
+    - With a nil cache every spec is run
+    - With a nil cache nothing is remembered
+    - Each result of a successful batch run is stored under the key of its own spec
+    - Each result of the per-spec localization after a failed batch is stored under the key of its own spec
+    - run_specs_run.go imports, each as its own import, crypto/sha256, encoding/hex, errors, fmt, io, os, os/exec, path/filepath, strings, github.com/spf13/cobra (as a value) and github.com/livecodelife/provenance/record (for its types)
+  affected_scope:
+    - cmd/provenance/main.go
+    - cmd/provenance/run_specs_cmd.go
+    - cmd/provenance/run_specs_run.go
+    - cmd/provenance/run_specs_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/run_specs_test.go
+  tags:
+    - cli

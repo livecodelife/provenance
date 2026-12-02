@@ -30,3 +30,15 @@ Helpers that exist in package record (call, do not redefine)
 - writeCanonical(b *bytes.Buffer, v any): the encoder switch in hash.go. Its default case panics "record: non-canonical value type".
 - writeString(b *bytes.Buffer, s string): a JSON string with only the section 5 escapes.
 - Canonical(v any) string; hashBytes(data []byte) string.
+
+Imports (complete_multi_run.go and every file shared by several records)
+- Exactly one record in a file owns its imports and selects addImport for them. Every other record in that file says it adds no imports: select NO addImport action for it, even if its function uses a package. Select only the one setFunction (or declaration) the record describes.
+- A record that owns a type selects only that type's declaration; a record for a function selects only that function.
+
+Command wiring records (cmd/provenance/*_cmd.go)
+- A wiring record selects ALL of: describeCommand (use and short), setRun (the RunE that calls the run function with the command's output writer, the command and args), setArgs, and one addFlag per flag. Omitting describeCommand or setRun removes the command's name or behaviour.
+
+Spec-runner types (run_specs_run.go)
+- type specResults map[string]bool: always passed BY VALUE (parameter type specResults, never *specResults); nil is allowed; read with v, ok := cache[key]; write with cache[key] = result only when cache != nil.
+- type specOutcome struct { Path string; Status string } and nothing else: outcomes are specOutcome{Path: spec.Path, Status: "passed"}.
+- record.AssociatedSpec has string fields Path, Type, RunCommand.

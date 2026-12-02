@@ -1,0 +1,50 @@
+id: prov-2026-29ea11ca
+version: 3
+content_hash: sha256:d332d24b04fb8404e16fd1d568de133730cd87d4ac59ea2a1cbdfcafcc46455e
+parent_hash: sha256:69969ee0267b4dc05b9c07581f5fd4bd3672a84ac4efcb285550a518ea147aa7
+reason: the batch completion tests changed on disk
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:34:32Z"
+spec_hashes:
+  - sha256:4949c2d31f179d9b6ffb37745a42196b926505a8a001686a951f0b0dfed498ee
+content:
+  id: prov-2026-29ea11ca
+  title: runSharedSpecs runs the distinct specs of a plan once
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The runSharedSpecs function runs the distinct specs of a spec plan once and returns the results for later reuse.
+  constraints:
+    - The function lives in cmd/provenance/complete_multi_run.go, package main
+    - The function adds no imports of its own
+    - The function runSharedSpecs takes an output writer, the repo and a specPlan
+    - The function returns a specResults
+    - The specPlan type is defined in complete_multi_run.go
+    - The specResults type is defined in run_specs_run.go
+    - The repo type is defined in common_run.go
+    - The returned specResults is new
+    - Otherwise it prints a blank line
+    - 'Then it prints: Running <n> distinct associated spec(s) for <m> record(s)..., where n is the number of specs in the plan and m the number of entries in the plan''s Keys'
+    - Then it prints a blank line
+    - It runs the plan's specs with runSpecList, defined in run_specs_run.go, which takes an output writer, the repo, a list of associated specs and a specResults and returns a ran boolean, a failed boolean and a list of specOutcome values
+    - runSpecList is given the plan's specs
+    - runSpecList is given the new specResults
+    - The booleans and outcomes returned by runSpecList are ignored
+    - A failed run does not stop the function
+    - cmd/provenance/complete_multi_test.go is the spec
+    - When the plan has no specs the function prints nothing
+    - When the plan has no specs the function runs nothing
+    - When the plan has no specs the function returns the new, empty specResults
+    - The returned specResults is never nil
+    - A plan whose list of specs is empty is not an error
+    - specResults is a map type, and is passed and received by value everywhere, never as a pointer
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_multi_test.go
+    - cmd/provenance/complete_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 3
+  associated_specs:
+    - path: cmd/provenance/complete_multi_test.go
+  tags:
+    - cli

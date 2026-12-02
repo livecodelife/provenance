@@ -1,0 +1,70 @@
+id: prov-2026-8d083241
+version: 2
+content_hash: sha256:372dcbaba6f2845c27caf6448945a583a4d3c681795d9f08e625c261be87e5a7
+parent_hash: sha256:93d2c89476886f56034fb37782ed81763f93481d4e18e370117a1c62db6b368e
+reason: state field names, pointer and value types, and key lookup shapes in words
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:30:00Z"
+spec_hashes:
+  - sha256:ba2d754eb842bf687c7109432d12eb45836649d934e98e85fca34a595a198b3a
+  - sha256:5033605788782cdfcb6265ae9e9a9ca9482270e13b5c8e496ad1063ae3e81fde
+content:
+  id: prov-2026-8d083241
+  title: overlapGate verifies sealed records touched by a completion
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The overlapGate function re-runs the specs of sealed records whose files the completed record's commits touched, and blocks, warns or notes depending on the configured mode.
+  constraints:
+    - The function lives in cmd/provenance/complete_multi_run.go, package main
+    - The function adds no imports of its own
+    - The function overlapGate takes an output writer, the repo, a record, a list of all records, a specResults for overlap runs and the rolled-back note text
+    - The function returns an error
+    - The repo type and its fail method are defined in common_run.go
+    - The specResults type is defined in run_specs_run.go
+    - The record type comes from the record package
+    - The function rolls nothing back
+    - The mode is overlapMode, defined in complete_run.go, which takes a string and returns block, warn or off, called with the OverlapSpecsOnComplete string of the repo's configuration, defined in common_run.go
+    - In mode off the function does nothing and returns nil
+    - The touched records come from overlappingSealed, defined in complete_run.go, which takes the record being completed, a list of all records and a list of file paths and returns a list of records
+    - The file paths come from filesInCommits, defined in complete_run.go, which takes the repo and a list of commit hashes and returns a list of path strings
+    - The commit hashes come from commitsForRecord, defined in complete_run.go, which takes the repo and a record and returns a list of commit hash strings
+    - When there are no touched records the function does nothing and returns nil
+    - A touched record is unverified, without running anything, when the RunAssociatedSpecsOnComplete boolean of the repo's configuration, defined in common_run.go, is false
+    - A touched record is unverified, without running anything, when it has no associated specs
+    - 'For each touched record that is not unverified it prints a blank line, then: Verifying sealed record <id> touched by this change (<title>)...'
+    - That record's specs are run with runSpecList, defined in run_specs_run.go, which takes an output writer, the repo, a list of associated specs and a specResults and returns ran and failed booleans and a list of specOutcome values
+    - That run is given the touched record's associated specs
+    - That run is given the overlap specResults
+    - A touched record whose run failed is a failed record
+    - A touched record whose run reported that nothing ran is also unverified
+    - 'When any record failed and the mode is block it prints through fail the message starting: Cannot complete <id>: it changes files governed by a sealed record whose specs now fail.'
+    - That message then lists the failed records with recordList, defined in complete_run.go, which takes a list of records and returns text
+    - 'That message then says, indented by two spaces: A sealed record''s proven behavior appears broken by this change, so completion is blocked.'
+    - That message then has the rolled-back note
+    - 'That message then says, indented by two spaces: Fix the failing spec(s) above, or revise the affected record, then run ''provenance complete'' again.'
+    - 'That message ends with the line, indented by two spaces: (To downgrade this gate, set overlap_specs_on_complete: warn|off in .provenance.yml.)'
+    - 'A blocked completion returns an error whose message is: overlapping sealed record spec failed'
+    - 'When any record failed and the mode is warn it prints a blank line, then: ℹ Governance overlap (non-blocking, warn mode): specs of sealed record(s) you touched failed:'
+    - That notice then has a blank line and the failed records listed with recordList
+    - 'That notice then has a blank line and the line, indented by two spaces: Completion proceeds because overlap_specs_on_complete is ''warn''. If the failure is real, fix it or revise the affected record.'
+    - The warn mode returns nil
+    - 'When some touched records are unverified it prints a blank line, then: ℹ Governance overlap (non-blocking): this change also touches files governed by sealed record(s):'
+    - That notice then has a blank line and the unverified records listed with recordList
+    - 'That notice then has a blank line and the line, indented by two spaces: No runnable specs were available to auto-verify them. If your change conflicts with their intent, revise them.'
+    - The unverified notice does not block
+    - cmd/provenance/complete_test.go is the spec (overlap in block, warn and off)
+    - Each notice ends with a blank line
+    - The warn notice is printed before the unverified notice
+    - specResults is a map type, and is passed and received by value everywhere, never as a pointer
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_multi_test.go
+    - cmd/provenance/complete_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 2
+  associated_specs:
+    - path: cmd/provenance/complete_multi_test.go
+    - path: cmd/provenance/complete_test.go
+  tags:
+    - cli

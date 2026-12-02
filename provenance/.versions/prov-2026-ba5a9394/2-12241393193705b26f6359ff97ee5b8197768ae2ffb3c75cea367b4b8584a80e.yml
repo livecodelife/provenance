@@ -1,0 +1,51 @@
+id: prov-2026-ba5a9394
+version: 2
+content_hash: sha256:12241393193705b26f6359ff97ee5b8197768ae2ffb3c75cea367b4b8584a80e
+parent_hash: sha256:0593aa4bd83d03c6700acefc3e022a7bfaeba99c99f40c36ae9885c71957dfcb
+reason: the batch completion tests changed on disk
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:34:34Z"
+spec_hashes:
+  - sha256:4949c2d31f179d9b6ffb37745a42196b926505a8a001686a951f0b0dfed498ee
+content:
+  id: prov-2026-ba5a9394
+  title: validateSealedRecord checks that a sealed record passes validation
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The validateSealedRecord function checks that the record, now marked implemented, passes validation and describes the errors when it does not.
+  constraints:
+    - The function lives in cmd/provenance/complete_multi_run.go, package main
+    - The function adds no imports of its own
+    - The function validateSealedRecord takes the repo, a record and the rolled-back note text
+    - The function returns an error
+    - The repo type and its fail method are defined in common_run.go
+    - The record type comes from the record package
+    - The function writes nothing to disk and rolls nothing back
+    - Validation uses lintRepo, defined in lint_run.go, which takes the repo and an enforcement string and returns a lint result and an error
+    - lintRepo is called with the empty string as enforcement
+    - An error from lintRepo is returned unchanged
+    - The record's own result comes from recordLint, defined in lint_run.go, which takes a lint result and a record id and returns a lint result
+    - The lint result has an ErrorCount number and a list of issues
+    - Each issue has a Severity, a Message and a Field
+    - When ErrorCount is 0 the function returns nil
+    - When ErrorCount is above 0 the message is printed through the repo's fail method, which takes a format string and arguments and returns nothing
+    - 'The message starts: Cannot complete <id>: sealing it would make it implemented, but it does not pass validation:'
+    - The message then has a blank line
+    - The message then lists each issue whose severity is the lint package's error severity, in order
+    - Each listed issue is four spaces, a middle dot, a space, the message, a space and the field in parentheses
+    - The message then has a blank line and the rolled-back note
+    - 'The message then has a blank line and the line, indented by two spaces: Fix the errors above and run ''provenance complete'' again.'
+    - 'The function returns an error whose message is: record failed validation'
+    - cmd/provenance/complete_multi_test.go is the spec
+    - recordLint is given the lint result returned by lintRepo and the record's id
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_multi_test.go
+    - cmd/provenance/complete_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 3
+  associated_specs:
+    - path: cmd/provenance/complete_multi_test.go
+  tags:
+    - cli
