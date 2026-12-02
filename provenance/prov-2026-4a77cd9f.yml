@@ -1,0 +1,40 @@
+id: prov-2026-4a77cd9f
+title: overlappingSealed finds sealed records governing changed files
+type: imprint
+status: open
+version: 1
+reason: ""
+created_at: "2026-12-01"
+author: calebcowen@gmail.com
+intent: The overlappingSealed function lists the sealed records, other than the one being completed, whose scope covers any of the changed files.
+constraints:
+  - The function lives in cmd/provenance/complete_run.go, package main
+  - The function adds no imports of its own
+  - The function overlappingSealed takes the record being completed, a list of all records and a list of file path strings
+  - The function returns a list of records
+  - The record type comes from the record package
+  - The record being completed is never returned
+  - The record being completed is compared by identity, not by id
+  - Only records whose status is implemented are returned
+  - Only records whose sealed_at_sha is not empty are returned
+  - Only records whose scope covers at least one of the files are returned
+  - Scope coverage is decided by the InScope function of the scope package, which takes a record and a path and returns a boolean and an error
+  - An error from InScope counts as not covered
+  - The returned records keep the order of the list of all records
+  - Each record is returned once
+  - cmd/provenance/complete_test.go is the spec
+affected_scope:
+  - cmd/provenance/complete_run.go
+  - cmd/provenance/complete_test.go
+forbidden_scope: []
+implements: prov-2026-409e803e
+implements_version: 14
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: cmd/provenance/complete_test.go
+    run_command: go test ./cmd/provenance/ -count=1
+associated_traces: []
+monitors: []
+tags:
+  - cli
