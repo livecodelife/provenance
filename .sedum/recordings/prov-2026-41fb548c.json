@@ -10,7 +10,7 @@
   "records": [
     {
       "record_id": "prov-2026-41fb548c",
-      "gen": "sha256:36979d5491649d81db5a8566dbb65db93cd1b4d3ceceb56a5abae360f8cc4eaf",
+      "gen": "sha256:f63441dfd8bd8ef41a00d8e48b01bbf5c976aad9491318f8436d3f3a975d46be",
       "created_at": "2026-10-15",
       "files": [
         {
@@ -40,7 +40,7 @@
               "kwargs": {
                 "bin": "provenance",
                 "command": "complete",
-                "short": "Mark an open record as implemented (seals it at HEAD)",
+                "short": "Mark open records as implemented (seals each at HEAD; several ids or --with-children share one spec run)",
                 "use": "complete [id ...]"
               }
             },
@@ -59,7 +59,7 @@
                 "command": "complete",
                 "flag": "record",
                 "type": "string",
-                "usage": "Record to mark as implemented"
+                "usage": "Record to mark as implemented (positional ids work too)"
               }
             },
             {
@@ -123,10 +123,10 @@
             "command": "complete",
             "flag": "record",
             "type": "string",
-            "usage": "Record to mark as implemented"
+            "usage": "Record to mark as implemented (positional ids work too)"
           },
-          "kwargs_hash": "sha256:7b642574a6db23b745c433649c01fc62f16a65a4ed003be8b427581f801ba69a",
-          "body": "sha256:0c3d1c300cb14063f1053cf6aea4f72908fa1b3cbfcaf3219e7b51231de49802"
+          "kwargs_hash": "sha256:535b9e5a251fc5e2bae6fcebd34019114a5780111a522c2339fdd8264dd4e352",
+          "body": "sha256:1344e12a85a11071e8e0b0fa80b37e668ff351fed4320ee76e3b1dea939d6884"
         },
         {
           "path": "cmd/provenance/complete_cmd.go",
@@ -162,11 +162,11 @@
           "kwargs": {
             "bin": "provenance",
             "command": "complete",
-            "short": "Mark an open record as implemented (seals it at HEAD)",
+            "short": "Mark open records as implemented (seals each at HEAD; several ids or --with-children share one spec run)",
             "use": "complete [id ...]"
           },
-          "kwargs_hash": "sha256:0ccbfced202b2f39f8ebbd3fd89e97d89b8b6e5088d705a34f1422aebb1fa4b6",
-          "body": "sha256:c03887a8f584fc25aa50a239e586021b4b562441fe6a6e16ef2efb06fbc57de0"
+          "kwargs_hash": "sha256:e2e2b0e949bf11daa28fdee6ec751cba7bf2a2e0dc27711b3d13170bae2f7c38",
+          "body": "sha256:32a1af8a9c29edb2e6bd924bbd3930853cf4cc525550e31bde710dac8f1ba15f"
         },
         {
           "path": "cmd/provenance/complete_cmd.go",

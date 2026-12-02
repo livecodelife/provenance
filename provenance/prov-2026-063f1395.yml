@@ -1,8 +1,8 @@
 id: prov-2026-063f1395
 title: check command wiring
 status: implemented
-version: 17
-reason: The regeneration test file is dropped from the scope
+version: 18
+reason: help text covers multi-record completion and the scoped staged check
 created_at: "2026-10-15"
 author: calebcowen@gmail.com
 intent: the check command is a cobra command that checks staged or committed changes against the provenance records by calling runCheck.
@@ -14,7 +14,6 @@ constraints:
   - The command's short text is "Check staged changes against provenance records (the commit-msg hook)"
   - 'The command accepts no positional arguments: cobra''s no-arguments validator is set as the args validator'
   - runCheck is defined in check_run.go of package main; it takes an output writer, a pointer to a cobra command and a string slice and returns an error
-  - The command has a boolean flag "staged" with default false and usage text "Check the staged changes"
   - The command has a string flag "message-file" with default "" and usage text "Commit message file (as the commit-msg hook passes it)"
   - The command has a string flag "commit" with default "" and usage text "Check one commit"
   - The command has a string flag "range" with default "" and usage text "Check every commit in a..b"
@@ -26,6 +25,7 @@ constraints:
   - The command's run function calls runCheck with the command's output writer, the command and the arguments, in that order
   - The command's run function returns the error from runCheck
   - newCheckCmd is registered on the root command in main.go, by calling the root command's AddCommand with the result of newCheckCmd()
+  - The command has a boolean flag "staged" with default false and usage text "Check the staged changes (loads only the records the commit needs)"
 affected_scope:
   - cmd/provenance/check_cmd.go
   - cmd/provenance/main.go
@@ -34,7 +34,7 @@ type: imprint
 implements: prov-2026-409e803e
 implements_version: 14
 related: []
-sealed_at_sha: 5a6e39e881301418539b4de851cc5ed38f9e2ad5
+sealed_at_sha: 466fc0853b9a11f0b5a5b5a64c7be2049e2f0532
 associated_specs:
   - path: cmd/provenance/check_test.go
     run_command: go test ./cmd/provenance/ -count=1
