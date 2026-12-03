@@ -2,8 +2,8 @@ id: prov-2026-6c89d498
 title: pendingSeal holds a sealed record that awaits its commit
 type: imprint
 status: open
-version: 2
-reason: the batch completion tests changed on disk
+version: 3
+reason: one requirement per constraint, name parameters and defining files, name the batch spec
 created_at: "2026-12-03"
 author: calebcowen@gmail.com
 intent: The pendingSeal type holds what is known about one record that has been sealed on disk and not yet committed.
@@ -11,7 +11,6 @@ constraints:
   - The type lives in cmd/provenance/complete_multi_run.go, package main
   - The type adds no imports of its own
   - The field Rec is a pointer to a Record of the record package and holds the sealed record
-  - The record package is imported as github.com/livecodelife/provenance/record by the import declarations already in the file
   - The field RecordPath is a string holding the record file path relative to the repo root
   - The field Evidence is a list of strings holding the evidence file paths exactly as recordSealEvidence returned them
   - The field Outcomes is a list of specOutcome values, a type defined in run_specs_run.go, and is nil when specs were not verified
@@ -19,6 +18,7 @@ constraints:
   - The field Snapshot is a list of fileState values, a type defined in common_run.go, holding the record file as it was before sealing
   - The field Note is a string holding the rolled-back note text of this record
   - 'The type pendingSeal is a struct type with exactly seven fields, declared in this order: Rec, RecordPath, Evidence, Outcomes, All, Snapshot, Note'
+  - cmd/provenance/complete_batch_commit_test.go is the spec
 affected_scope:
   - cmd/provenance/complete_multi_run.go
   - cmd/provenance/complete_batch_commit_test.go
