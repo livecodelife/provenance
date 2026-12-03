@@ -2,8 +2,8 @@ id: prov-2026-09442ec1
 title: runRunSpecs runs the specs of the record named by the flag
 type: imprint
 status: open
-version: 3
-reason: run-specs accepts several records and runs their shared specs once (livecodelife/provenance#64)
+version: 4
+reason: state which steps belong to the single record path as behaviour
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: The runRunSpecs function runs the associated specs of the record named by the record flag, or once each of the specs of the records named by the records flag, and fails when any spec fails.
@@ -32,7 +32,6 @@ constraints:
   - The record id is the string value of the record flag
   - 'When the records list is empty and the record flag is empty the function returns an error with the message: required flag(s) "record" not set'
   - When the records list is empty the function handles the single record flag and does not plan or share spec runs
-  - The constraints about resolving one record, runRecordSpecs and its printed lines apply only when the records list is empty
   - When the records list is not empty the record flag is ignored
   - With a non-empty records list every id is resolved in the given order with the repo resolve method, and a resolve error is returned unchanged before any spec runs
   - With a non-empty records list the function returns nil, printing nothing and running nothing, when RunAssociatedSpecsOnComplete is false
@@ -46,6 +45,7 @@ constraints:
   - In that message <ids> is the canonical ids of the failed records in the given order, joined by a comma and a space
   - 'With a non-empty records list and no failed record the function prints: All associated specs passed., followed by a blank line, and returns nil'
   - cmd/provenance/complete_batch_commit_test.go is the spec for the records list
+  - Resolving the record named by the record flag, running runRecordSpecs and printing its heading and success lines happen only when the records list is empty
 affected_scope:
   - cmd/provenance/run_specs_run.go
   - cmd/provenance/run_specs_test.go
