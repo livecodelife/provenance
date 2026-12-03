@@ -1,0 +1,54 @@
+id: prov-2026-41fb548c
+version: 24
+content_hash: sha256:5724fc8c001e62a05d432f40c44380c27abbb6a4c5f80b4dc4cad4fc9196bde2
+parent_hash: sha256:48dd704bbe99863f06f1f21afa01b8e7bf69a8b5e24efe6cbd045c3c1329e738
+reason: the once-per-operation tests changed on disk
+author: calebcowen@gmail.com
+created_at: "2026-12-03T18:17:57Z"
+spec_hashes:
+  - sha256:5033605788782cdfcb6265ae9e9a9ca9482270e13b5c8e496ad1063ae3e81fde
+  - sha256:e14adfe7967f9ed40cc5eb33a961d39c5f8baa993d1f29847d96e61398af19e2
+content:
+  id: prov-2026-41fb548c
+  title: provenance complete command wiring
+  type: imprint
+  created_at: "2026-10-15"
+  author: calebcowen@gmail.com
+  intent: 'The wiring of the provenance complete command: a top-level command that is described (use and short description), registered on the root command in cmd/provenance/main.go by a root AddCommand call of newCompleteCmd() with no arguments, and run by calling runComplete.'
+  constraints:
+    - The wiring lives in cmd/provenance/complete_cmd.go, package main
+    - The function newCompleteCmd takes no arguments
+    - The function newCompleteCmd returns a pointer to a cobra command
+    - The file complete_cmd.go imports github.com/spf13/cobra as a value
+    - 'The command is used as: complete [id ...]'
+    - The command accepts any number of positional record ids
+    - The flag record defaults to the empty string
+    - 'The command has a string flag with-children with the usage text: Complete every record that implements this blueprint, then the blueprint itself'
+    - The flag with-children has no short form
+    - The flag with-children defaults to the empty string
+    - 'The command has a boolean flag force with the usage text: Skip the spec existence check and spec runs'
+    - The flag force has no short form
+    - The flag force defaults to false
+    - The run function calls runComplete, defined in complete_run.go, with the command's output writer, the command and the positional args
+    - The run function returns the error of runComplete unchanged
+    - cmd/provenance/complete_test.go is the spec
+    - The command is a top-level command
+    - The command is registered on the root command in cmd/provenance/main.go
+    - The registration in main.go calls newCompleteCmd with no arguments
+    - The registration in main.go is a call of the root command's AddCommand method
+    - 'The command has a string flag record with the usage text: Record to mark as implemented (positional ids work too)'
+    - The flag record has no short form
+    - 'The command''s short description is: Mark open records as implemented (seals each at HEAD; several ids or --with-children share one spec run and one commit)'
+    - cmd/provenance/complete_batch_commit_test.go is the spec
+  affected_scope:
+    - cmd/provenance/complete_cmd.go
+    - cmd/provenance/complete_test.go
+    - cmd/provenance/main.go
+    - cmd/provenance/complete_batch_commit_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/complete_test.go
+    - path: cmd/provenance/complete_batch_commit_test.go
+  tags:
+    - cli
