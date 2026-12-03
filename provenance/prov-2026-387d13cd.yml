@@ -1,0 +1,37 @@
+id: prov-2026-387d13cd
+title: remote.Client.pace
+type: imprint
+status: open
+version: 1
+reason: ""
+created_at: "2026-12-03"
+author: calebcowen@gmail.com
+intent: The pace method makes a client keep a minimum gap between two writes.
+constraints:
+  - pace is an unexported method with a pointer receiver of type Client, with one parameter ctx (a context.Context), returning an error.
+  - pace does nothing and returns nil when the Interval of the client's Pacing is zero or less.
+  - pace does nothing and returns nil when the client's last field is the zero time, that is on the first write.
+  - The current time is the result of the Now field of the client's Pacing when it is not nil, and time.Now() otherwise.
+  - The remaining gap is the Interval minus the time elapsed between the client's last field and the current time.
+  - When the remaining gap is above zero, pace calls sleepFor with ctx, the client's Pacing value and the remaining gap, and returns its error.
+  - When the remaining gap is zero or less, pace returns nil without sleeping.
+  - pace never changes the client's last or waited fields.
+  - sleepFor is a function defined elsewhere in package remote with parameters ctx (a context.Context), p (a Pacing value) and d (a time.Duration), returning an error.
+  - Client is a struct type defined elsewhere in package remote with the exported field Pacing, of type Pacing, and the unexported field last, a time.Time.
+  - Pacing has the field Interval and the field Now, a function with no parameters returning a time.Time.
+  - context.Context comes from the standard-library package context, and time.Now and time.Time from the standard-library package time, both already imported by another unit.
+  - This unit adds no imports to the file.
+affected_scope:
+  - remote/ratelimit.go
+  - remote/ratelimit_test.go
+forbidden_scope: []
+implements: prov-2026-fe19dbf4
+implements_version: 9
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: remote/ratelimit_test.go
+    run_command: go test ./remote/ -count=1
+associated_traces: []
+monitors: []
+tags: []
