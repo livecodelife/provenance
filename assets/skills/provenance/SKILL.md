@@ -85,7 +85,8 @@ provenance complete --with-children <blueprint-id> # every imprint of a blueprin
 
 - **Dedup rule:** a spec runs once per (built command, content hash of the spec file). A record reuses a run only if it points at that spec and the spec file did not change between the run and the moment the record is sealed; otherwise that record is not sealed ("spec changed after it was run").
 - **Failures:** a record whose spec fails stays open with a message naming the spec. With `--with-children`, the blueprint is not sealed unless every child was. The command exits non-zero if any record is unsealed; the others are still sealed.
-- **Equivalence:** each record gets its own commit and evidence, exactly as if completed one at a time.
+- **One commit:** with `commit_on_status_change: true`, the whole batch is committed once, holding every sealed record and its evidence, with each record's `[id@version]` tag in the message. Records that were not sealed are left out. If the commit is rejected (by a hook, say), none of the batch is sealed and nothing stays staged; the hook output above the message names the failing spec or check.
+- **Same records:** each record gets the same record file and evidence it would get if completed one at a time (all of them are sealed at the same HEAD).
 - **When to use which:** one id for a single record; several ids for records that share specs; `--with-children` to finish a whole blueprint (the usual end of a feature). `--force` skips spec runs as before.
 
 ## Record size and checks
@@ -102,7 +103,7 @@ Every commit except standalone provenance bookkeeping carries the governing reco
 
 ## Hooks
 
-Install them once with `provenance hooks install`: `pre-commit` (lints staged records), `commit-msg` (`check --staged`) and an opt-in `pre-push` (runs `pre_push_command` in a clean checkout of every pushed commit). Run `provenance lint` or `provenance check --staged` yourself to see a failure before committing.
+Install them once with `provenance hooks install`: `pre-commit` (lints staged records, and runs the specs of every record the commit moves from open to implemented, each distinct spec once), `commit-msg` (`check --staged`) and an opt-in `pre-push` (runs `pre_push_command` in a clean checkout of every pushed commit). Run `provenance lint` or `provenance check --staged` yourself to see a failure before committing. **After upgrading provenance, run `provenance hooks install` again in every existing clone**: an older installed `pre-commit` still works but runs the specs once per record. A batch commit needs the hooks to run the new provenance (`$PROVENANCE`, else `provenance` on PATH); an older `check --staged` there rejects it.
 
 ## Record agents
 
@@ -167,12 +168,12 @@ provenance open --record <id>
 provenance edit <id> --reason "..." [flags]      # revise <id> opens $EDITOR: humans only
 provenance add-scope --record <id> [--dry-run]
 provenance complete --record <id> [--force]
-provenance complete <id> [<id> ...] | --with-children <blueprint-id> [--force]   # one shared, deduplicated spec run
+provenance complete <id> [<id> ...] | --with-children <blueprint-id> [--force]   # one shared, deduplicated spec run, one commit
 provenance deprecate --record <id> --reason "..."
 provenance repin <id> --reason "..." [--to N]
 provenance lint [--record <id>] [--warn|--info|--all] | check --staged | check --commit <sha> | check --range a..b | check --evidence
 provenance evidence refresh <id> [--reason "..."]
-provenance run-specs --record <id>
+provenance run-specs --record <id> | --records <id>,<id>
 provenance reconcile [--dry-run] | compile | sync [--force]
 provenance hooks install | install-skills | install-plugin | init | migrate --plan
 ```
