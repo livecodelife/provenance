@@ -2,8 +2,8 @@ id: prov-2026-85dec1fc
 title: runCompleteBatch completes the resolved records in order
 type: imprint
 status: open
-version: 6
-reason: the batch completion tests changed on disk
+version: 7
+reason: one requirement per constraint, name parameters and defining files, name the batch spec
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: 'The runCompleteBatch function completes the given records: it resolves and checks the targets, runs the shared specs once, seals the targets in order, commits several sealed records in one commit and reports the outcome.'
@@ -65,7 +65,8 @@ constraints:
   - The specResults returned by runSharedSpecs is passed to every stageSeal call as its spec-run results
   - A new, empty specResults is passed to each stageSeal call as its overlap results
   - A target for which stageSeal returned a nil error has its pendingSeal appended to a list of pendingSeal values in sealing order
-  - A target for which stageSeal returned an error is added to the unsealed list with that error, and the loop continues
+  - A target for which stageSeal returned an error is added to the unsealed list with that error
+  - After a stageSeal error the staging loop continues with the next target
   - A target is not added to the sealed list inside the staging loop
   - The failures recorded so far are the pre-check failures and the errors returned by stageSeal for the targets staged earlier in the loop
   - A non-empty result from unsealedChildren means the blueprint is not passed to stageSeal
@@ -73,11 +74,14 @@ constraints:
   - After the staging loop commitSealBatch is called exactly once with the list of pendingSeal values
   - commitSealBatch, defined in complete_multi_run.go, takes the repo and a list of pendingSeal values and returns an error
   - When commitSealBatch returns an error, each pending record is added to the unsealed list with that error, in sealing order
-  - When commitSealBatch returns an error, no pending record is added to the sealed list and finishSeal is not called
-  - When commitSealBatch returns nil, finishSeal is called for each pendingSeal in sealing order and then its record id is appended to the sealed list
+  - When commitSealBatch returns an error, no pending record is added to the sealed list
+  - When commitSealBatch returns an error, finishSeal is not called
+  - When commitSealBatch returns nil, finishSeal is called for each pendingSeal in sealing order
+  - When commitSealBatch returns nil, each pending record id is appended to the sealed list after its finishSeal call
   - finishSeal, defined in complete_multi_run.go, takes the output writer, the repo and a pendingSeal and returns nothing
   - A record that failed its pre-check, failed to stage or was skipped is never in the list given to commitSealBatch
   - A skipped blueprint or a record that failed its pre-check is never saved
+  - cmd/provenance/complete_batch_commit_test.go is the spec
 affected_scope:
   - cmd/provenance/complete_multi_run.go
   - cmd/provenance/complete_multi_test.go
