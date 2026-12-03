@@ -2,8 +2,8 @@ id: prov-2026-584edf3a
 title: stageSeal seals one record on disk without committing it
 type: imprint
 status: open
-version: 4
-reason: state the load-before-save order and where failures are printed
+version: 5
+reason: one requirement per constraint for the load order and the record list
 created_at: "2026-12-03"
 author: calebcowen@gmail.com
 intent: The stageSeal function seals one open record as implemented at the current HEAD on disk, verifies it and records its evidence, and returns what is needed to commit or roll it back.
@@ -71,10 +71,13 @@ constraints:
   - The repo root is the repo Root field
   - The setting that enables spec runs is the repo Config.RunAssociatedSpecsOnComplete field
   - cmd/provenance/complete_batch_commit_test.go is the spec
-  - All records are listed and loaded after the record is resolved and before HEAD is read
+  - All records are listed and loaded after the record is resolved
+  - All records are listed and loaded before HEAD is read
   - All records are listed and loaded before the record status is changed
   - All records are listed and loaded before the record is saved
-  - The list of all records holds separately loaded copies, never the record pointer returned by resolve, so the record being sealed appears with its status from before sealing and is not counted as a sealed record overlapping itself
+  - The list of all records holds separately loaded copies and never the record pointer returned by resolve
+  - In the list of all records the record being sealed keeps its status from before sealing
+  - The record being sealed is not counted as a sealed record overlapping itself
   - The snapshot is taken after HEAD is read
   - The record status and sealed_at_sha are set after the snapshot is taken
 affected_scope:
