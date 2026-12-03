@@ -10,7 +10,7 @@
   "records": [
     {
       "record_id": "prov-2026-09442ec1",
-      "gen": "sha256:d2f512e5092de1235964160bf3ff6b8dc5db74931ae7a93862f0c9c03909d6a6",
+      "gen": "sha256:49b45e405ab74a01e60fb10a3c19c217399022ec7a5b9947e117c0a0da719600",
       "created_at": "2026-12-01",
       "files": [
         {
@@ -52,13 +52,20 @@
               "action": "addImport",
               "kwargs": {
                 "file": "cmd/provenance/run_specs_run.go",
+                "path": "strings"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/run_specs_run.go",
                 "path": "github.com/spf13/cobra"
               }
             },
             {
               "action": "setFunction",
               "kwargs": {
-                "code": "func runRunSpecs(out io.Writer, cmd *cobra.Command, args []string) error {\n\tr, err := openRepo(cmd)\n\tif err != nil {\n\t\treturn err\n\t}\n\tid, _ := cmd.Flags().GetString(\"record\")\n\tif id == \"\" {\n\t\treturn errors.New(\"required flag(s) \\\"record\\\" not set\")\n\t}\n\trec, _, err := r.resolve(id)\n\tif err != nil {\n\t\treturn err\n\t}\n\tif !r.Config.RunAssociatedSpecsOnComplete || len(rec.AssociatedSpecs) == 0 {\n\t\treturn nil\n\t}\n\tfmt.Fprintf(out, \"\\nRunning %d associated spec(s) for %s...\\n\\n\", len(rec.AssociatedSpecs), id)\n\t_, failed, _ := runRecordSpecs(out, r, rec, nil)\n\tif failed {\n\t\treturn errors.New(\"one or more associated specs failed — commit blocked\")\n\t}\n\tfmt.Fprintf(out, \"All associated specs passed.\\n\\n\")\n\treturn nil\n}\n",
+                "code": "func runRunSpecs(out io.Writer, cmd *cobra.Command, args []string) error {\n\tr, err := openRepo(cmd)\n\tif err != nil {\n\t\treturn err\n\t}\n\tvalues, _ := cmd.Flags().GetStringArray(\"records\")\n\tvar ids []string\n\tfor _, value := range values {\n\t\tfor _, piece := range strings.Split(value, \",\") {\n\t\t\tif piece != \"\" {\n\t\t\t\tids = append(ids, piece)\n\t\t\t}\n\t\t}\n\t}\n\tif len(ids) == 0 {\n\t\tid, _ := cmd.Flags().GetString(\"record\")\n\t\tif id == \"\" {\n\t\t\treturn errors.New(\"required flag(s) \\\"record\\\" not set\")\n\t\t}\n\t\trec, _, err := r.resolve(id)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tif !r.Config.RunAssociatedSpecsOnComplete || len(rec.AssociatedSpecs) == 0 {\n\t\t\treturn nil\n\t\t}\n\t\tfmt.Fprintf(out, \"\\nRunning %d associated spec(s) for %s...\\n\\n\", len(rec.AssociatedSpecs), id)\n\t\t_, failed, _ := runRecordSpecs(out, r, rec, nil)\n\t\tif failed {\n\t\t\treturn errors.New(\"one or more associated specs failed — commit blocked\")\n\t\t}\n\t\tfmt.Fprintf(out, \"All associated specs passed.\\n\\n\")\n\t\treturn nil\n\t}\n\trecs := make([]*record.Record, 0, len(ids))\n\tfor _, id := range ids {\n\t\trec, _, err := r.resolve(id)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\trecs = append(recs, rec)\n\t}\n\tif !r.Config.RunAssociatedSpecsOnComplete {\n\t\treturn nil\n\t}\n\tvar withSpecs []*record.Record\n\tfor _, rec := range recs {\n\t\tif len(rec.AssociatedSpecs) \u003e 0 {\n\t\t\twithSpecs = append(withSpecs, rec)\n\t\t}\n\t}\n\tplan := planSpecRuns(r, withSpecs)\n\tresults := runSharedSpecs(out, r, plan)\n\tvar failed []string\n\tfor _, rec := range withSpecs {\n\t\tfor _, key := range plan.Keys[rec.ID] {\n\t\t\tif !results[key] {\n\t\t\t\tfailed = append(failed, rec.ID)\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t}\n\tif len(failed) \u003e 0 {\n\t\treturn fmt.Errorf(\"associated specs failed for %s — commit blocked\", strings.Join(failed, \", \"))\n\t}\n\tfmt.Fprintf(out, \"All associated specs passed.\\n\\n\")\n\treturn nil\n}\n",
                 "file": "cmd/provenance/run_specs_run.go",
                 "name": "runRunSpecs"
               }
@@ -137,6 +144,23 @@
         },
         {
           "path": "cmd/provenance/run_specs_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "strings"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "path": "strings"
+          },
+          "kwargs_hash": "sha256:d2acbd55b06a86e996bb072a3a63bfe820591bcf6749c00c6f4c3c9e34fa8d21",
+          "body": "sha256:a9af3c0bc4bf9342df9d7e89a324523fdba7941a9ca4190270e68ff3c4a25ea6"
+        },
+        {
+          "path": "cmd/provenance/run_specs_run.go",
           "action": "setFunction",
           "variant": "",
           "tier": "owned",
@@ -146,12 +170,12 @@
             "name": "runRunSpecs"
           },
           "kwargs": {
-            "code": "func runRunSpecs(out io.Writer, cmd *cobra.Command, args []string) error {\n\tr, err := openRepo(cmd)\n\tif err != nil {\n\t\treturn err\n\t}\n\tid, _ := cmd.Flags().GetString(\"record\")\n\tif id == \"\" {\n\t\treturn errors.New(\"required flag(s) \\\"record\\\" not set\")\n\t}\n\trec, _, err := r.resolve(id)\n\tif err != nil {\n\t\treturn err\n\t}\n\tif !r.Config.RunAssociatedSpecsOnComplete || len(rec.AssociatedSpecs) == 0 {\n\t\treturn nil\n\t}\n\tfmt.Fprintf(out, \"\\nRunning %d associated spec(s) for %s...\\n\\n\", len(rec.AssociatedSpecs), id)\n\t_, failed, _ := runRecordSpecs(out, r, rec, nil)\n\tif failed {\n\t\treturn errors.New(\"one or more associated specs failed — commit blocked\")\n\t}\n\tfmt.Fprintf(out, \"All associated specs passed.\\n\\n\")\n\treturn nil\n}\n",
+            "code": "func runRunSpecs(out io.Writer, cmd *cobra.Command, args []string) error {\n\tr, err := openRepo(cmd)\n\tif err != nil {\n\t\treturn err\n\t}\n\tvalues, _ := cmd.Flags().GetStringArray(\"records\")\n\tvar ids []string\n\tfor _, value := range values {\n\t\tfor _, piece := range strings.Split(value, \",\") {\n\t\t\tif piece != \"\" {\n\t\t\t\tids = append(ids, piece)\n\t\t\t}\n\t\t}\n\t}\n\tif len(ids) == 0 {\n\t\tid, _ := cmd.Flags().GetString(\"record\")\n\t\tif id == \"\" {\n\t\t\treturn errors.New(\"required flag(s) \\\"record\\\" not set\")\n\t\t}\n\t\trec, _, err := r.resolve(id)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tif !r.Config.RunAssociatedSpecsOnComplete || len(rec.AssociatedSpecs) == 0 {\n\t\t\treturn nil\n\t\t}\n\t\tfmt.Fprintf(out, \"\\nRunning %d associated spec(s) for %s...\\n\\n\", len(rec.AssociatedSpecs), id)\n\t\t_, failed, _ := runRecordSpecs(out, r, rec, nil)\n\t\tif failed {\n\t\t\treturn errors.New(\"one or more associated specs failed — commit blocked\")\n\t\t}\n\t\tfmt.Fprintf(out, \"All associated specs passed.\\n\\n\")\n\t\treturn nil\n\t}\n\trecs := make([]*record.Record, 0, len(ids))\n\tfor _, id := range ids {\n\t\trec, _, err := r.resolve(id)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\trecs = append(recs, rec)\n\t}\n\tif !r.Config.RunAssociatedSpecsOnComplete {\n\t\treturn nil\n\t}\n\tvar withSpecs []*record.Record\n\tfor _, rec := range recs {\n\t\tif len(rec.AssociatedSpecs) \u003e 0 {\n\t\t\twithSpecs = append(withSpecs, rec)\n\t\t}\n\t}\n\tplan := planSpecRuns(r, withSpecs)\n\tresults := runSharedSpecs(out, r, plan)\n\tvar failed []string\n\tfor _, rec := range withSpecs {\n\t\tfor _, key := range plan.Keys[rec.ID] {\n\t\t\tif !results[key] {\n\t\t\t\tfailed = append(failed, rec.ID)\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t}\n\tif len(failed) \u003e 0 {\n\t\treturn fmt.Errorf(\"associated specs failed for %s — commit blocked\", strings.Join(failed, \", \"))\n\t}\n\tfmt.Fprintf(out, \"All associated specs passed.\\n\\n\")\n\treturn nil\n}\n",
             "file": "cmd/provenance/run_specs_run.go",
             "name": "runRunSpecs"
           },
-          "kwargs_hash": "sha256:8cc52db1670ff3a47a2856c8ca9170b218b4df7dea540178b54d7367429fcd34",
-          "body": "sha256:9bb266239cc0082421d7ecdf6c42c9c3f960c01434719b4385357fa96c1ccb37"
+          "kwargs_hash": "sha256:cd137399cbd93dc326d5f22343253239804c5268faafc0f9ee7e605303de4b24",
+          "body": "sha256:864f3342a50f02e7ef3fb7dda9460679a1b457042512c6ed7bc1d347bdfe4d9f"
         }
       ]
     }
