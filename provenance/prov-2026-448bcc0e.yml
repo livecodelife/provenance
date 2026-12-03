@@ -2,8 +2,8 @@ id: prov-2026-448bcc0e
 title: sealRecord seals one record and commits it
 type: imprint
 status: open
-version: 5
-reason: 'Batch completion shares one commit (livecodelife/provenance#64): sealing is split into staging, committing and finishing'
+version: 6
+reason: sealRecord seals a single record; the single record test is its proof
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: The sealRecord function seals one open record as implemented at the current HEAD by staging the seal, committing it and reporting it.
@@ -24,7 +24,6 @@ constraints:
   - After a successful commit step it calls finishSeal, defined in complete_multi_run.go, which takes the output writer, the repo and the pendingSeal and returns nothing
   - On success it returns nil
   - cmd/provenance/complete_test.go is the spec for single-record sealing
-  - cmd/provenance/complete_multi_test.go is the spec for the batch cases
 affected_scope:
   - cmd/provenance/complete_multi_run.go
   - cmd/provenance/complete_multi_test.go
