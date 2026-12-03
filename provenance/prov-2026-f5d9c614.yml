@@ -1,9 +1,9 @@
 id: prov-2026-f5d9c614
 title: 'go: version constant'
 type: imprint
-status: implemented
-version: 8
-reason: Release 3.3.0, the version that completes several records with one spec run and adds the record size limit, index cache and build id
+status: open
+version: 9
+reason: 'Release 3.4.0: adds one-commit batch completion with a single deduplicated hook spec run'
 created_at: "2026-10-19"
 author: calebcowen@gmail.com
 intent: The Version constant in package version holds the program's release version as a bare semantic version string.
@@ -21,14 +21,14 @@ constraints:
   - The file adds no imports
   - The version package test decides whether the value is correct
   - The file declares no exported name other than Version
-  - The value of Version is the string 3.3.0
+  - The value of Version is the string 3.4.0
 affected_scope:
   - version/version.go
 forbidden_scope: []
 implements: prov-2026-c8efa14f
 implements_version: 7
 related: []
-sealed_at_sha: aa5d0c7e2d345e2ac6e2c526b59bbea7d2124c92
+sealed_at_sha: ""
 associated_specs:
   - path: version/version_test.go
     run_command: go test ./version/ -count=1
