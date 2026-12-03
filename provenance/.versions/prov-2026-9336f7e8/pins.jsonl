@@ -2,3 +2,4 @@
 {"at":"2026-12-02T00:34:17Z","parent":"prov-2026-22b77e30","from":2,"to":3,"reason":"the blueprint only gained constraints about when a blueprint is evaluated in the sealing loop; this record is unchanged and still correct","author":"calebcowen@gmail.com"}
 {"at":"2026-12-03T17:48:40Z","parent":"prov-2026-22b77e30","from":3,"to":6,"reason":"checked against the one-commit batch completion; its constraints still agree","author":"calebcowen@gmail.com"}
 {"at":"2026-12-03T18:16:58Z","parent":"prov-2026-22b77e30","from":6,"to":7,"reason":"checked against running each spec once per operation; its constraints still agree","author":"calebcowen@gmail.com"}
+{"at":"2026-12-03T18:21:59Z","parent":"prov-2026-22b77e30","from":7,"to":8,"reason":"checked against the current blueprint; its constraints still agree","author":"calebcowen@gmail.com"}
