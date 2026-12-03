@@ -2,8 +2,8 @@ id: prov-2026-448bcc0e
 title: sealRecord seals one record and commits it
 type: imprint
 status: open
-version: 8
-reason: one requirement per constraint, name parameters and defining files, name the batch spec
+version: 9
+reason: each spec runs once per complete operation, including its own commit hook
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: The sealRecord function seals one open record as implemented at the current HEAD by staging the seal, committing it and reporting it.
@@ -27,14 +27,19 @@ constraints:
   - On success it returns nil
   - cmd/provenance/complete_test.go is the spec for single-record sealing
   - cmd/provenance/complete_batch_commit_test.go is the spec
+  - announceVerifiedSpecs, defined in complete_multi_run.go, takes the repo, a list of pendingSeal values and a specResults and returns a function that takes no arguments and returns nothing
+  - After stageSeal succeeds and before commitSealedRecord, it calls announceVerifiedSpecs with the repo, a list holding only the staged pendingSeal and the spec-run specResults
+  - The function returned by announceVerifiedSpecs is deferred, so it runs when sealRecord returns
+  - cmd/provenance/complete_once_per_operation_test.go is the spec for running each spec once per operation
 affected_scope:
   - cmd/provenance/complete_multi_run.go
   - cmd/provenance/complete_multi_test.go
   - cmd/provenance/complete_test.go
   - cmd/provenance/complete_batch_commit_test.go
+  - cmd/provenance/complete_once_per_operation_test.go
 forbidden_scope: []
 implements: prov-2026-22b77e30
-implements_version: 6
+implements_version: 7
 related: []
 sealed_at_sha: ""
 associated_specs:
@@ -44,6 +49,8 @@ associated_specs:
     run_command: go test ./cmd/provenance/ -count=1
   - path: cmd/provenance/complete_batch_commit_test.go
     run_command: go test ./cmd/provenance -run BatchCommit
+  - path: cmd/provenance/complete_once_per_operation_test.go
+    run_command: go test ./cmd/provenance -run OncePerOperation
 associated_traces: []
 monitors: []
 tags:
