@@ -1,8 +1,8 @@
 id: prov-2026-41fb548c
 title: provenance complete command wiring
 status: open
-version: 22
-reason: the batch completion tests changed on disk
+version: 23
+reason: one requirement per constraint, name parameters and defining files, name the batch spec
 created_at: "2026-10-15"
 author: calebcowen@gmail.com
 intent: 'The wiring of the provenance complete command: a top-level command that is described (use and short description), registered on the root command in cmd/provenance/main.go by a root AddCommand call of newCompleteCmd() with no arguments, and run by calling runComplete.'
@@ -30,6 +30,7 @@ constraints:
   - 'The command has a string flag record with the usage text: Record to mark as implemented (positional ids work too)'
   - The flag record has no short form
   - 'The command''s short description is: Mark open records as implemented (seals each at HEAD; several ids or --with-children share one spec run and one commit)'
+  - cmd/provenance/complete_batch_commit_test.go is the spec
 affected_scope:
   - cmd/provenance/complete_cmd.go
   - cmd/provenance/complete_test.go
