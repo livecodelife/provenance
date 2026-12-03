@@ -2,8 +2,8 @@ id: prov-2026-448bcc0e
 title: sealRecord seals one record and commits it
 type: imprint
 status: open
-version: 10
-reason: the once-per-operation tests changed on disk
+version: 11
+reason: a rejected single-record commit leaves no evidence file staged
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: The sealRecord function seals one open record as implemented at the current HEAD by staging the seal, committing it and reporting it.
@@ -15,13 +15,16 @@ constraints:
   - The specPlan and pendingSeal types are defined in complete_multi_run.go
   - The specResults type is defined in run_specs_run.go
   - specResults is a map type passed by value
-  - The repo type and its unstage method, and the restoreFiles function, are defined in common_run.go
+  - The repo type, its Root field and unstage method, and the restoreFiles function, are defined in common_run.go
   - It first calls stageSeal, defined in complete_multi_run.go, which takes the output writer, the repo, the record id, the specPlan, the spec-run specResults, the overlap specResults and the force boolean, all passed through unchanged, and returns a pendingSeal and an error
   - An error from stageSeal is returned unchanged with nothing else done
   - 'pendingSeal has the fields used here: Rec, a record pointer; RecordPath, the record file path relative to the repo root; Evidence, a list of evidence file paths; Snapshot, a list of fileState values (a type defined in common_run.go); and Note, the rolled-back note string'
   - It then calls commitSealedRecord, defined in complete_multi_run.go, which takes the repo, the record, the record file path, the evidence file paths and the rolled-back note and returns an error, with the pendingSeal Rec, RecordPath, Evidence and Note
   - When commitSealedRecord returns an error, the snapshot is restored with restoreFiles, which takes the list of fileState values (a type defined in common_run.go) and returns nothing
-  - After restoring, the record file is unstaged with the repo unstage method, which takes relative paths as separate strings and returns nothing
+  - After restoring, the record file path is unstaged with the repo unstage method, which takes paths as separate strings and returns nothing
+  - After restoring, every evidence file of the pendingSeal is also unstaged with the repo unstage method
+  - Each evidence file is unstaged by its path relative to the repo Root field, falling back to the path as it is when it cannot be made relative
+  - The path/filepath package used here is imported by the declarations already in the file
   - An error from commitSealedRecord is returned unchanged
   - After a successful commit step it calls finishSeal, defined in complete_multi_run.go, which takes the output writer, the repo and the pendingSeal and returns nothing
   - On success it returns nil
