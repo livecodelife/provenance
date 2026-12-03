@@ -2,19 +2,19 @@ id: prov-2026-2b5ac47c
 title: seedVerifiedSpecs marks the specs already verified for this commit
 type: imprint
 status: open
-version: 2
-reason: the once-per-operation tests changed on disk
+version: 3
+reason: one requirement per constraint and no sentences about imports declared elsewhere
 created_at: "2026-12-03"
 author: calebcowen@gmail.com
 intent: The seedVerifiedSpecs function records as passed, in a spec result cache, the specs that were announced as verified for the commit being made.
 constraints:
   - The function lives in cmd/provenance/run_specs_run.go, package main
   - The function adds no imports of its own
-  - The os, strings and record packages are imported by the declarations already in the file
   - The function is named seedVerifiedSpecs and takes, in order, r (a pointer to the repo), specs (a list of associated specs, the AssociatedSpec type of the record package) and cache (a specResults)
   - The function returns nothing
   - The repo type and its git method are defined in common_run.go
-  - specResults, defined in run_specs_run.go, is a map from a key string to a boolean, passed by value, so entries set by the function are seen by the caller
+  - specResults, defined in run_specs_run.go, is a map from a key string to a boolean
+  - specResults is passed by value, so entries set by the function are seen by the caller
   - The announcement is the value of the environment variable PROVENANCE_VERIFIED_SPECS
   - An absent or empty variable leaves the cache unchanged
   - The value is split on commas into pieces
@@ -29,14 +29,15 @@ constraints:
   - A spec for which specRunKey reports skip is ignored
   - For each other spec whose key digest is among the verified digests, the cache entry for its key is set to true
   - The function never stores false in the cache
-  - The function prints nothing and runs no spec
+  - The function prints nothing
+  - The function runs no spec
   - cmd/provenance/complete_once_per_operation_test.go is the spec for running each spec once per operation
 affected_scope:
   - cmd/provenance/run_specs_run.go
   - cmd/provenance/complete_once_per_operation_test.go
 forbidden_scope: []
 implements: prov-2026-22b77e30
-implements_version: 7
+implements_version: 8
 related: []
 sealed_at_sha: ""
 associated_specs:
