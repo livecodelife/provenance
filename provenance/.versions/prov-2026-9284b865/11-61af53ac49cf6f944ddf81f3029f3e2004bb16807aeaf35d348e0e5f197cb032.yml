@@ -1,0 +1,46 @@
+id: prov-2026-9284b865
+version: 11
+content_hash: sha256:61af53ac49cf6f944ddf81f3029f3e2004bb16807aeaf35d348e0e5f197cb032
+parent_hash: sha256:a8854e5e7a06862c7e4249a7974991359fee96fd246e6267dc500129398f38eb
+reason: docs/DESIGN.md changed on disk
+author: calebcowen@gmail.com
+created_at: "2026-12-03T18:27:47Z"
+spec_hashes:
+  - sha256:b5b9d52397fc0e1990a41320f491070229ad03b8523b2b31dd7bc4184d09ecaf
+content:
+  id: prov-2026-9284b865
+  title: Migrate this repo to v2 and switch hooks to provenance
+  type: blueprint
+  created_at: "2026-10-15"
+  author: calebcowen@gmail.com
+  intent: |
+    The provenance repo manages itself with
+    the `provenance` CLI on the v2 model.
+
+    Run, in this order:
+    1. Build `provenance` from prov-cli's committed HEAD via git archive
+       (never inside its worktree), and note the commit.
+    2. Tag the pre-migration commit locally, `git tag pre-v2-migration` (no
+       push), as the explicit rollback point.
+       `provenance migrate --plan`, then `provenance migrate` on main: every
+       record becomes schema 2 with a v1 snapshot, .provenance/versions.jsonl
+       is written, the config moves to .provenance.yml (exclude_paths
+       rewritten), and .linespec.yml and the v1 hash manifest go.
+    3. `provenance hooks install`, replacing linespec's hooks (kept as .bak so
+       this is reversible).
+    4. One commit, tagged with this record, through the new hooks.
+    5. From then on, work goes through `provenance`; this record is completed
+       with `provenance complete`.
+  constraints:
+    - The migration lands as a single commit, made through the provenance hooks (no --no-verify).
+    - After it, the library lint (strict, with the manifest check) reports no errors on main, and go test ./... passes.
+    - linespec hooks are backed up, not deleted, so the switch can be undone.
+  affected_scope:
+    - provenance/**
+    - .provenance.yml
+    - .provenance/**
+    - .linespec.yml
+    - .linespec/**
+    - .gitignore
+  associated_specs:
+    - path: docs/DESIGN.md
