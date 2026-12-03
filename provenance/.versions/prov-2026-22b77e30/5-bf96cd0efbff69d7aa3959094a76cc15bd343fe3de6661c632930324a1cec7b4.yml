@@ -1,0 +1,69 @@
+id: prov-2026-22b77e30
+version: 5
+content_hash: sha256:bf96cd0efbff69d7aa3959094a76cc15bd343fe3de6661c632930324a1cec7b4
+parent_hash: sha256:853d5672612524a9f3ef790816dc9343e85d36d07db35358f55636fa490e2a14
+reason: the batch completion tests changed on disk
+author: calebcowen@gmail.com
+created_at: "2026-12-03T17:22:33Z"
+spec_hashes:
+  - sha256:28f8892566a0ff8d865bef91a04ca2409e980193b70ba17f4f1517440793f7c2
+  - sha256:e73e7c13d4ca3ebaf96c49cb44f975a8addc229e336d2e4156d19cc590bc9248
+content:
+  id: prov-2026-22b77e30
+  title: complete several records with one deduplicated spec run
+  type: blueprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: provenance complete accepts several records in one run, seals each, runs each distinct spec only once and commits all the sealed records together in one commit. A record whose specs failed, whose spec changed after it ran, or whose child was not sealed is left unsealed and reported, the others are still sealed, and the command exits with an error.
+  constraints:
+    - Completing several records in one run leaves each evidence file identical, except for its timestamp, to completing the same records one at a time
+    - A spec shared by several records is run once for the whole run
+    - Two specs are the same run only when their built command is the same
+    - Two specs are the same run only when the content of their spec file is the same
+    - A record that depends on a failing spec is not sealed
+    - The message for a record that depends on a failing spec names the failing spec path
+    - A record that does not depend on a failing spec is still sealed
+    - A record is not sealed when a spec file it depends on has different content when the record is sealed than when the spec was run
+    - With a blueprint given for children, the unimplemented non-deprecated records that implement it are completed before the blueprint
+    - With a blueprint given for children, the blueprint is completed last
+    - With a blueprint given for children, the blueprint is not sealed when any of its children was not sealed
+    - With a blueprint given for children, a blueprint that fails its own pre-check is reported unsealed
+    - With a blueprint given for children, the children are still completed when the blueprint fails its own pre-check
+    - Duplicate ids among the targets are completed once
+    - A duplicated id is completed at the position of its first appearance
+    - The command exits with an error when any target record is left unsealed
+    - With --force no spec is run for any target
+    - With --force no evidence is recorded for any target
+    - With a single target the output is that of completing that record alone
+    - With a single target the returned error is that of completing that record alone
+    - With a single target the rollbacks are those of completing that record alone
+    - A record whose seal fails leaves its own files unchanged
+    - cmd/provenance/complete_multi_test.go is the spec
+    - With a blueprint given for children, a child whose specs fail leaves the blueprint unsealed
+    - With a blueprint given for children, the blueprint is evaluated when its turn comes, after its children were sealed or failed
+    - Completing several records in one run leaves each record file identical to completing the same records one at a time in the same order, apart from the sealed_at_sha value
+    - Every record sealed in a run with several targets has as its sealed_at_sha the HEAD that existed before the run made its commit
+    - With auto-commit on status change enabled, a run with several targets makes exactly one commit that holds every sealed record file and every evidence file recorded for them
+    - With auto-commit on status change disabled, completion makes no commit
+    - 'When that one commit holds exactly one record its subject is: Complete provenance record, a space and the record tag, such as [<id>@2]'
+    - 'When that one commit holds several records its subject is: Complete provenance records followed by each record tag in sealing order, separated by single spaces'
+    - A record that fails its pre-check, its specs or any other step before the commit is left out of the commit
+    - A record that fails before the commit does not keep the other records from being committed
+    - When that one commit is rejected, none of its records is sealed
+    - When that one commit is rejected, each of its record files is restored to its content from before the run
+    - When that one commit is rejected, the evidence files recorded for its records are removed
+    - When that one commit is rejected, none of its paths is left staged
+    - When that one commit is rejected, the printed message names every record that was in it
+    - The commit check accepts the one commit that completes several records and tags each of them, including when a record file in it lies outside the scope of another record it tags
+    - cmd/provenance/complete_batch_commit_test.go is the spec for the shared commit
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_multi_test.go
+    - cmd/provenance/complete_test.go
+    - cmd/provenance/complete_pending_test.go
+    - cmd/provenance/complete_batch_commit_test.go
+  associated_specs:
+    - path: cmd/provenance/complete_multi_test.go
+    - path: cmd/provenance/complete_batch_commit_test.go
+  tags:
+    - cli

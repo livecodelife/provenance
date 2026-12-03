@@ -81,6 +81,8 @@ func isSealed(t *testing.T, root, id string) bool {
 	return load(t, root, id).Status == record.StatusImplemented
 }
 
+var sealedAt = regexp.MustCompile(`commit#[A-Z]`)
+
 var evidenceAt = regexp.MustCompile(`"at": "[^"]*"`)
 
 // sealState captures everything completion leaves behind, normalised so two
@@ -152,7 +154,19 @@ func TestCompleteMultiMatchesOneAtATime(t *testing.T) {
 	if n := runCount(t, batCounter); n != 1 {
 		t.Fatalf("the batch ran the shared spec %d times, want 1:\n%s", n, out)
 	}
-	diffStates(t, sealState(t, seqRoot, ids), sealState(t, batRoot, ids))
+	// The batch seals every record at one HEAD and commits once, so compare
+	// everything but the commit log and the sealing position.
+	seq, bat := sealState(t, seqRoot, ids), sealState(t, batRoot, ids)
+	if n := strings.Count(bat["log"], "Complete provenance record"); n != 1 {
+		t.Fatalf("the batch made %d seal commits, want 1:\n%s", n, bat["log"])
+	}
+	for _, state := range []map[string]string{seq, bat} {
+		delete(state, "log")
+		for k, v := range state {
+			state[k] = sealedAt.ReplaceAllString(v, "commit#X")
+		}
+	}
+	diffStates(t, seq, bat)
 }
 
 func TestCompleteMultiFailingSpecSealsTheRest(t *testing.T) {
@@ -219,10 +233,10 @@ func TestCompleteMultiWithChildren(t *testing.T) {
 	if n := runCount(t, counter); n != 1 {
 		t.Fatalf("shared spec ran %d times, want 1", n)
 	}
-	log := gitIn(t, root, "log", "--reverse", "--format=%s")
-	i1, i2, ib := strings.Index(log, "Complete provenance record ["+c1), strings.Index(log, "Complete provenance record ["+c2), strings.Index(log, "Complete provenance record ["+bp)
-	if i1 < 0 || !(i1 < i2 && i2 < ib) {
-		t.Fatalf("children must be sealed in id order, then the blueprint:\n%s", log)
+	log := gitIn(t, root, "log", "--format=%s", "-1")
+	want := "Complete provenance records [" + c1 + "@1] [" + c2 + "@1] [" + bp + "@1]"
+	if log != want {
+		t.Fatalf("children must be sealed in id order, then the blueprint, in one commit:\n%s", log)
 	}
 }
 
@@ -256,7 +270,7 @@ func TestCompleteMultiDuplicateIdsSealOnce(t *testing.T) {
 	if !isSealed(t, root, a) || !isSealed(t, root, b) {
 		t.Fatalf("records not sealed:\n%s", out)
 	}
-	if n := strings.Count(gitIn(t, root, "log", "--format=%s"), "Complete provenance record ["+a); n != 1 {
+	if n := strings.Count(gitIn(t, root, "log", "--format=%s"), "["+a+"@1]"); n != 1 {
 		t.Fatalf("%s sealed in %d commits, want 1", a, n)
 	}
 	if n := runCount(t, counter); n != 1 {
