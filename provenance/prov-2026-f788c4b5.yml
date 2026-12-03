@@ -20,7 +20,7 @@ affected_scope:
   - cmd/provenance/complete_once_per_operation_test.go
 forbidden_scope: []
 implements: prov-2026-22b77e30
-implements_version: 8
+implements_version: 9
 related: []
 sealed_at_sha: ""
 associated_specs:
