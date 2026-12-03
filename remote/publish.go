@@ -206,7 +206,7 @@ func statusRank(s string) int {
 }
 
 // /sedum:setFunction
-// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-e3891a7a","gen":"sha256:43abb8fdca9036673209190cb8c66c55a5c90709e8e8405537312aeb5cfc1b81","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"remote/publish.go","name":"ApplyPublish"},"kwargs":"sha256:fe8057369a5390d98370487615774264457c76d4a826b740bfa6d6f7fff4b27d","body":"sha256:47312b53d7c5ca7c3395cd3c82539ccdf694a8323d90f28e614f99d3058bae2e"}
+// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-e3891a7a","gen":"sha256:48a8c246af73c430d3265dd63204f9be03e288cda7d57dea4bc8fe43185d41a9","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"remote/publish.go","name":"ApplyPublish"},"kwargs":"sha256:fe88f5ee8869c0e31e2c8475c5e50794e2ba4e342d54f64d4034c0eeb0734ec8","body":"sha256:3cde958adb2aff80e6c221d57b73db263c78b5311ff90eee6809a7dc668cda05"}
 func ApplyPublish(ctx context.Context, p *PublishPlan, c *Client, project string, commitOf func(id string, version int) string, progress func(id string, version int)) error {
 	for _, item := range p.Items {
 		head := item.HeadCID
@@ -226,25 +226,37 @@ func ApplyPublish(ctx context.Context, p *PublishPlan, c *Client, project string
 			}
 			req := VersionRequest(snap, expected, status, commit, project)
 			req.Source = item.Source
-			h, _, err := c.PutVersion(ctx, item.ID, req)
+			var got *Head
+			err := c.paced(ctx, func() error {
+				var perr error
+				got, _, perr = c.PutVersion(ctx, item.ID, req)
+				return perr
+			})
 			if err != nil {
 				return fmt.Errorf("%s version %d: %w", item.ID, snap.Version, err)
 			}
-			head = h.CID
+			head = got.CID
 			if progress != nil {
 				progress(item.ID, snap.Version)
 			}
 		}
 		if item.HeadStatus != "" || item.SetProject != "" || item.SetSource != nil {
-			if _, err := c.PutHead(ctx, item.ID, PutHeadRequest{
-				ExpectedHeadCid: head,
-				Version:         item.HeadVersion,
-				Status:          item.HeadStatus,
-				Source:          item.Source,
-				Project:         project,
-			}); err != nil {
+			var hh *Head
+			err := c.paced(ctx, func() error {
+				var perr error
+				hh, perr = c.PutHead(ctx, item.ID, PutHeadRequest{
+					ExpectedHeadCid: head,
+					Version:         item.HeadVersion,
+					Status:          item.HeadStatus,
+					Source:          item.Source,
+					Project:         project,
+				})
+				return perr
+			})
+			if err != nil {
 				return fmt.Errorf("%s head: %w", item.ID, err)
 			}
+			_ = hh
 			if progress != nil {
 				progress(item.ID, 0)
 			}
