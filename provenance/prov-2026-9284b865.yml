@@ -1,8 +1,8 @@
 id: prov-2026-9284b865
 title: Migrate this repo to v2 and switch hooks to provenance
 status: open
-version: 9
-reason: docs/DESIGN.md describes the single batch commit in the description of complete
+version: 10
+reason: docs/DESIGN.md states that a batch differs from one-at-a-time completion in sealed_at_sha
 created_at: "2026-10-15"
 author: calebcowen@gmail.com
 intent: |
