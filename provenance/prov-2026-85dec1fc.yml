@@ -2,8 +2,8 @@ id: prov-2026-85dec1fc
 title: runCompleteBatch completes the resolved records in order
 type: imprint
 status: open
-version: 8
-reason: state that a pendingSeal record id comes from its Rec field
+version: 9
+reason: each spec runs once per complete operation, including its own commit hook
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: 'The runCompleteBatch function completes the given records: it resolves and checks the targets, runs the shared specs once, seals the targets in order, commits several sealed records in one commit and reports the outcome.'
@@ -24,7 +24,8 @@ constraints:
   - For that single target a failed check returns the check's error unchanged
   - For that single target the error of sealRecord is returned unchanged
   - For that single target no summary is printed
-  - For that single target sealRecord receives an empty specPlan and two empty specResults
+  - For that single target sealRecord receives an empty specPlan
+  - For that single target one new, empty specResults is passed to sealRecord as both its spec-run results and its overlap results
   - The specResults type is defined in run_specs_run.go
   - sealRecord takes an output writer, the repo, a record id string, a specPlan, a specResults for spec runs, a specResults for the overlap check and a force boolean
   - sealRecord returns an error that is nil when the record was sealed
@@ -63,7 +64,7 @@ constraints:
   - stageSeal, defined in complete_multi_run.go, takes the output writer, the repo, a record id string, a specPlan, a specResults for spec runs, a specResults for the overlap check and a force boolean and returns a pendingSeal and an error
   - The pendingSeal type, defined in complete_multi_run.go, is a struct whose field Rec is a pointer to the sealed record, with its id in the ID field
   - The specResults returned by runSharedSpecs is passed to every stageSeal call as its spec-run results
-  - A new, empty specResults is passed to each stageSeal call as its overlap results
+  - The specResults returned by runSharedSpecs is also passed to every stageSeal call as its overlap results, the same map and not a copy or a new one
   - A target for which stageSeal returned a nil error has its pendingSeal appended to a list of pendingSeal values in sealing order
   - A target for which stageSeal returned an error is added to the unsealed list with that error
   - After a stageSeal error the staging loop continues with the next target
@@ -86,13 +87,19 @@ constraints:
   - The record id of a pendingSeal is the ID field of its Rec field
   - The id of each unsealed entry added for a pending record is the ID field of that pendingSeal Rec field
   - The id appended to the sealed list for a pending record is the ID field of that pendingSeal Rec field
+  - The shared specResults is available after the staging loop, and is empty when no target passed its check
+  - announceVerifiedSpecs, defined in complete_multi_run.go, takes the repo, a list of pendingSeal values and the specResults and returns a function that takes no arguments and returns nothing
+  - After the staging loop and before commitSealBatch, announceVerifiedSpecs is called with the repo, the list of pendingSeal values and the shared specResults
+  - The function returned by announceVerifiedSpecs is called after commitSealBatch returns, whether or not it returned an error
+  - cmd/provenance/complete_once_per_operation_test.go is the spec for running each spec once per operation
 affected_scope:
   - cmd/provenance/complete_multi_run.go
   - cmd/provenance/complete_multi_test.go
   - cmd/provenance/complete_batch_commit_test.go
+  - cmd/provenance/complete_once_per_operation_test.go
 forbidden_scope: []
 implements: prov-2026-22b77e30
-implements_version: 6
+implements_version: 7
 related: []
 sealed_at_sha: ""
 associated_specs:
@@ -100,6 +107,8 @@ associated_specs:
     run_command: go test ./cmd/provenance/ -count=1
   - path: cmd/provenance/complete_batch_commit_test.go
     run_command: go test ./cmd/provenance -run BatchCommit
+  - path: cmd/provenance/complete_once_per_operation_test.go
+    run_command: go test ./cmd/provenance -run OncePerOperation
 associated_traces: []
 monitors: []
 tags:
