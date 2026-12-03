@@ -1,0 +1,38 @@
+id: prov-2026-5f67c78e
+version: 2
+content_hash: sha256:1564a7dbe60eae007e864f040b6062478188c30daf1aca2865552a3e893c68e5
+parent_hash: sha256:e334d91afb2bdfb21ad6d68e0582876a61fdcde18add2ddb1022f7673f2007bf
+reason: each import of run_specs_run.go is stated by the unit that declares it
+author: calebcowen@gmail.com
+created_at: "2026-12-03T17:25:26Z"
+spec_hashes:
+  - sha256:16b8198d89b5e68ca307c67f4a343bc1436f382a898a235b1705834d8ab9c73e
+content:
+  id: prov-2026-5f67c78e
+  title: runShell runs a command line in a directory
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The runShell function runs one command line through the shell in a directory with the sanitized environment.
+  constraints:
+    - The function lives in cmd/provenance/run_specs_run.go, package main
+    - The function declares the import os/exec (as a value) and no other import
+    - The io package used here is imported by the declarations already in the file
+    - The function runShell takes an output writer, a directory string and a command string
+    - The function returns an error
+    - The command is run with sh -c using the Command function of the os/exec package
+    - The command runs in the given directory
+    - The command's environment is the list returned by specEnv, defined in run_specs_run.go, which takes no arguments and returns a list of strings
+    - Standard output goes to the output writer
+    - Standard error goes to the output writer
+    - The function returns the error of the run unchanged
+    - cmd/provenance/run_specs_test.go is the spec
+  affected_scope:
+    - cmd/provenance/run_specs_run.go
+    - cmd/provenance/run_specs_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/run_specs_test.go
+  tags:
+    - cli
