@@ -1,0 +1,60 @@
+id: prov-2026-448bcc0e
+version: 12
+content_hash: sha256:ea5031a961e55130f3cc346ea6fd2d2e2df926da6e61ce9a5e5d9b682ee23653
+parent_hash: sha256:ea1ea39116783095f038796304e632cc07b6431e31fff4edc5ce782fcabb8c84
+reason: one requirement per constraint and no sentences about imports declared elsewhere
+author: calebcowen@gmail.com
+created_at: "2026-12-03T18:21:55Z"
+spec_hashes:
+  - sha256:28f8892566a0ff8d865bef91a04ca2409e980193b70ba17f4f1517440793f7c2
+  - sha256:5033605788782cdfcb6265ae9e9a9ca9482270e13b5c8e496ad1063ae3e81fde
+  - sha256:e14adfe7967f9ed40cc5eb33a961d39c5f8baa993d1f29847d96e61398af19e2
+  - sha256:19b62f45492699feed488af62ce8b438c5bac4948bac454ec896360d00b7d42e
+content:
+  id: prov-2026-448bcc0e
+  title: sealRecord seals one record and commits it
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The sealRecord function seals one open record as implemented at the current HEAD by staging the seal, committing it and reporting it.
+  constraints:
+    - The function lives in cmd/provenance/complete_multi_run.go, package main
+    - The function adds no imports of its own
+    - The function sealRecord takes, in order, out (an output writer), r (a pointer to the repo), id (a record id string), plan (a specPlan), specRes (a specResults for spec runs), overlapRes (a specResults for the overlap check) and force (a boolean)
+    - The function returns an error, nil when the record was sealed
+    - The specPlan and pendingSeal types are defined in complete_multi_run.go
+    - The specResults type is defined in run_specs_run.go
+    - specResults is a map type passed by value
+    - The repo type, its Root field and unstage method, and the restoreFiles function, are defined in common_run.go
+    - It first calls stageSeal, defined in complete_multi_run.go, which takes the output writer, the repo, the record id, the specPlan, the spec-run specResults, the overlap specResults and the force boolean, all passed through unchanged, and returns a pendingSeal and an error
+    - An error from stageSeal is returned unchanged with nothing else done
+    - 'pendingSeal has the fields used here: Rec, a record pointer; RecordPath, the record file path relative to the repo root; Evidence, a list of evidence file paths; Snapshot, a list of fileState values (a type defined in common_run.go); and Note, the rolled-back note string'
+    - It then calls commitSealedRecord, defined in complete_multi_run.go, which takes the repo, the record, the record file path, the evidence file paths and the rolled-back note and returns an error, with the pendingSeal Rec, RecordPath, Evidence and Note
+    - When commitSealedRecord returns an error, the snapshot is restored with restoreFiles, which takes the list of fileState values (a type defined in common_run.go) and returns nothing
+    - After restoring, the record file path is unstaged with the repo unstage method, which takes paths as separate strings and returns nothing
+    - After restoring, every evidence file of the pendingSeal is also unstaged with the repo unstage method
+    - Each evidence file is unstaged by its path relative to the repo Root field, falling back to the path as it is when it cannot be made relative
+    - An error from commitSealedRecord is returned unchanged
+    - After a successful commit step it calls finishSeal, defined in complete_multi_run.go, which takes the output writer, the repo and the pendingSeal and returns nothing
+    - On success it returns nil
+    - cmd/provenance/complete_test.go is the spec for single-record sealing
+    - cmd/provenance/complete_batch_commit_test.go is the spec
+    - announceVerifiedSpecs, defined in complete_multi_run.go, takes the repo, a list of pendingSeal values and a specResults and returns a function that takes no arguments and returns nothing
+    - After stageSeal succeeds and before commitSealedRecord, it calls announceVerifiedSpecs with the repo, a list holding only the staged pendingSeal and the spec-run specResults
+    - The function returned by announceVerifiedSpecs is deferred, so it runs when sealRecord returns
+    - cmd/provenance/complete_once_per_operation_test.go is the spec for running each spec once per operation
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_multi_test.go
+    - cmd/provenance/complete_test.go
+    - cmd/provenance/complete_batch_commit_test.go
+    - cmd/provenance/complete_once_per_operation_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 7
+  associated_specs:
+    - path: cmd/provenance/complete_multi_test.go
+    - path: cmd/provenance/complete_test.go
+    - path: cmd/provenance/complete_batch_commit_test.go
+    - path: cmd/provenance/complete_once_per_operation_test.go
+  tags:
+    - cli
