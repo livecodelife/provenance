@@ -2,8 +2,8 @@ id: prov-2026-98eb1bef
 title: announceVerifiedSpecs tells the commit hook which specs passed
 type: imprint
 status: open
-version: 1
-reason: ""
+version: 2
+reason: the once-per-operation tests changed on disk
 created_at: "2026-12-03"
 author: calebcowen@gmail.com
 intent: The announceVerifiedSpecs function publishes in the process environment which specs passed for the commit that is about to be made, and returns the function that withdraws the announcement.
