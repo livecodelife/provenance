@@ -1,0 +1,47 @@
+id: prov-2026-95659062
+version: 4
+content_hash: sha256:f675d0400fd3546b114a8154ed870efcfb82b411a5f152d47da452875f4c759f
+parent_hash: sha256:d65cc57bfcdf05a47f64e0ffc6c64342e6c640424236063b8fcc3bdac3aef613
+reason: the batch completion tests changed on disk
+author: calebcowen@gmail.com
+created_at: "2026-12-03T17:22:41Z"
+spec_hashes:
+  - sha256:28f8892566a0ff8d865bef91a04ca2409e980193b70ba17f4f1517440793f7c2
+content:
+  id: prov-2026-95659062
+  title: planSpecRuns builds the deduplicated spec plan
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The planSpecRuns function collects the associated specs of several records into one specPlan in which each distinct spec run (built command plus spec file content) appears once.
+  constraints:
+    - The function lives in cmd/provenance/complete_multi_run.go, package main
+    - The function adds no imports of its own
+    - The function planSpecRuns takes the repo and a list of records
+    - The function returns a specPlan, a type defined in complete_multi_run.go
+    - The repo type is defined in common_run.go
+    - The record and associated spec types come from the record package
+    - The key of a spec comes from specRunKey, defined in run_specs_run.go, which takes the repo and one associated spec and returns a key string and a skip boolean
+    - The function walks the records in the given order
+    - The function walks each record's associated specs in order
+    - A spec for which specRunKey reports skip is left out of the plan's Specs
+    - A spec for which specRunKey reports skip is left out of the plan's Keys
+    - A spec whose key was already seen, for the same or an earlier record, is not added to the plan's Specs again
+    - Each distinct spec is added to the plan's Specs in the order first seen
+    - Two specs with the same path but different run commands are different runs and both stay in the plan's Specs
+    - Each record gets an entry in the plan's Keys, in the order of its specs
+    - A record with no runnable specs gets an entry with an empty list
+    - The function runs no spec
+    - The function writes nothing
+    - cmd/provenance/complete_multi_test.go is the spec (shared spec run once)
+    - The plan's Keys map is keyed by the canonical record id of each record
+    - The list of records is a list of pointers to records (the slice element type is a pointer to the record type of the record package)
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_multi_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 3
+  associated_specs:
+    - path: cmd/provenance/complete_multi_test.go
+  tags:
+    - cli
