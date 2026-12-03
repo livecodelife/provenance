@@ -2,8 +2,8 @@ id: prov-2026-22b77e30
 title: complete several records with one deduplicated spec run
 type: blueprint
 status: open
-version: 5
-reason: the batch completion tests changed on disk
+version: 6
+reason: one requirement per constraint, name parameters and defining files, name the batch spec
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: provenance complete accepts several records in one run, seals each, runs each distinct spec only once and commits all the sealed records together in one commit. A record whose specs failed, whose spec changed after it ran, or whose child was not sealed is left unsealed and reported, the others are still sealed, and the command exits with an error.
@@ -35,7 +35,9 @@ constraints:
   - With a blueprint given for children, the blueprint is evaluated when its turn comes, after its children were sealed or failed
   - Completing several records in one run leaves each record file identical to completing the same records one at a time in the same order, apart from the sealed_at_sha value
   - Every record sealed in a run with several targets has as its sealed_at_sha the HEAD that existed before the run made its commit
-  - With auto-commit on status change enabled, a run with several targets makes exactly one commit that holds every sealed record file and every evidence file recorded for them
+  - With auto-commit on status change enabled, a run with several targets that seals at least one record makes exactly one commit
+  - That one commit holds every sealed record file
+  - That one commit holds every evidence file recorded for the sealed records
   - With auto-commit on status change disabled, completion makes no commit
   - 'When that one commit holds exactly one record its subject is: Complete provenance record, a space and the record tag, such as [<id>@2]'
   - 'When that one commit holds several records its subject is: Complete provenance records followed by each record tag in sealing order, separated by single spaces'
