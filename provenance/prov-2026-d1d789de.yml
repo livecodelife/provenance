@@ -1,8 +1,8 @@
 id: prov-2026-d1d789de
 title: provenance hooks command
 status: open
-version: 16
-reason: a test covers the pre-commit hook fallback for a provenance without --records
+version: 17
+reason: the once-per-operation tests changed on disk
 created_at: "2026-10-15"
 author: calebcowen@gmail.com
 intent: |-
