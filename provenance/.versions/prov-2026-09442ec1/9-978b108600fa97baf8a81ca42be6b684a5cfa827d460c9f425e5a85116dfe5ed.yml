@@ -1,0 +1,76 @@
+id: prov-2026-09442ec1
+version: 9
+content_hash: sha256:978b108600fa97baf8a81ca42be6b684a5cfa827d460c9f425e5a85116dfe5ed
+parent_hash: sha256:56ee32286ba0e8749ec4ffa9b79b45971511287e6220dff7f927409887f2209f
+reason: the records values are split on commas by the run function
+author: calebcowen@gmail.com
+created_at: "2026-12-03T17:40:11Z"
+spec_hashes:
+  - sha256:16b8198d89b5e68ca307c67f4a343bc1436f382a898a235b1705834d8ab9c73e
+  - sha256:e73e7c13d4ca3ebaf96c49cb44f975a8addc229e336d2e4156d19cc590bc9248
+content:
+  id: prov-2026-09442ec1
+  title: runRunSpecs runs the specs of the record named by the flag
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The runRunSpecs function runs the associated specs of the record named by the record flag, or once each of the specs of the records named by the records flag, and fails when any spec fails.
+  constraints:
+    - The function lives in cmd/provenance/run_specs_run.go, package main
+    - The function runRunSpecs takes an output writer, the command and the positional args
+    - The function runRunSpecs returns an error
+    - The repo is opened with openRepo, defined in common_run.go, which takes the command and returns the repo and an error
+    - An error from openRepo is returned unchanged
+    - The record is resolved with the repo's resolve method, defined in common_run.go, which takes an id and returns a record, a document and an error
+    - An error from resolve is returned unchanged
+    - run-specs prints nothing and runs no spec when RunAssociatedSpecsOnComplete, a boolean of the repo's configuration defined in common_run.go, is false
+    - run-specs prints nothing and runs no spec when the record has no associated specs
+    - In those cases the function returns nil
+    - 'Otherwise it prints a blank line, then: Running <n> associated spec(s) for <id>..., then a blank line'
+    - The specs are run with runRecordSpecs, defined in run_specs_run.go, with a nil cache
+    - runRecordSpecs takes an output writer, the repo, a record and a cache and returns a ran boolean, a failed boolean and a list of specOutcome values
+    - 'When any spec failed the function returns an error with the message: one or more associated specs failed — commit blocked'
+    - 'Otherwise it prints: All associated specs passed., followed by a blank line'
+    - Otherwise it returns nil
+    - cmd/provenance/run_specs_test.go is the spec
+    - specResults is a map type, and is passed and received by value everywhere, never as a pointer
+    - The function declares the imports errors, fmt, io, strings and github.com/spf13/cobra (as a value), each as its own import, and declares no other import
+    - The values of the command flag named records are a string array, read with the GetStringArray method of the command flags
+    - Every value of the records flag is split on commas into record ids
+    - Empty pieces from splitting a records value are ignored
+    - The records list is the record ids of all records values concatenated in the order given
+    - The record id is the string value of the record flag
+    - 'When the records list is empty and the record flag is empty the function returns an error with the message: required flag(s) "record" not set'
+    - When the records list is empty the function handles only the record named by the record flag
+    - When the records list is empty the function does not call planSpecRuns
+    - When the records list is empty the function does not call runSharedSpecs
+    - When the records list is not empty the record flag is ignored
+    - With a non-empty records list every id is resolved with the repo resolve method in the given order
+    - An error from resolving a listed id is returned unchanged
+    - Every listed id is resolved before any spec runs
+    - With a non-empty records list the function returns nil, printing nothing and running nothing, when RunAssociatedSpecsOnComplete is false
+    - With a non-empty records list only the resolved records that have at least one associated spec, in the given order, are planned, as a list of record pointers
+    - The plan is built with planSpecRuns, defined in complete_multi_run.go, which takes the repo and a list of record pointers and returns a specPlan
+    - The specPlan type, defined in complete_multi_run.go, is a struct whose Keys field is a map from record id string to a list of key strings
+    - The specs are run with runSharedSpecs, defined in complete_multi_run.go, which takes the output writer, the repo and the specPlan and returns a specResults
+    - specResults is a map from a key string to a boolean that is true when that spec run passed
+    - With a non-empty records list a record has failed when any of its keys in the plan has a false result
+    - 'When any record of the list has failed the function returns an error with the message: associated specs failed for <ids> — commit blocked'
+    - In that message <ids> is the canonical ids of the failed records in the given order, joined by a comma and a space
+    - 'With a non-empty records list and no failed record the function prints: All associated specs passed., followed by a blank line'
+    - With a non-empty records list and no failed record the function returns nil
+    - cmd/provenance/complete_batch_commit_test.go is the spec for the records list
+    - The record named by the record flag is resolved only when the records list is empty
+    - runRecordSpecs is called only when the records list is empty
+    - The heading line that names a single record id is printed only when the records list is empty
+  affected_scope:
+    - cmd/provenance/run_specs_run.go
+    - cmd/provenance/run_specs_test.go
+    - cmd/provenance/complete_batch_commit_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/run_specs_test.go
+    - path: cmd/provenance/complete_batch_commit_test.go
+  tags:
+    - cli

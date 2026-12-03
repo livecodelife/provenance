@@ -2,8 +2,8 @@ id: prov-2026-09442ec1
 title: runRunSpecs runs the specs of the record named by the flag
 type: imprint
 status: open
-version: 8
-reason: drop a sentence about imports this function does not declare
+version: 9
+reason: the records values are split on commas by the run function
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: The runRunSpecs function runs the associated specs of the record named by the record flag, or once each of the specs of the records named by the records flag, and fails when any spec fails.
@@ -27,7 +27,10 @@ constraints:
   - cmd/provenance/run_specs_test.go is the spec
   - specResults is a map type, and is passed and received by value everywhere, never as a pointer
   - The function declares the imports errors, fmt, io, strings and github.com/spf13/cobra (as a value), each as its own import, and declares no other import
-  - The list of record ids is the string slice value of the command flag named records, read with the GetStringSlice method of the command flags
+  - The values of the command flag named records are a string array, read with the GetStringArray method of the command flags
+  - Every value of the records flag is split on commas into record ids
+  - Empty pieces from splitting a records value are ignored
+  - The records list is the record ids of all records values concatenated in the order given
   - The record id is the string value of the record flag
   - 'When the records list is empty and the record flag is empty the function returns an error with the message: required flag(s) "record" not set'
   - When the records list is empty the function handles only the record named by the record flag
