@@ -10,7 +10,7 @@
   "records": [
     {
       "record_id": "prov-2026-c31c9c59",
-      "gen": "sha256:a4cd45c2fef6f90ab9b28851e3be6e6813c8bdfd009d66d1b79332232b36efce",
+      "gen": "sha256:77516c2a84c0b51e5e4ae6549c9b73d3bed83d3648ef34bbe62458b8dedfcbc0",
       "created_at": "2026-10-15",
       "files": [
         {
@@ -61,6 +61,16 @@
                 "type": "string",
                 "usage": "Record whose associated specs to run"
               }
+            },
+            {
+              "action": "addFlag",
+              "kwargs": {
+                "bin": "provenance",
+                "command": "run-specs",
+                "flag": "records",
+                "type": "strings",
+                "usage": "Records whose associated specs to run once, shared specs deduplicated (used by the pre-commit hook)"
+              }
             }
           ]
         }
@@ -103,6 +113,27 @@
           },
           "kwargs_hash": "sha256:9f0205b49a86abddfa8958fa2a9d9578a21febf449909a343362263b5fddea95",
           "body": "sha256:c4cd2965036bd46308614515d0f96371b7e4fd75574ba02714415f8cb24e09e1"
+        },
+        {
+          "path": "cmd/provenance/run_specs_cmd.go",
+          "action": "addFlag",
+          "variant": "strings",
+          "tier": "owned",
+          "pkg": "sha256:d873fc5f71035cf617eb56ca6ca05ce36f39842f4f774d2fb6b6816cf95ccc9b",
+          "id": {
+            "bin": "provenance",
+            "command": "run-specs",
+            "flag": "records"
+          },
+          "kwargs": {
+            "bin": "provenance",
+            "command": "run-specs",
+            "flag": "records",
+            "type": "strings",
+            "usage": "Records whose associated specs to run once, shared specs deduplicated (used by the pre-commit hook)"
+          },
+          "kwargs_hash": "sha256:4b22ede230a33102dddfcd2b1b81a919c0f794a3c7bf85db435ba81c39116739",
+          "body": "sha256:d16765465d424e2ed6e84f873dc1a5f099ca0309debd7c32cf43499e498ae301"
         },
         {
           "path": "cmd/provenance/run_specs_cmd.go",
