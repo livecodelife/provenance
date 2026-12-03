@@ -10,6 +10,13 @@ import (
 // OncePerOperation specs: within one complete (and the commit it makes) a spec
 // runs at most once; a hand-made commit still runs specs.
 
+// setupCommit commits fixture changes (including the config) past the hooks.
+func setupCommit(t *testing.T, root, msg string) {
+	t.Helper()
+	gitIn(t, root, "add", "-A")
+	gitIn(t, root, "commit", "-q", "--no-verify", "-m", msg)
+}
+
 // onceRepo opens an overlap record (spec over.sh) and two records sharing
 // spec.sh, seals the first so it governs a.go as a sealed record, then commits
 // a change to a.go tagged with the two others so their completion touches it.
@@ -22,22 +29,13 @@ func onceRepo(t *testing.T, configure func(string) string) (root, cfg, counter s
 		{id: c, spec: "spec.sh", body: "echo own >> \"$SPEC_COUNTER\"\n", cmd: "sh run.sh"},
 	})
 	writeFile(t, cfg, strings.Replace(readFile(t, cfg), "overlap_specs_on_complete: \"off\"", "overlap_specs_on_complete: \"block\"", 1))
-	gitIn(t, root, "add", "-A")
-	if out, err := commitThroughHooks(t, root, "Overlap on ["+sealed+"@1]"); err != nil {
-		t.Fatalf("%v\n%s", err, out)
-	}
+	setupCommit(t, root, "Overlap on ["+sealed+"@1]")
 	mustRun(t, "-c", cfg, "complete", sealed)
 	writeFile(t, filepath.Join(root, "a.go"), "package a // changed\n")
-	gitIn(t, root, "add", "a.go")
-	if out, err := commitThroughHooks(t, root, "Change a ["+b+"@1] ["+c+"@1]"); err != nil {
-		t.Fatalf("%v\n%s", err, out)
-	}
+	setupCommit(t, root, "Change a ["+b+"@1] ["+c+"@1]")
 	if configure != nil {
 		writeFile(t, cfg, configure(readFile(t, cfg)))
-		gitIn(t, root, "add", "-A")
-		if out, err := commitThroughHooks(t, root, "Configure ["+b+"@1]"); err != nil {
-			t.Fatalf("%v\n%s", err, out)
-		}
+		setupCommit(t, root, "Configure ["+b+"@1]")
 	}
 	os.Remove(counter)
 	return root, cfg, counter
@@ -81,10 +79,7 @@ func TestOncePerOperationOwnSpecIsNotRerunAsOverlap(t *testing.T) {
 	mustRun(t, "-c", cfg, "complete", sealed)
 	writeFile(t, cfg, strings.Replace(readFile(t, cfg), "overlap_specs_on_complete: \"off\"", "overlap_specs_on_complete: \"block\"", 1))
 	writeFile(t, filepath.Join(root, "a.go"), "package a // changed\n")
-	gitIn(t, root, "add", "-A")
-	if out, err := commitThroughHooks(t, root, "Change a ["+b+"@1]"); err != nil {
-		t.Fatalf("%v\n%s", err, out)
-	}
+	setupCommit(t, root, "Change a ["+b+"@1]")
 	os.Remove(counter)
 	out := mustRun(t, "-c", cfg, "complete", b)
 	if n := runCount(t, counter); n != 1 {
