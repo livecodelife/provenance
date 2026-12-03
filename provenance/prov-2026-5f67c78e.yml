@@ -2,15 +2,14 @@ id: prov-2026-5f67c78e
 title: runShell runs a command line in a directory
 type: imprint
 status: open
-version: 2
-reason: each import of run_specs_run.go is stated by the unit that declares it
+version: 3
+reason: drop a sentence about imports this function does not declare
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: The runShell function runs one command line through the shell in a directory with the sanitized environment.
 constraints:
   - The function lives in cmd/provenance/run_specs_run.go, package main
   - The function declares the import os/exec (as a value) and no other import
-  - The io package used here is imported by the declarations already in the file
   - The function runShell takes an output writer, a directory string and a command string
   - The function returns an error
   - The command is run with sh -c using the Command function of the os/exec package
