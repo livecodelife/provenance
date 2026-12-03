@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-98eb1bef",
+      "gen": "sha256:ab05ce293cd7694f37eb9be27a06cd3fba28e6d8becbb5934ec64a4a86877511",
+      "created_at": "2026-12-03",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_multi_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func announceVerifiedSpecs(r *repo, pending []pendingSeal, results specResults) func() {\n\tnoop := func() {}\n\tif !r.Config.CommitOnStatusChange || len(pending) == 0 {\n\t\treturn noop\n\t}\n\tanyPassed := false\n\tfor _, ok := range results {\n\t\tif ok {\n\t\t\tanyPassed = true\n\t\t\tbreak\n\t\t}\n\t}\n\tif !anyPassed {\n\t\treturn noop\n\t}\n\tvar paths []string\n\tfor _, p := range pending {\n\t\tpaths = append(paths, p.RecordPath)\n\t\tfor _, e := range p.Evidence {\n\t\t\trel, err := filepath.Rel(r.Root, e)\n\t\t\tif err != nil {\n\t\t\t\trel = e\n\t\t\t}\n\t\t\tpaths = append(paths, rel)\n\t\t}\n\t}\n\tif _, err := r.git(append([]string{\"add\", \"--\"}, paths...)...); err != nil {\n\t\treturn noop\n\t}\n\thead, err := r.git(\"rev-parse\", \"HEAD\")\n\tif err != nil {\n\t\treturn noop\n\t}\n\ttree, err := r.git(\"write-tree\")\n\tif err != nil {\n\t\treturn noop\n\t}\n\tvar digests []string\n\tfor key, ok := range results {\n\t\tif ok {\n\t\t\tdigests = append(digests, specKeyDigest(key))\n\t\t}\n\t}\n\tsort.Strings(digests)\n\tvalue := strings.Join(append([]string{head, tree}, digests...), \",\")\n\tconst name = \"PROVENANCE_VERIFIED_SPECS\"\n\tprev, had := os.LookupEnv(name)\n\tos.Setenv(name, value)\n\tr.env = nil\n\treturn func() {\n\t\tif had {\n\t\t\tos.Setenv(name, prev)\n\t\t} else {\n\t\t\tos.Unsetenv(name)\n\t\t}\n\t\tr.env = nil\n\t}\n}",
+                "file": "cmd/provenance/complete_multi_run.go",
+                "name": "announceVerifiedSpecs"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "announceVerifiedSpecs"
+          },
+          "kwargs": {
+            "code": "func announceVerifiedSpecs(r *repo, pending []pendingSeal, results specResults) func() {\n\tnoop := func() {}\n\tif !r.Config.CommitOnStatusChange || len(pending) == 0 {\n\t\treturn noop\n\t}\n\tanyPassed := false\n\tfor _, ok := range results {\n\t\tif ok {\n\t\t\tanyPassed = true\n\t\t\tbreak\n\t\t}\n\t}\n\tif !anyPassed {\n\t\treturn noop\n\t}\n\tvar paths []string\n\tfor _, p := range pending {\n\t\tpaths = append(paths, p.RecordPath)\n\t\tfor _, e := range p.Evidence {\n\t\t\trel, err := filepath.Rel(r.Root, e)\n\t\t\tif err != nil {\n\t\t\t\trel = e\n\t\t\t}\n\t\t\tpaths = append(paths, rel)\n\t\t}\n\t}\n\tif _, err := r.git(append([]string{\"add\", \"--\"}, paths...)...); err != nil {\n\t\treturn noop\n\t}\n\thead, err := r.git(\"rev-parse\", \"HEAD\")\n\tif err != nil {\n\t\treturn noop\n\t}\n\ttree, err := r.git(\"write-tree\")\n\tif err != nil {\n\t\treturn noop\n\t}\n\tvar digests []string\n\tfor key, ok := range results {\n\t\tif ok {\n\t\t\tdigests = append(digests, specKeyDigest(key))\n\t\t}\n\t}\n\tsort.Strings(digests)\n\tvalue := strings.Join(append([]string{head, tree}, digests...), \",\")\n\tconst name = \"PROVENANCE_VERIFIED_SPECS\"\n\tprev, had := os.LookupEnv(name)\n\tos.Setenv(name, value)\n\tr.env = nil\n\treturn func() {\n\t\tif had {\n\t\t\tos.Setenv(name, prev)\n\t\t} else {\n\t\t\tos.Unsetenv(name)\n\t\t}\n\t\tr.env = nil\n\t}\n}",
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "announceVerifiedSpecs"
+          },
+          "kwargs_hash": "sha256:305698accae7c83e3966b471b55a428a470f0cff53097f133e92b9c857c2bd47",
+          "body": "sha256:2adcd85336d59fd4f5e297c039bd8e9f776fa2e9d8b4ba4f49f54409738d1a7d"
+        }
+      ]
+    }
+  ]
+}

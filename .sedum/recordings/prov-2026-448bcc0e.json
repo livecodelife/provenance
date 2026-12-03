@@ -10,7 +10,7 @@
   "records": [
     {
       "record_id": "prov-2026-448bcc0e",
-      "gen": "sha256:e9f71cacbf8de6446ae62b75de4c084a2753416aa79ee518013a61c8d9c88653",
+      "gen": "sha256:81d6b38993d73e22bce543ffa1e31583f6bcdcd2ed0b41bed440674ea887dffc",
       "created_at": "2026-12-01",
       "files": [
         {
@@ -30,7 +30,7 @@
             {
               "action": "setFunction",
               "kwargs": {
-                "code": "func sealRecord(out io.Writer, r *repo, id string, plan specPlan, specRes specResults, overlapRes specResults, force bool) error {\n\tpending, err := stageSeal(out, r, id, plan, specRes, overlapRes, force)\n\tif err != nil {\n\t\treturn err\n\t}\n\tif err := commitSealedRecord(r, pending.Rec, pending.RecordPath, pending.Evidence, pending.Note); err != nil {\n\t\trestoreFiles(pending.Snapshot)\n\t\tr.unstage(pending.RecordPath)\n\t\treturn err\n\t}\n\tfinishSeal(out, r, pending)\n\treturn nil\n}",
+                "code": "func sealRecord(out io.Writer, r *repo, id string, plan specPlan, specRes specResults, overlapRes specResults, force bool) error {\n\tpending, err := stageSeal(out, r, id, plan, specRes, overlapRes, force)\n\tif err != nil {\n\t\treturn err\n\t}\n\tdefer announceVerifiedSpecs(r, []pendingSeal{pending}, specRes)()\n\tif err := commitSealedRecord(r, pending.Rec, pending.RecordPath, pending.Evidence, pending.Note); err != nil {\n\t\trestoreFiles(pending.Snapshot)\n\t\tr.unstage(pending.RecordPath)\n\t\tfor _, ev := range pending.Evidence {\n\t\t\trel, relErr := filepath.Rel(r.Root, ev)\n\t\t\tif relErr != nil {\n\t\t\t\trel = ev\n\t\t\t}\n\t\t\tr.unstage(rel)\n\t\t}\n\t\treturn err\n\t}\n\tfinishSeal(out, r, pending)\n\treturn nil\n}",
                 "file": "cmd/provenance/complete_multi_run.go",
                 "name": "sealRecord"
               }
@@ -50,12 +50,12 @@
             "name": "sealRecord"
           },
           "kwargs": {
-            "code": "func sealRecord(out io.Writer, r *repo, id string, plan specPlan, specRes specResults, overlapRes specResults, force bool) error {\n\tpending, err := stageSeal(out, r, id, plan, specRes, overlapRes, force)\n\tif err != nil {\n\t\treturn err\n\t}\n\tif err := commitSealedRecord(r, pending.Rec, pending.RecordPath, pending.Evidence, pending.Note); err != nil {\n\t\trestoreFiles(pending.Snapshot)\n\t\tr.unstage(pending.RecordPath)\n\t\treturn err\n\t}\n\tfinishSeal(out, r, pending)\n\treturn nil\n}",
+            "code": "func sealRecord(out io.Writer, r *repo, id string, plan specPlan, specRes specResults, overlapRes specResults, force bool) error {\n\tpending, err := stageSeal(out, r, id, plan, specRes, overlapRes, force)\n\tif err != nil {\n\t\treturn err\n\t}\n\tdefer announceVerifiedSpecs(r, []pendingSeal{pending}, specRes)()\n\tif err := commitSealedRecord(r, pending.Rec, pending.RecordPath, pending.Evidence, pending.Note); err != nil {\n\t\trestoreFiles(pending.Snapshot)\n\t\tr.unstage(pending.RecordPath)\n\t\tfor _, ev := range pending.Evidence {\n\t\t\trel, relErr := filepath.Rel(r.Root, ev)\n\t\t\tif relErr != nil {\n\t\t\t\trel = ev\n\t\t\t}\n\t\t\tr.unstage(rel)\n\t\t}\n\t\treturn err\n\t}\n\tfinishSeal(out, r, pending)\n\treturn nil\n}",
             "file": "cmd/provenance/complete_multi_run.go",
             "name": "sealRecord"
           },
-          "kwargs_hash": "sha256:207561c0736b588f339f8a495e6d84575caa6d61ea6706e6466d28c012174ebe",
-          "body": "sha256:40f339ad7ea8d722f00dc769b52a420babfba8272fecabf9c8b7cc26edfbbc9d"
+          "kwargs_hash": "sha256:51ec55327645db7da1edb2a6f4e44e88afcefeff2082fd5a46b63eeadaa8042e",
+          "body": "sha256:5168c3b7f2babf4c42dc525f8997aa26fb6761e77f7ec1d5abe1edc3fffe695f"
         }
       ]
     }
