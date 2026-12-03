@@ -2,8 +2,8 @@ id: prov-2026-85dec1fc
 title: runCompleteBatch completes the resolved records in order
 type: imprint
 status: open
-version: 7
-reason: one requirement per constraint, name parameters and defining files, name the batch spec
+version: 8
+reason: state that a pendingSeal record id comes from its Rec field
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: 'The runCompleteBatch function completes the given records: it resolves and checks the targets, runs the shared specs once, seals the targets in order, commits several sealed records in one commit and reports the outcome.'
@@ -82,6 +82,10 @@ constraints:
   - A record that failed its pre-check, failed to stage or was skipped is never in the list given to commitSealBatch
   - A skipped blueprint or a record that failed its pre-check is never saved
   - cmd/provenance/complete_batch_commit_test.go is the spec
+  - The pendingSeal type, defined in complete_multi_run.go, has exactly the fields Rec, RecordPath, Evidence, Outcomes, All, Snapshot and Note, and has no id field of its own
+  - The record id of a pendingSeal is the ID field of its Rec field
+  - The id of each unsealed entry added for a pending record is the ID field of that pendingSeal Rec field
+  - The id appended to the sealed list for a pending record is the ID field of that pendingSeal Rec field
 affected_scope:
   - cmd/provenance/complete_multi_run.go
   - cmd/provenance/complete_multi_test.go
