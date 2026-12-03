@@ -1,8 +1,8 @@
 id: prov-2026-d1d789de
 title: provenance hooks command
 status: open
-version: 15
-reason: The commit-msg hook text opens every case arm with a parenthesis, as the hook constraint requires
+version: 16
+reason: a test covers the pre-commit hook fallback for a provenance without --records
 created_at: "2026-10-15"
 author: calebcowen@gmail.com
 intent: |-
@@ -219,6 +219,7 @@ constraints:
   - When the provenance the pre-commit hook uses has the run-specs --records flag, the hook calls run-specs --records once per config group with the group record ids joined by commas
   - When the provenance the pre-commit hook uses lacks the --records flag, the hook calls run-specs --record once for each of those records
   - A failing run-specs call in the pre-commit hook blocks the commit
+  - cmd/provenance/hooks_old_binary_test.go is the spec for the pre-commit hook fallback with a provenance that lacks run-specs --records
 affected_scope:
   - cmd/provenance/main.go
   - cmd/provenance/hooks_cmd.go
@@ -229,6 +230,7 @@ affected_scope:
   - cmd/provenance/hooks_roots_test.go
   - cmd/provenance/hooks_commit_hint_test.go
   - cmd/provenance/complete_batch_commit_test.go
+  - cmd/provenance/hooks_old_binary_test.go
 forbidden_scope: []
 type: imprint
 implements: prov-2026-409e803e
@@ -244,6 +246,8 @@ associated_specs:
     run_command: go test ./cmd/provenance -run TestHooksInstallTellsToCommit
   - path: cmd/provenance/complete_batch_commit_test.go
     run_command: go test ./cmd/provenance -run BatchCommit
+  - path: cmd/provenance/hooks_old_binary_test.go
+    run_command: go test ./cmd/provenance -run HooksOldBinary
 associated_traces: []
 monitors: []
 tags:
