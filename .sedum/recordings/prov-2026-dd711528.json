@@ -1,0 +1,99 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-dd711528",
+      "gen": "sha256:6c8f77270fd76afc1534af1e57f4a20ec55c7b0baf3abe4605e98bb7966dbf6a",
+      "created_at": "2026-12-03",
+      "files": [
+        {
+          "path": "remote/ratelimit.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "ratelimit",
+            "pkg": "remote"
+          }
+        },
+        {
+          "path": "remote/ratelimit_test.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "ratelimit_test",
+            "pkg": "remote"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "remote/ratelimit.go",
+                "path": "fmt"
+              }
+            },
+            {
+              "action": "setMethod",
+              "kwargs": {
+                "code": "func (e *RateLimitedError) Error() string {\n\treturn fmt.Sprintf(\"PDS rate limit still in effect after waiting %s: %s\", e.Waited, e.Err)\n}",
+                "file": "remote/ratelimit.go",
+                "name": "Error",
+                "receiver": "RateLimitedError"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "remote/ratelimit.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "remote/ratelimit.go",
+            "path": "fmt"
+          },
+          "kwargs": {
+            "file": "remote/ratelimit.go",
+            "path": "fmt"
+          },
+          "kwargs_hash": "sha256:5ec7fa1bad28822aa1fb05356b8eb3d3dede955a363cc44ba3aa70f9fc12ac2d",
+          "body": "sha256:bcbac51883cbf8064e9196b371cb880cee429866652447ad557533d817857609"
+        },
+        {
+          "path": "remote/ratelimit.go",
+          "action": "setMethod",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:8ea07fc52bbc260836983438ef08ad02746b86a1028c8b1a51b60eeb7b83cc2b",
+          "id": {
+            "file": "remote/ratelimit.go",
+            "name": "Error",
+            "receiver": "RateLimitedError"
+          },
+          "kwargs": {
+            "code": "func (e *RateLimitedError) Error() string {\n\treturn fmt.Sprintf(\"PDS rate limit still in effect after waiting %s: %s\", e.Waited, e.Err)\n}",
+            "file": "remote/ratelimit.go",
+            "name": "Error",
+            "receiver": "RateLimitedError"
+          },
+          "kwargs_hash": "sha256:57a75cb457e8785e151f1a856d693df3ae8902f28b05890d3c9d3e3d172a2891",
+          "body": "sha256:6875705321416179fb3594741b1d227923a1b5af7c17c19ac0f11d57a67a198f"
+        }
+      ]
+    }
+  ]
+}

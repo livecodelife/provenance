@@ -25,28 +25,32 @@ import "time"
 import "github.com/livecodelife/provenance/record"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-7987372d","gen":"sha256:419562ebad626cdaadfaf3572533bcc8bc8bc798e5fa1a1d4ec4e3fb890ee139","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"remote/client.go","path":"bytes"},"kwargs":"sha256:b952863956f5fa65a78f4c57efa28159a48021fb466d4e5f601e0c5b1c52d901","body":"sha256:468731f6dd513df0a66690d4649dc9e7244c96de227d8e6ead98cc5e9747c57a"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-7987372d","gen":"sha256:63873ce1eaa0bec0db51122097577b794074e0ddcc96fb246829086cb5a6be41","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"remote/client.go","path":"bytes"},"kwargs":"sha256:b952863956f5fa65a78f4c57efa28159a48021fb466d4e5f601e0c5b1c52d901","body":"sha256:468731f6dd513df0a66690d4649dc9e7244c96de227d8e6ead98cc5e9747c57a"}
 import "bytes"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-7987372d","gen":"sha256:419562ebad626cdaadfaf3572533bcc8bc8bc798e5fa1a1d4ec4e3fb890ee139","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"remote/client.go","path":"encoding/json"},"kwargs":"sha256:2c006b96f11512340ff3de4609f6cdb17b80c87562c61ad04b7eac743519152f","body":"sha256:872d7c3e9dee608e79a7f8ef57930d24b5e30f2a57d891a52549179ace45946a"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-7987372d","gen":"sha256:63873ce1eaa0bec0db51122097577b794074e0ddcc96fb246829086cb5a6be41","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"remote/client.go","path":"encoding/json"},"kwargs":"sha256:2c006b96f11512340ff3de4609f6cdb17b80c87562c61ad04b7eac743519152f","body":"sha256:872d7c3e9dee608e79a7f8ef57930d24b5e30f2a57d891a52549179ace45946a"}
 import "encoding/json"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-7987372d","gen":"sha256:419562ebad626cdaadfaf3572533bcc8bc8bc798e5fa1a1d4ec4e3fb890ee139","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"remote/client.go","path":"io"},"kwargs":"sha256:8c358e33a984002db8309f68fffa93ddcafcc6f6a863444b0efd0757762cb6af","body":"sha256:ef8e8abf4ef5ee40a19dc85b49bf09c5df1fe32abfe834e0ab4c2175baf80ddf"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-7987372d","gen":"sha256:63873ce1eaa0bec0db51122097577b794074e0ddcc96fb246829086cb5a6be41","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"remote/client.go","path":"io"},"kwargs":"sha256:8c358e33a984002db8309f68fffa93ddcafcc6f6a863444b0efd0757762cb6af","body":"sha256:ef8e8abf4ef5ee40a19dc85b49bf09c5df1fe32abfe834e0ab4c2175baf80ddf"}
 import "io"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-7987372d","gen":"sha256:419562ebad626cdaadfaf3572533bcc8bc8bc798e5fa1a1d4ec4e3fb890ee139","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"remote/client.go","path":"strings"},"kwargs":"sha256:7d34f3b76cd8cf8edd692098cb226d4427e01049061900e84c866f2583baabe9","body":"sha256:a9af3c0bc4bf9342df9d7e89a324523fdba7941a9ca4190270e68ff3c4a25ea6"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-7987372d","gen":"sha256:63873ce1eaa0bec0db51122097577b794074e0ddcc96fb246829086cb5a6be41","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"remote/client.go","path":"strings"},"kwargs":"sha256:7d34f3b76cd8cf8edd692098cb226d4427e01049061900e84c866f2583baabe9","body":"sha256:a9af3c0bc4bf9342df9d7e89a324523fdba7941a9ca4190270e68ff3c4a25ea6"}
 import "strings"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-7987372d","gen":"sha256:419562ebad626cdaadfaf3572533bcc8bc8bc798e5fa1a1d4ec4e3fb890ee139","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"remote/client.go","path":"fmt"},"kwargs":"sha256:0db79150270ff3177dae884e7cd5f6998513406ecd86627db3a4e49af634f7dc","body":"sha256:bcbac51883cbf8064e9196b371cb880cee429866652447ad557533d817857609"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-7987372d","gen":"sha256:63873ce1eaa0bec0db51122097577b794074e0ddcc96fb246829086cb5a6be41","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"remote/client.go","path":"fmt"},"kwargs":"sha256:0db79150270ff3177dae884e7cd5f6998513406ecd86627db3a4e49af634f7dc","body":"sha256:bcbac51883cbf8064e9196b371cb880cee429866652447ad557533d817857609"}
 import "fmt"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-7987372d","gen":"sha256:419562ebad626cdaadfaf3572533bcc8bc8bc798e5fa1a1d4ec4e3fb890ee139","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"remote/client.go","path":"github.com/livecodelife/provenance/auth"},"kwargs":"sha256:f48d1b41e82c763514e9044b45e22f7c99e3296e25aa52cc7c4fc844a12c0cd2","body":"sha256:57cbe62cd356e3c713dcc35195098163d64975ccdb05ef9a2317cf089e95c547"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-7987372d","gen":"sha256:63873ce1eaa0bec0db51122097577b794074e0ddcc96fb246829086cb5a6be41","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"remote/client.go","path":"github.com/livecodelife/provenance/auth"},"kwargs":"sha256:f48d1b41e82c763514e9044b45e22f7c99e3296e25aa52cc7c4fc844a12c0cd2","body":"sha256:57cbe62cd356e3c713dcc35195098163d64975ccdb05ef9a2317cf089e95c547"}
 import "github.com/livecodelife/provenance/auth"
+
+// /sedum:addImport
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-7987372d","gen":"sha256:63873ce1eaa0bec0db51122097577b794074e0ddcc96fb246829086cb5a6be41","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"remote/client.go","path":"strconv"},"kwargs":"sha256:22614384db99a2257f304efb6f2b8f3d36ec868a23794a2953d21304b184bf9a","body":"sha256:f33f981c64a42d78a5daa7ff3fca15b10045080cccd282fef544b59eaf7f6dc8"}
+import "strconv"
 
 // /sedum:addImport
 
@@ -121,11 +125,14 @@ type PutVersionRequest struct {
 }
 
 // /sedum:setType
-// sedum:setType {"v":2,"tier":"owned","record":"prov-2026-63180fe6","gen":"sha256:ddbbbb739d8c2b6c7f3011db9958dc7da4465ada2eb7c69f0dd519d5033ba4f5","pkg":"sha256:ebb283283a745fdc09f0294b6e79bd879a830829cb964550ec6b4432fee5bb72","id":{"file":"remote/client.go","name":"Client"},"kwargs":"sha256:086039f6fd77c9825347e97099547c86b728f7c30f87eb2c8823fd56b6c91979","body":"sha256:182b5b553d7934d606acba03940bd45d6100a5e02682ba4cfd6d7c785eaa529c"}
+// sedum:setType {"v":2,"tier":"owned","record":"prov-2026-63180fe6","gen":"sha256:b853131c13d88e92b2abef40b8d3611f28d96179b2049404d79ab4dc2c7787a6","pkg":"sha256:ebb283283a745fdc09f0294b6e79bd879a830829cb964550ec6b4432fee5bb72","id":{"file":"remote/client.go","name":"Client"},"kwargs":"sha256:2d4ce7769daa9c56d95ef0eab53f8a16f55b272a2ca12e7d4971735904404ee9","body":"sha256:96b98b348e831fb36c0e9900a694b7b644c1957a11782817344cf8439b15e0d8"}
 type Client struct {
-	Base string
-	HTTP *http.Client
-	Auth func(ctx context.Context, fn func(bearer string) error) error
+	Base   string
+	HTTP   *http.Client
+	Auth   func(ctx context.Context, fn func(bearer string) error) error
+	Pacing Pacing
+	last   time.Time
+	waited time.Duration
 }
 
 // /sedum:setType
@@ -152,7 +159,7 @@ func requestID(id string) string {
 }
 
 // /sedum:setFunction
-// sedum:setMethod {"v":2,"tier":"owned","record":"prov-2026-7987372d","gen":"sha256:419562ebad626cdaadfaf3572533bcc8bc8bc798e5fa1a1d4ec4e3fb890ee139","pkg":"sha256:8ea07fc52bbc260836983438ef08ad02746b86a1028c8b1a51b60eeb7b83cc2b","id":{"file":"remote/client.go","name":"once","receiver":"Client"},"kwargs":"sha256:0df715f24db3699218496ae75b5fce87f944cfb6b5643c7d8485cf21a4152da2","body":"sha256:a5f2429cc2c211844b48804926acc48fa87ad31327938c8c27a969cd58f669b4"}
+// sedum:setMethod {"v":2,"tier":"owned","record":"prov-2026-7987372d","gen":"sha256:63873ce1eaa0bec0db51122097577b794074e0ddcc96fb246829086cb5a6be41","pkg":"sha256:8ea07fc52bbc260836983438ef08ad02746b86a1028c8b1a51b60eeb7b83cc2b","id":{"file":"remote/client.go","name":"once","receiver":"Client"},"kwargs":"sha256:6846843005d1fdbda53f38032e2fc8fd129ef5b52fe1291dd952ece7db4ef64a","body":"sha256:ad462e3b101107bebf33c08660eea86388daa9ac1f30e57f3809538647ea8eba"}
 func (c *Client) once(ctx context.Context, method, path, bearer string, in, out any) error {
 	var body io.Reader
 	if in != nil {
@@ -204,7 +211,8 @@ func (c *Client) once(ctx context.Context, method, path, bearer string, in, out 
 			Message   string `json:"message"`
 			RequestID string `json:"requestId"`
 			Details   struct {
-				Head *Head `json:"head"`
+				Head       *Head   `json:"head"`
+				RetryAfter float64 `json:"retry_after"`
 			} `json:"details"`
 		} `json:"error"`
 	}
@@ -220,11 +228,25 @@ func (c *Client) once(ctx context.Context, method, path, bearer string, in, out 
 	if code == "" {
 		code = fmt.Sprintf("http_%d", resp.StatusCode)
 	}
+	secs := 0
+	if n, err := strconv.Atoi(strings.TrimSpace(resp.Header.Get("Retry-After"))); err == nil && n >= 0 {
+		secs = n
+	} else if f := payload.Error.Details.RetryAfter; f > 0 {
+		if f > 3600 {
+			secs = 3600
+		} else {
+			secs = int(f)
+		}
+	}
+	if secs > 3600 {
+		secs = 3600
+	}
 	apiErr := APIError{
-		Status:    resp.StatusCode,
-		Code:      code,
-		Message:   payload.Error.Message,
-		RequestID: rid,
+		Status:     resp.StatusCode,
+		Code:       code,
+		Message:    payload.Error.Message,
+		RequestID:  rid,
+		RetryAfter: time.Duration(secs) * time.Second,
 	}
 	if resp.StatusCode == http.StatusConflict {
 		return &ConflictError{APIError: apiErr, Head: payload.Error.Details.Head}
@@ -340,12 +362,13 @@ func (c *Client) GetRecord(ctx context.Context, id string) (*Head, error) {
 }
 
 // /sedum:setMethod
-// sedum:setType {"v":2,"tier":"owned","record":"prov-2026-f52bba41","gen":"sha256:5e230d9e7a8ecd83f527683677fbd6e37dd43f575674655b5082f77d1b27868f","pkg":"sha256:ebb283283a745fdc09f0294b6e79bd879a830829cb964550ec6b4432fee5bb72","id":{"file":"remote/client.go","name":"APIError"},"kwargs":"sha256:2732d8ea0abeebbefff7efd3f8af310552b2d529b34ae977770d9cbfa243eae9","body":"sha256:5359414213311c7b4fdb3988fdb3f025f13527aa5aa0057c48e026a6cfb3cabb"}
+// sedum:setType {"v":2,"tier":"owned","record":"prov-2026-f52bba41","gen":"sha256:e07c47b5679114aa608a1b20ed81ab99f2b0e00c25e9a03972ca02e8ef70216b","pkg":"sha256:ebb283283a745fdc09f0294b6e79bd879a830829cb964550ec6b4432fee5bb72","id":{"file":"remote/client.go","name":"APIError"},"kwargs":"sha256:0980bd7325f7aeda2553c27921d16c16f8d191e827a7714a63844b80a782aeeb","body":"sha256:c72b1f0fe05315d49fa6d1548fc6792c324443b254d20a9b9dac237c00fc41f7"}
 type APIError struct {
-	Status    int
-	Code      string
-	Message   string
-	RequestID string
+	Status     int
+	Code       string
+	Message    string
+	RequestID  string
+	RetryAfter time.Duration
 }
 
 // /sedum:setType

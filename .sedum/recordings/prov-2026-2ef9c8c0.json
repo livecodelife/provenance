@@ -1,0 +1,72 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-2ef9c8c0",
+      "gen": "sha256:9a11d014372b115d852203902d5b4f79b24743b0f6daf3be74e6b624a96b2e7a",
+      "created_at": "2026-12-03",
+      "files": [
+        {
+          "path": "remote/ratelimit.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "ratelimit",
+            "pkg": "remote"
+          }
+        },
+        {
+          "path": "remote/ratelimit_test.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "ratelimit_test",
+            "pkg": "remote"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func sleepFor(ctx context.Context, p Pacing, d time.Duration) error {\n\tif d \u003c= 0 {\n\t\treturn nil\n\t}\n\tif p.Sleep != nil {\n\t\treturn p.Sleep(ctx, d)\n\t}\n\ttimer := time.NewTimer(d)\n\tdefer timer.Stop()\n\tselect {\n\tcase \u003c-timer.C:\n\t\treturn nil\n\tcase \u003c-ctx.Done():\n\t\treturn ctx.Err()\n\t}\n}",
+                "file": "remote/ratelimit.go",
+                "name": "sleepFor"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "remote/ratelimit.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "remote/ratelimit.go",
+            "name": "sleepFor"
+          },
+          "kwargs": {
+            "code": "func sleepFor(ctx context.Context, p Pacing, d time.Duration) error {\n\tif d \u003c= 0 {\n\t\treturn nil\n\t}\n\tif p.Sleep != nil {\n\t\treturn p.Sleep(ctx, d)\n\t}\n\ttimer := time.NewTimer(d)\n\tdefer timer.Stop()\n\tselect {\n\tcase \u003c-timer.C:\n\t\treturn nil\n\tcase \u003c-ctx.Done():\n\t\treturn ctx.Err()\n\t}\n}",
+            "file": "remote/ratelimit.go",
+            "name": "sleepFor"
+          },
+          "kwargs_hash": "sha256:c7f02f5525549c145a0574b7f3054f7731ec58a11686bab2096624d2107df3fe",
+          "body": "sha256:59b626018698e643bc1a7747d3bfbd2e03171d49d143c8666b52f80d5b614c53"
+        }
+      ]
+    }
+  ]
+}

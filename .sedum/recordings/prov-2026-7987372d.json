@@ -1,5 +1,5 @@
 {
-  "sedum_version": "0.11.0",
+  "sedum_version": "0.14.0",
   "packages": {
     "go": {
       "extensions": [
@@ -10,7 +10,7 @@
   "records": [
     {
       "record_id": "prov-2026-7987372d",
-      "gen": "sha256:419562ebad626cdaadfaf3572533bcc8bc8bc798e5fa1a1d4ec4e3fb890ee139",
+      "gen": "sha256:63873ce1eaa0bec0db51122097577b794074e0ddcc96fb246829086cb5a6be41",
       "created_at": "2026-10-22",
       "files": [
         {
@@ -19,6 +19,15 @@
           "template": "{pkg}/{name}.go",
           "captures": {
             "name": "client",
+            "pkg": "remote"
+          }
+        },
+        {
+          "path": "remote/client_retryafter_test.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "client_retryafter_test",
             "pkg": "remote"
           }
         }
@@ -52,6 +61,13 @@
               "action": "addImport",
               "kwargs": {
                 "file": "remote/client.go",
+                "path": "strconv"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "remote/client.go",
                 "path": "strings"
               }
             },
@@ -72,7 +88,7 @@
             {
               "action": "setMethod",
               "kwargs": {
-                "code": "func (c *Client) once(ctx context.Context, method, path, bearer string, in, out any) error {\n\tvar body io.Reader\n\tif in != nil {\n\t\tdata, err := json.Marshal(in)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tbody = bytes.NewReader(data)\n\t}\n\ttarget := strings.TrimRight(c.Base, \"/\") + path\n\treq, err := http.NewRequestWithContext(ctx, method, target, body)\n\tif err != nil {\n\t\treturn fmt.Errorf(\"%s %s: bad request\", method, path)\n\t}\n\treq.Header.Set(\"Accept\", \"application/json\")\n\treq.Header.Set(\"Authorization\", \"Bearer \"+bearer)\n\tif in != nil {\n\t\treq.Header.Set(\"Content-Type\", \"application/json\")\n\t}\n\tresp, err := c.httpClient().Do(req)\n\tif err != nil {\n\t\tif ctx.Err() != nil {\n\t\t\treturn ctx.Err()\n\t\t}\n\t\tcause := err\n\t\tvar uerr *url.Error\n\t\tif errors.As(err, \u0026uerr) {\n\t\t\tcause = uerr.Err\n\t\t}\n\t\treturn fmt.Errorf(\"%s %s: %w\", method, path, cause)\n\t}\n\tdefer resp.Body.Close()\n\traw, _ := io.ReadAll(io.LimitReader(resp.Body, 8388608))\n\tif resp.StatusCode/100 == 2 {\n\t\tif out == nil {\n\t\t\treturn nil\n\t\t}\n\t\tif err := json.Unmarshal(raw, out); err != nil {\n\t\t\treturn fmt.Errorf(\"%s %s: unreadable response\", method, path)\n\t\t}\n\t\treturn nil\n\t}\n\tif resp.StatusCode == http.StatusUnauthorized {\n\t\treturn auth.ErrUnauthorized\n\t}\n\ttype errorBody struct {\n\t\tError struct {\n\t\t\tCode      string `json:\"code\"`\n\t\t\tMessage   string `json:\"message\"`\n\t\t\tRequestID string `json:\"requestId\"`\n\t\t\tDetails   struct {\n\t\t\t\tHead *Head `json:\"head\"`\n\t\t\t} `json:\"details\"`\n\t\t} `json:\"error\"`\n\t}\n\tvar payload errorBody\n\tif err := json.Unmarshal(raw, \u0026payload); err != nil {\n\t\tpayload = errorBody{}\n\t}\n\trid := requestID(resp.Header.Get(\"X-Request-Id\"))\n\tif rid == \"\" {\n\t\trid = requestID(payload.Error.RequestID)\n\t}\n\tcode := payload.Error.Code\n\tif code == \"\" {\n\t\tcode = fmt.Sprintf(\"http_%d\", resp.StatusCode)\n\t}\n\tapiErr := APIError{\n\t\tStatus:    resp.StatusCode,\n\t\tCode:      code,\n\t\tMessage:   payload.Error.Message,\n\t\tRequestID: rid,\n\t}\n\tif resp.StatusCode == http.StatusConflict {\n\t\treturn \u0026ConflictError{APIError: apiErr, Head: payload.Error.Details.Head}\n\t}\n\treturn \u0026apiErr\n}",
+                "code": "func (c *Client) once(ctx context.Context, method, path, bearer string, in, out any) error {\n\tvar body io.Reader\n\tif in != nil {\n\t\tdata, err := json.Marshal(in)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tbody = bytes.NewReader(data)\n\t}\n\ttarget := strings.TrimRight(c.Base, \"/\") + path\n\treq, err := http.NewRequestWithContext(ctx, method, target, body)\n\tif err != nil {\n\t\treturn fmt.Errorf(\"%s %s: bad request\", method, path)\n\t}\n\treq.Header.Set(\"Accept\", \"application/json\")\n\treq.Header.Set(\"Authorization\", \"Bearer \"+bearer)\n\tif in != nil {\n\t\treq.Header.Set(\"Content-Type\", \"application/json\")\n\t}\n\tresp, err := c.httpClient().Do(req)\n\tif err != nil {\n\t\tif ctx.Err() != nil {\n\t\t\treturn ctx.Err()\n\t\t}\n\t\tcause := err\n\t\tvar uerr *url.Error\n\t\tif errors.As(err, \u0026uerr) {\n\t\t\tcause = uerr.Err\n\t\t}\n\t\treturn fmt.Errorf(\"%s %s: %w\", method, path, cause)\n\t}\n\tdefer resp.Body.Close()\n\traw, _ := io.ReadAll(io.LimitReader(resp.Body, 8388608))\n\tif resp.StatusCode/100 == 2 {\n\t\tif out == nil {\n\t\t\treturn nil\n\t\t}\n\t\tif err := json.Unmarshal(raw, out); err != nil {\n\t\t\treturn fmt.Errorf(\"%s %s: unreadable response\", method, path)\n\t\t}\n\t\treturn nil\n\t}\n\tif resp.StatusCode == http.StatusUnauthorized {\n\t\treturn auth.ErrUnauthorized\n\t}\n\ttype errorBody struct {\n\t\tError struct {\n\t\t\tCode      string `json:\"code\"`\n\t\t\tMessage   string `json:\"message\"`\n\t\t\tRequestID string `json:\"requestId\"`\n\t\t\tDetails   struct {\n\t\t\t\tHead       *Head   `json:\"head\"`\n\t\t\t\tRetryAfter float64 `json:\"retry_after\"`\n\t\t\t} `json:\"details\"`\n\t\t} `json:\"error\"`\n\t}\n\tvar payload errorBody\n\tif err := json.Unmarshal(raw, \u0026payload); err != nil {\n\t\tpayload = errorBody{}\n\t}\n\trid := requestID(resp.Header.Get(\"X-Request-Id\"))\n\tif rid == \"\" {\n\t\trid = requestID(payload.Error.RequestID)\n\t}\n\tcode := payload.Error.Code\n\tif code == \"\" {\n\t\tcode = fmt.Sprintf(\"http_%d\", resp.StatusCode)\n\t}\n\tsecs := 0\n\tif n, err := strconv.Atoi(strings.TrimSpace(resp.Header.Get(\"Retry-After\"))); err == nil \u0026\u0026 n \u003e= 0 {\n\t\tsecs = n\n\t} else if f := payload.Error.Details.RetryAfter; f \u003e 0 {\n\t\tif f \u003e 3600 {\n\t\t\tsecs = 3600\n\t\t} else {\n\t\t\tsecs = int(f)\n\t\t}\n\t}\n\tif secs \u003e 3600 {\n\t\tsecs = 3600\n\t}\n\tapiErr := APIError{\n\t\tStatus:     resp.StatusCode,\n\t\tCode:       code,\n\t\tMessage:    payload.Error.Message,\n\t\tRequestID:  rid,\n\t\tRetryAfter: time.Duration(secs) * time.Second,\n\t}\n\tif resp.StatusCode == http.StatusConflict {\n\t\treturn \u0026ConflictError{APIError: apiErr, Head: payload.Error.Details.Head}\n\t}\n\treturn \u0026apiErr\n}",
                 "file": "remote/client.go",
                 "name": "once",
                 "receiver": "Client"
@@ -175,6 +191,23 @@
           "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
           "id": {
             "file": "remote/client.go",
+            "path": "strconv"
+          },
+          "kwargs": {
+            "file": "remote/client.go",
+            "path": "strconv"
+          },
+          "kwargs_hash": "sha256:22614384db99a2257f304efb6f2b8f3d36ec868a23794a2953d21304b184bf9a",
+          "body": "sha256:f33f981c64a42d78a5daa7ff3fca15b10045080cccd282fef544b59eaf7f6dc8"
+        },
+        {
+          "path": "remote/client.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "remote/client.go",
             "path": "strings"
           },
           "kwargs": {
@@ -196,13 +229,13 @@
             "receiver": "Client"
           },
           "kwargs": {
-            "code": "func (c *Client) once(ctx context.Context, method, path, bearer string, in, out any) error {\n\tvar body io.Reader\n\tif in != nil {\n\t\tdata, err := json.Marshal(in)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tbody = bytes.NewReader(data)\n\t}\n\ttarget := strings.TrimRight(c.Base, \"/\") + path\n\treq, err := http.NewRequestWithContext(ctx, method, target, body)\n\tif err != nil {\n\t\treturn fmt.Errorf(\"%s %s: bad request\", method, path)\n\t}\n\treq.Header.Set(\"Accept\", \"application/json\")\n\treq.Header.Set(\"Authorization\", \"Bearer \"+bearer)\n\tif in != nil {\n\t\treq.Header.Set(\"Content-Type\", \"application/json\")\n\t}\n\tresp, err := c.httpClient().Do(req)\n\tif err != nil {\n\t\tif ctx.Err() != nil {\n\t\t\treturn ctx.Err()\n\t\t}\n\t\tcause := err\n\t\tvar uerr *url.Error\n\t\tif errors.As(err, \u0026uerr) {\n\t\t\tcause = uerr.Err\n\t\t}\n\t\treturn fmt.Errorf(\"%s %s: %w\", method, path, cause)\n\t}\n\tdefer resp.Body.Close()\n\traw, _ := io.ReadAll(io.LimitReader(resp.Body, 8388608))\n\tif resp.StatusCode/100 == 2 {\n\t\tif out == nil {\n\t\t\treturn nil\n\t\t}\n\t\tif err := json.Unmarshal(raw, out); err != nil {\n\t\t\treturn fmt.Errorf(\"%s %s: unreadable response\", method, path)\n\t\t}\n\t\treturn nil\n\t}\n\tif resp.StatusCode == http.StatusUnauthorized {\n\t\treturn auth.ErrUnauthorized\n\t}\n\ttype errorBody struct {\n\t\tError struct {\n\t\t\tCode      string `json:\"code\"`\n\t\t\tMessage   string `json:\"message\"`\n\t\t\tRequestID string `json:\"requestId\"`\n\t\t\tDetails   struct {\n\t\t\t\tHead *Head `json:\"head\"`\n\t\t\t} `json:\"details\"`\n\t\t} `json:\"error\"`\n\t}\n\tvar payload errorBody\n\tif err := json.Unmarshal(raw, \u0026payload); err != nil {\n\t\tpayload = errorBody{}\n\t}\n\trid := requestID(resp.Header.Get(\"X-Request-Id\"))\n\tif rid == \"\" {\n\t\trid = requestID(payload.Error.RequestID)\n\t}\n\tcode := payload.Error.Code\n\tif code == \"\" {\n\t\tcode = fmt.Sprintf(\"http_%d\", resp.StatusCode)\n\t}\n\tapiErr := APIError{\n\t\tStatus:    resp.StatusCode,\n\t\tCode:      code,\n\t\tMessage:   payload.Error.Message,\n\t\tRequestID: rid,\n\t}\n\tif resp.StatusCode == http.StatusConflict {\n\t\treturn \u0026ConflictError{APIError: apiErr, Head: payload.Error.Details.Head}\n\t}\n\treturn \u0026apiErr\n}",
+            "code": "func (c *Client) once(ctx context.Context, method, path, bearer string, in, out any) error {\n\tvar body io.Reader\n\tif in != nil {\n\t\tdata, err := json.Marshal(in)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tbody = bytes.NewReader(data)\n\t}\n\ttarget := strings.TrimRight(c.Base, \"/\") + path\n\treq, err := http.NewRequestWithContext(ctx, method, target, body)\n\tif err != nil {\n\t\treturn fmt.Errorf(\"%s %s: bad request\", method, path)\n\t}\n\treq.Header.Set(\"Accept\", \"application/json\")\n\treq.Header.Set(\"Authorization\", \"Bearer \"+bearer)\n\tif in != nil {\n\t\treq.Header.Set(\"Content-Type\", \"application/json\")\n\t}\n\tresp, err := c.httpClient().Do(req)\n\tif err != nil {\n\t\tif ctx.Err() != nil {\n\t\t\treturn ctx.Err()\n\t\t}\n\t\tcause := err\n\t\tvar uerr *url.Error\n\t\tif errors.As(err, \u0026uerr) {\n\t\t\tcause = uerr.Err\n\t\t}\n\t\treturn fmt.Errorf(\"%s %s: %w\", method, path, cause)\n\t}\n\tdefer resp.Body.Close()\n\traw, _ := io.ReadAll(io.LimitReader(resp.Body, 8388608))\n\tif resp.StatusCode/100 == 2 {\n\t\tif out == nil {\n\t\t\treturn nil\n\t\t}\n\t\tif err := json.Unmarshal(raw, out); err != nil {\n\t\t\treturn fmt.Errorf(\"%s %s: unreadable response\", method, path)\n\t\t}\n\t\treturn nil\n\t}\n\tif resp.StatusCode == http.StatusUnauthorized {\n\t\treturn auth.ErrUnauthorized\n\t}\n\ttype errorBody struct {\n\t\tError struct {\n\t\t\tCode      string `json:\"code\"`\n\t\t\tMessage   string `json:\"message\"`\n\t\t\tRequestID string `json:\"requestId\"`\n\t\t\tDetails   struct {\n\t\t\t\tHead       *Head   `json:\"head\"`\n\t\t\t\tRetryAfter float64 `json:\"retry_after\"`\n\t\t\t} `json:\"details\"`\n\t\t} `json:\"error\"`\n\t}\n\tvar payload errorBody\n\tif err := json.Unmarshal(raw, \u0026payload); err != nil {\n\t\tpayload = errorBody{}\n\t}\n\trid := requestID(resp.Header.Get(\"X-Request-Id\"))\n\tif rid == \"\" {\n\t\trid = requestID(payload.Error.RequestID)\n\t}\n\tcode := payload.Error.Code\n\tif code == \"\" {\n\t\tcode = fmt.Sprintf(\"http_%d\", resp.StatusCode)\n\t}\n\tsecs := 0\n\tif n, err := strconv.Atoi(strings.TrimSpace(resp.Header.Get(\"Retry-After\"))); err == nil \u0026\u0026 n \u003e= 0 {\n\t\tsecs = n\n\t} else if f := payload.Error.Details.RetryAfter; f \u003e 0 {\n\t\tif f \u003e 3600 {\n\t\t\tsecs = 3600\n\t\t} else {\n\t\t\tsecs = int(f)\n\t\t}\n\t}\n\tif secs \u003e 3600 {\n\t\tsecs = 3600\n\t}\n\tapiErr := APIError{\n\t\tStatus:     resp.StatusCode,\n\t\tCode:       code,\n\t\tMessage:    payload.Error.Message,\n\t\tRequestID:  rid,\n\t\tRetryAfter: time.Duration(secs) * time.Second,\n\t}\n\tif resp.StatusCode == http.StatusConflict {\n\t\treturn \u0026ConflictError{APIError: apiErr, Head: payload.Error.Details.Head}\n\t}\n\treturn \u0026apiErr\n}",
             "file": "remote/client.go",
             "name": "once",
             "receiver": "Client"
           },
-          "kwargs_hash": "sha256:0df715f24db3699218496ae75b5fce87f944cfb6b5643c7d8485cf21a4152da2",
-          "body": "sha256:a5f2429cc2c211844b48804926acc48fa87ad31327938c8c27a969cd58f669b4"
+          "kwargs_hash": "sha256:6846843005d1fdbda53f38032e2fc8fd129ef5b52fe1291dd952ece7db4ef64a",
+          "body": "sha256:ad462e3b101107bebf33c08660eea86388daa9ac1f30e57f3809538647ea8eba"
         }
       ]
     }
