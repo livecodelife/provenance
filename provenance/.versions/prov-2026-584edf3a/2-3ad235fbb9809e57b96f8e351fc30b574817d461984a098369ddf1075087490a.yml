@@ -1,0 +1,74 @@
+id: prov-2026-584edf3a
+version: 2
+content_hash: sha256:3ad235fbb9809e57b96f8e351fc30b574817d461984a098369ddf1075087490a
+parent_hash: sha256:daeac55f9ced7b263d71fefae7769f40e9a46804116634c4d76ba36703176dbd
+reason: the batch completion tests changed on disk
+author: calebcowen@gmail.com
+created_at: "2026-12-03T17:22:37Z"
+spec_hashes:
+  - sha256:e73e7c13d4ca3ebaf96c49cb44f975a8addc229e336d2e4156d19cc590bc9248
+content:
+  id: prov-2026-584edf3a
+  title: stageSeal seals one record on disk without committing it
+  type: imprint
+  created_at: "2026-12-03"
+  author: calebcowen@gmail.com
+  intent: The stageSeal function seals one open record as implemented at the current HEAD on disk, verifies it and records its evidence, and returns what is needed to commit or roll it back.
+  constraints:
+    - The function lives in cmd/provenance/complete_multi_run.go, package main
+    - The function adds no imports of its own
+    - The function stageSeal takes, in order, an output writer, a pointer to the repo, a record id string, a specPlan, a specResults for spec runs, a specResults for the overlap check and a force boolean
+    - The function returns two values, a pendingSeal and an error
+    - The pendingSeal and specPlan types are defined in complete_multi_run.go
+    - pendingSeal is a struct with fields Rec (record pointer), RecordPath (string), Evidence (list of strings), Outcomes (list of specOutcome), All (list of record pointers), Snapshot (list of fileState) and Note (string)
+    - specPlan is a struct value whose Keys field is a map from record id string to a list of key strings
+    - The specResults and specOutcome types are defined in run_specs_run.go, and specResults is a map type passed by value
+    - The record type comes from the record package and a record document is the second value returned by the repo resolve method
+    - The repo type and its fail, resolve, git and recordPath methods, the fileState type and the functions snapshotFiles and restoreFiles are defined in common_run.go
+    - Every failure returns a zero pendingSeal together with the error
+    - Progress output goes to the output writer
+    - The fail method takes a format string and arguments and returns nothing
+    - The record and its document are loaded with the repo resolve method, which takes an id and returns a record, a document and an error
+    - An error from resolve is returned unchanged
+    - All records are listed with the List method of the repo Store field, which takes no arguments and returns a list of id strings and an error
+    - Each listed record is loaded with the Load method of the repo Store field, which takes an id and returns a record, a document and an error
+    - An error from listing or loading is returned unchanged
+    - Listing and loading happen on every call, so records sealed earlier in the same run count as implemented
+    - HEAD is read on every call with the repo git method, which takes git arguments as separate strings and returns the output text and an error, using rev-parse HEAD
+    - 'A failure reading HEAD prints: Failed to get HEAD SHA: followed by the error, and returns that error'
+    - The record file path relative to the repo root comes from the repo recordPath method, which takes the given id and returns a string
+    - Before anything is changed the record file is saved with snapshotFiles, which takes the absolute path, the repo Root field joined with the relative path, and returns a list of fileState values
+    - 'The rolled-back note is, indented by two spaces: The transition was rolled back — <id> is unchanged (still <original status>).'
+    - The record status is set to implemented
+    - The record sealed_at_sha is set to the HEAD that was read, with surrounding whitespace removed
+    - The record version is left unchanged
+    - The record is saved with the Save method of the repo Store field, which takes a record and a document and returns an error
+    - 'A failure saving prints: Failed to save record: followed by the error'
+    - The saved record is validated with validateSealedRecord, which takes the repo, the record and the rolled-back note and returns an error
+    - Specs are verified only when force is false, the RunAssociatedSpecsOnComplete boolean of the repo Config field is true and the record has at least one associated spec
+    - When specs are verified and the plan Keys map has an entry for the record id, verifyPlannedSpecs is called
+    - verifyPlannedSpecs takes the repo, the record, the plan, the spec-run specResults and the rolled-back note and returns a list of specOutcome values and an error
+    - When specs are verified and the plan has no entry for the record id, runOwnSpecs is called
+    - runOwnSpecs takes the output writer, the repo, the record, the spec-run specResults and the rolled-back note and returns a list of specOutcome values and an error
+    - After spec verification the overlap check runs with overlapGate, which takes the output writer, the repo, the record, the list of all records, the overlap specResults and the rolled-back note and returns an error
+    - After the overlap check evidence is recorded with recordSealEvidence, which takes the output writer, the repo, the record, a verified boolean that is true when specs were verified, the force boolean and the rolled-back note and returns a list of evidence file paths and an error
+    - A failure of saving, validation, spec verification, the overlap check or evidence recording first restores the snapshot with restoreFiles, which takes the list of fileState values
+    - A failure of saving, validation, spec verification, the overlap check or evidence recording returns that step error unchanged
+    - The function unstages nothing
+    - The function makes no commit
+    - The function does not call reconcileQuietly
+    - The function prints no seal result and no pending-children warning
+    - On success the returned pendingSeal holds the sealed record, the relative record path, the evidence paths, the spec outcomes (nil when specs were not verified), the list of all records, the snapshot and the rolled-back note, with a nil error
+    - The record is saved after HEAD is read and after the snapshot is taken
+    - Specs are verified after validation
+    - The packages fmt, path/filepath, strings and record used here are imported by the declarations already in the file
+    - The record status and sealed_at_sha are the record fields Status and SealedAtSHA, and the repo root and specs setting are the repo Root field and Config.RunAssociatedSpecsOnComplete
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_batch_commit_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 4
+  associated_specs:
+    - path: cmd/provenance/complete_batch_commit_test.go
+  tags:
+    - cli
