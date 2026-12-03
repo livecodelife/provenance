@@ -1,0 +1,34 @@
+id: prov-2026-f788c4b5
+version: 2
+content_hash: sha256:8cd21434eba253eaac67a50a1abc3a9515585e716fd8b06e23d8418ada21d27a
+parent_hash: sha256:a8d54de32f77770d2af9120158600c9b8c708b1aec5195d4900ebb2810436887
+reason: the once-per-operation tests changed on disk
+author: calebcowen@gmail.com
+created_at: "2026-12-03T18:18:01Z"
+spec_hashes:
+  - sha256:19b62f45492699feed488af62ce8b438c5bac4948bac454ec896360d00b7d42e
+content:
+  id: prov-2026-f788c4b5
+  title: specKeyDigest digests a spec run key
+  type: imprint
+  created_at: "2026-12-03"
+  author: calebcowen@gmail.com
+  intent: The specKeyDigest function returns the digest that stands for a spec run key.
+  constraints:
+    - The function lives in cmd/provenance/run_specs_run.go, package main
+    - The function adds no imports of its own
+    - The crypto/sha256 and encoding/hex packages are imported by the declarations already in the file
+    - The function is named specKeyDigest and takes one argument, key, a string
+    - The function returns one string
+    - The key is the string that specRunKey, defined in run_specs_run.go, returns
+    - The result is the lowercase hexadecimal SHA-256 digest of the bytes of the key
+    - cmd/provenance/complete_once_per_operation_test.go is the spec for running each spec once per operation
+  affected_scope:
+    - cmd/provenance/run_specs_run.go
+    - cmd/provenance/complete_once_per_operation_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 7
+  associated_specs:
+    - path: cmd/provenance/complete_once_per_operation_test.go
+  tags:
+    - cli
