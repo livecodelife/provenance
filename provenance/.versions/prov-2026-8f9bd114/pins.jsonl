@@ -1,1 +1,2 @@
 {"at":"2026-12-03T17:48:37Z","parent":"prov-2026-22b77e30","from":4,"to":6,"reason":"checked against the one-commit batch completion; its constraints still agree","author":"calebcowen@gmail.com"}
+{"at":"2026-12-03T18:16:56Z","parent":"prov-2026-22b77e30","from":6,"to":7,"reason":"checked against running each spec once per operation; its constraints still agree","author":"calebcowen@gmail.com"}
