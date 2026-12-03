@@ -1,8 +1,8 @@
 id: prov-2026-c31c9c59
 title: provenance run-specs command wiring
 status: open
-version: 9
-reason: run-specs takes a list of records (livecodelife/provenance#64)
+version: 10
+reason: the batch completion tests changed on disk
 created_at: "2026-10-15"
 author: calebcowen@gmail.com
 intent: 'The wiring of the provenance run-specs command: a top-level command that is described (use and short description), registered on the root command in cmd/provenance/main.go by a root AddCommand call of newRunSpecsCmd() with no arguments, and run by calling runRunSpecs.'
