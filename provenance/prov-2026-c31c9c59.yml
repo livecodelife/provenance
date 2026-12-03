@@ -1,8 +1,8 @@
 id: prov-2026-c31c9c59
 title: provenance run-specs command wiring
 status: open
-version: 11
-reason: one requirement per constraint, name parameters and defining files, name the batch spec
+version: 12
+reason: the records flag is a repeatable string array flag
 created_at: "2026-10-15"
 author: calebcowen@gmail.com
 intent: 'The wiring of the provenance run-specs command: a top-level command that is described (use and short description), registered on the root command in cmd/provenance/main.go by a root AddCommand call of newRunSpecsCmd() with no arguments, and run by calling runRunSpecs.'
@@ -24,7 +24,8 @@ constraints:
   - The command is registered on the root command in cmd/provenance/main.go
   - The registration in main.go calls newRunSpecsCmd with no arguments
   - The registration in main.go is a call of the root command's AddCommand method
-  - The command has a string slice flag records, the cobra StringSlice kind whose values are comma separated, and not the StringArray kind
+  - The command has a repeatable string array flag records, the cobra StringArray kind, so the flag may be given more than once
+  - The command wiring does not split the values of the flag records
   - 'The flag records has the usage text: Records whose associated specs to run once, shared specs deduplicated (used by the pre-commit hook)'
   - The flag records has no short form
   - The flag records defaults to nil
