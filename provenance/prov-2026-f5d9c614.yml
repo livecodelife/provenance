@@ -1,7 +1,7 @@
 id: prov-2026-f5d9c614
 title: 'go: version constant'
 type: imprint
-status: open
+status: implemented
 version: 9
 reason: 'Release 3.4.0: adds one-commit batch completion with a single deduplicated hook spec run'
 created_at: "2026-10-19"
@@ -28,7 +28,7 @@ forbidden_scope: []
 implements: prov-2026-c8efa14f
 implements_version: 7
 related: []
-sealed_at_sha: ""
+sealed_at_sha: dfd0a860924548b4e4fa9233d3e5dbacba85ede0
 associated_specs:
   - path: version/version_test.go
     run_command: go test ./version/ -count=1
