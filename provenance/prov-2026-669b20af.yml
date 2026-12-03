@@ -1,7 +1,7 @@
 id: prov-2026-669b20af
 title: remote.RateLimitWait
 type: imprint
-status: open
+status: implemented
 version: 2
 reason: One requirement per constraint for the false cases and the duration
 created_at: "2026-12-03"
@@ -28,7 +28,7 @@ forbidden_scope: []
 implements: prov-2026-fe19dbf4
 implements_version: 9
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 140de34159d527625fb0f031da3d8dae41badf95
 associated_specs:
   - path: remote/ratelimit_test.go
     run_command: go test ./remote/ -count=1
