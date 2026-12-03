@@ -2,28 +2,31 @@ id: prov-2026-448bcc0e
 title: sealRecord seals one record and commits it
 type: imprint
 status: open
-version: 7
-reason: the batch completion tests changed on disk
+version: 8
+reason: one requirement per constraint, name parameters and defining files, name the batch spec
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: The sealRecord function seals one open record as implemented at the current HEAD by staging the seal, committing it and reporting it.
 constraints:
   - The function lives in cmd/provenance/complete_multi_run.go, package main
   - The function adds no imports of its own
-  - The function sealRecord takes, in order, an output writer, a pointer to the repo, a record id string, a specPlan, a specResults for spec runs, a specResults for the overlap check and a force boolean
+  - The function sealRecord takes, in order, out (an output writer), r (a pointer to the repo), id (a record id string), plan (a specPlan), specRes (a specResults for spec runs), overlapRes (a specResults for the overlap check) and force (a boolean)
   - The function returns an error, nil when the record was sealed
-  - The specPlan and pendingSeal types are defined in complete_multi_run.go and the specResults type, a map type passed by value, in run_specs_run.go
+  - The specPlan and pendingSeal types are defined in complete_multi_run.go
+  - The specResults type is defined in run_specs_run.go
+  - specResults is a map type passed by value
   - The repo type and its unstage method, and the restoreFiles function, are defined in common_run.go
   - It first calls stageSeal, defined in complete_multi_run.go, which takes the output writer, the repo, the record id, the specPlan, the spec-run specResults, the overlap specResults and the force boolean, all passed through unchanged, and returns a pendingSeal and an error
   - An error from stageSeal is returned unchanged with nothing else done
-  - 'pendingSeal has the fields used here: Rec, a record pointer; RecordPath, the record file path relative to the repo root; Evidence, a list of evidence file paths; Snapshot, a list of fileState values; and Note, the rolled-back note string'
-  - It then calls commitSealedRecord, which takes the repo, the record, the record file path, the evidence file paths and the rolled-back note and returns an error, with the pendingSeal Rec, RecordPath, Evidence and Note
-  - When commitSealedRecord returns an error, the snapshot is restored with restoreFiles, which takes the list of fileState values and returns nothing
+  - 'pendingSeal has the fields used here: Rec, a record pointer; RecordPath, the record file path relative to the repo root; Evidence, a list of evidence file paths; Snapshot, a list of fileState values (a type defined in common_run.go); and Note, the rolled-back note string'
+  - It then calls commitSealedRecord, defined in complete_multi_run.go, which takes the repo, the record, the record file path, the evidence file paths and the rolled-back note and returns an error, with the pendingSeal Rec, RecordPath, Evidence and Note
+  - When commitSealedRecord returns an error, the snapshot is restored with restoreFiles, which takes the list of fileState values (a type defined in common_run.go) and returns nothing
   - After restoring, the record file is unstaged with the repo unstage method, which takes relative paths as separate strings and returns nothing
   - An error from commitSealedRecord is returned unchanged
   - After a successful commit step it calls finishSeal, defined in complete_multi_run.go, which takes the output writer, the repo and the pendingSeal and returns nothing
   - On success it returns nil
   - cmd/provenance/complete_test.go is the spec for single-record sealing
+  - cmd/provenance/complete_batch_commit_test.go is the spec
 affected_scope:
   - cmd/provenance/complete_multi_run.go
   - cmd/provenance/complete_multi_test.go
