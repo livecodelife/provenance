@@ -2,8 +2,8 @@ id: prov-2026-22b77e30
 title: complete several records with one deduplicated spec run
 type: blueprint
 status: open
-version: 6
-reason: one requirement per constraint, name parameters and defining files, name the batch spec
+version: 7
+reason: one complete operation runs each spec once, including in its own commit hook (livecodelife/provenance#64)
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: provenance complete accepts several records in one run, seals each, runs each distinct spec only once and commits all the sealed records together in one commit. A record whose specs failed, whose spec changed after it ran, or whose child was not sealed is left unsealed and reported, the others are still sealed, and the command exits with an error.
@@ -50,12 +50,22 @@ constraints:
   - When that one commit is rejected, the printed message names every record that was in it
   - The commit check accepts the one commit that completes several records and tags each of them, including when a record file in it lies outside the scope of another record it tags
   - cmd/provenance/complete_batch_commit_test.go is the spec for the shared commit
+  - Within one complete operation each distinct spec runs at most once, whether it runs as a spec of a record being completed or as a spec of a sealed record touched by the change
+  - A completion of a single record shares its spec results between its own specs and the specs of the sealed records it touches
+  - When complete makes its auto-commit, the pre-commit hook does not run again a spec that complete ran and passed in that operation
+  - The pre-commit hook skips no spec other than one that complete ran and passed in that operation
+  - The skip applies only to the one commit that complete makes, identified by the HEAD it is made on and the tree it commits
+  - The signal that tells the hook which specs passed is removed after the commit step, whether the commit succeeded or was rejected
+  - A commit made by hand runs its specs in the pre-commit hook
+  - cmd/provenance/complete_once_per_operation_test.go is the spec for running each spec once per operation
 affected_scope:
   - cmd/provenance/complete_multi_run.go
   - cmd/provenance/complete_multi_test.go
   - cmd/provenance/complete_test.go
   - cmd/provenance/complete_pending_test.go
   - cmd/provenance/complete_batch_commit_test.go
+  - cmd/provenance/complete_once_per_operation_test.go
+  - cmd/provenance/run_specs_run.go
 forbidden_scope: []
 related: []
 sealed_at_sha: ""
@@ -64,6 +74,8 @@ associated_specs:
     run_command: go test ./cmd/provenance/ -count=1
   - path: cmd/provenance/complete_batch_commit_test.go
     run_command: go test ./cmd/provenance -run BatchCommit
+  - path: cmd/provenance/complete_once_per_operation_test.go
+    run_command: go test ./cmd/provenance -run OncePerOperation
 associated_traces: []
 monitors: []
 tags:
