@@ -2,8 +2,8 @@ id: prov-2026-8a4ab260
 title: checkChange
 type: imprint
 status: open
-version: 29
-reason: the batch completion tests changed on disk
+version: 30
+reason: one requirement per constraint, name parameters and defining files, name the batch spec
 created_at: "2026-10-21"
 author: calebcowen@gmail.com
 intent: the checkChange function checks a change between a base revision and a tree against the records and the commit message, returning every violation.
@@ -142,11 +142,15 @@ constraints:
   - The violations are in the same order whether or not manifestIDs is given
   - When no manifestIDs argument is given, the lint options field ManifestIDs is nil
   - When a manifestIDs argument is given, the lint options field ManifestIDs is its first element
-  - A changed path that is the record file of a record other than the tagged record is also left out of the paths to enforce when the next three conditions all hold
+  - A changed path that is the record file of a record other than the tagged record is also left out of the paths to enforce when the six conditions that follow all hold
   - The first condition is that the ID of some tag parsed from the message equals that other record id, as given by recordFileID for the path
-  - 'The second condition is that this change completes that other record: headRecord at the base for that path finds it with a Status other than record.StatusImplemented, and the staged store loads it with Status record.StatusImplemented'
-  - 'The third condition is that this change completes the tagged record: its own file is among the changed paths, its base version exists with a Status other than record.StatusImplemented, and its staged Status is record.StatusImplemented'
-  - When any of the three conditions fails, including when the other record cannot be read at the base or from the staged store, that path is enforced like any other path
+  - The second condition is that headRecord at the base for that path finds the other record with a Status other than record.StatusImplemented
+  - The third condition is that the staged store loads the other record with Status record.StatusImplemented
+  - The fourth condition is that the tagged record's own file is among the changed paths
+  - The fifth condition is that the tagged record's base version exists with a Status other than record.StatusImplemented
+  - The sixth condition is that the tagged record's staged Status is record.StatusImplemented
+  - When any of the six conditions fails, including when the other record cannot be read at the base or from the staged store, that path is enforced like any other path
+  - cmd/provenance/complete_batch_commit_test.go is the spec
 affected_scope:
   - cmd/provenance/check_run.go
   - cmd/provenance/perf_equivalence_test.go
