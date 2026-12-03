@@ -2,8 +2,8 @@ id: prov-2026-85dec1fc
 title: runCompleteBatch completes the resolved records in order
 type: imprint
 status: open
-version: 10
-reason: the once-per-operation tests changed on disk
+version: 11
+reason: one requirement per constraint and no sentences about imports declared elsewhere
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: 'The runCompleteBatch function completes the given records: it resolves and checks the targets, runs the shared specs once, seals the targets in order, commits several sealed records in one commit and reports the outcome.'
@@ -87,7 +87,8 @@ constraints:
   - The record id of a pendingSeal is the ID field of its Rec field
   - The id of each unsealed entry added for a pending record is the ID field of that pendingSeal Rec field
   - The id appended to the sealed list for a pending record is the ID field of that pendingSeal Rec field
-  - The shared specResults is available after the staging loop, and is empty when no target passed its check
+  - The shared specResults is available after the staging loop
+  - The shared specResults is empty when no target passed its check
   - announceVerifiedSpecs, defined in complete_multi_run.go, takes the repo, a list of pendingSeal values and the specResults and returns a function that takes no arguments and returns nothing
   - After the staging loop and before commitSealBatch, announceVerifiedSpecs is called with the repo, the list of pendingSeal values and the shared specResults
   - The function returned by announceVerifiedSpecs is called after commitSealBatch returns, whether or not it returned an error
@@ -99,7 +100,7 @@ affected_scope:
   - cmd/provenance/complete_once_per_operation_test.go
 forbidden_scope: []
 implements: prov-2026-22b77e30
-implements_version: 7
+implements_version: 8
 related: []
 sealed_at_sha: ""
 associated_specs:
