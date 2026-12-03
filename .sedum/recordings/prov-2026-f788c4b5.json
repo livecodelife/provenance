@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-f788c4b5",
+      "gen": "sha256:ac9120bd655d096182d09a6d9e17d7b1f9e2d5f6f9387eab47e5213a742438d2",
+      "created_at": "2026-12-03",
+      "files": [
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "run_specs_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func specKeyDigest(key string) string {\n\tsum := sha256.Sum256([]byte(key))\n\treturn hex.EncodeToString(sum[:])\n}",
+                "file": "cmd/provenance/run_specs_run.go",
+                "name": "specKeyDigest"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/run_specs_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/run_specs_run.go",
+            "name": "specKeyDigest"
+          },
+          "kwargs": {
+            "code": "func specKeyDigest(key string) string {\n\tsum := sha256.Sum256([]byte(key))\n\treturn hex.EncodeToString(sum[:])\n}",
+            "file": "cmd/provenance/run_specs_run.go",
+            "name": "specKeyDigest"
+          },
+          "kwargs_hash": "sha256:c5802dd4709e3b3c198e356a7262975d5751bd1257383454215d0207ec5d76ff",
+          "body": "sha256:bcc0876e926503348bc67cd9cdc1eacf8a5f769354b8b117ec96498ece49eea4"
+        }
+      ]
+    }
+  ]
+}

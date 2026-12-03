@@ -1,0 +1,37 @@
+id: prov-2026-6c89d498
+version: 4
+content_hash: sha256:ba965c336e79b695a6ec5a459cb5b40412a775b448b6f6e18658da910617e61f
+parent_hash: sha256:c3f3d68bd2da2b36cb6fc54f790c652785a2111aa63fd79ffe2ac2f4929e3e76
+reason: the once-per-operation tests changed on disk
+author: calebcowen@gmail.com
+created_at: "2026-12-03T18:17:58Z"
+spec_hashes:
+  - sha256:e14adfe7967f9ed40cc5eb33a961d39c5f8baa993d1f29847d96e61398af19e2
+content:
+  id: prov-2026-6c89d498
+  title: pendingSeal holds a sealed record that awaits its commit
+  type: imprint
+  created_at: "2026-12-03"
+  author: calebcowen@gmail.com
+  intent: The pendingSeal type holds what is known about one record that has been sealed on disk and not yet committed.
+  constraints:
+    - The type lives in cmd/provenance/complete_multi_run.go, package main
+    - The type adds no imports of its own
+    - The field Rec is a pointer to a Record of the record package and holds the sealed record
+    - The field RecordPath is a string holding the record file path relative to the repo root
+    - The field Evidence is a list of strings holding the evidence file paths exactly as recordSealEvidence returned them
+    - The field Outcomes is a list of specOutcome values, a type defined in run_specs_run.go, and is nil when specs were not verified
+    - The field All is a list of pointers to records of the record package, holding every record of the repo as loaded when this record was sealed
+    - The field Snapshot is a list of fileState values, a type defined in common_run.go, holding the record file as it was before sealing
+    - The field Note is a string holding the rolled-back note text of this record
+    - 'The type pendingSeal is a struct type with exactly seven fields, declared in this order: Rec, RecordPath, Evidence, Outcomes, All, Snapshot, Note'
+    - cmd/provenance/complete_batch_commit_test.go is the spec
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_batch_commit_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 7
+  associated_specs:
+    - path: cmd/provenance/complete_batch_commit_test.go
+  tags:
+    - cli

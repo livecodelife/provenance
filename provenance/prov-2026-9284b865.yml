@@ -1,8 +1,8 @@
 id: prov-2026-9284b865
 title: Migrate this repo to v2 and switch hooks to provenance
 status: implemented
-version: 7
-reason: docs/DESIGN.md (its proof file) updated; refresh spec hash
+version: 11
+reason: docs/DESIGN.md changed on disk
 created_at: "2026-10-15"
 author: calebcowen@gmail.com
 intent: |
@@ -37,7 +37,7 @@ affected_scope:
 forbidden_scope: []
 type: blueprint
 related: []
-sealed_at_sha: ae332fc35783c9197432cde8c640872ebbd4d67a
+sealed_at_sha: dfd0a860924548b4e4fa9233d3e5dbacba85ede0
 associated_specs:
   - path: docs/DESIGN.md
     run_command: go test ./... -count=1

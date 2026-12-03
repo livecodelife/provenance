@@ -1,0 +1,60 @@
+id: prov-2026-4ba3e32f
+version: 3
+content_hash: sha256:312a93e0846909665814db597e4996af8e05c262cd870173dbb4119f30588abf
+parent_hash: sha256:e1866fa0db9f05a0e327b17b64eab38d878063c6ef5417f7e3fb73616d5787cc
+reason: the batch completion tests changed on disk
+author: calebcowen@gmail.com
+created_at: "2026-12-03T17:22:37Z"
+spec_hashes:
+  - sha256:28f8892566a0ff8d865bef91a04ca2409e980193b70ba17f4f1517440793f7c2
+content:
+  id: prov-2026-4ba3e32f
+  title: precheckComplete refuses records that cannot be completed
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The precheckComplete function checks that one record can be completed and, when it cannot, prints the reason and returns an error without touching any file.
+  constraints:
+    - The function lives in cmd/provenance/complete_multi_run.go, package main
+    - The function adds no imports of its own
+    - The function precheckComplete takes the repo, a record and a force boolean
+    - The function returns an error
+    - The repo type and its fail method are defined in common_run.go
+    - The record type comes from the record package
+    - Messages are printed through the repo's fail method, which takes a format string and arguments and returns nothing
+    - The function writes nothing to disk
+    - The function runs no git command
+    - A record whose schema is not 2 is refused
+    - 'The refusal for schema says: Cannot complete <id>: it is a v1 record; run ''provenance migrate'' first.'
+    - 'The error returned for schema has the message: v1 record'
+    - A record whose status is implemented is refused
+    - 'The refusal for an implemented record says: Record <id> is already implemented'
+    - 'The error returned for an implemented record has the message: already implemented'
+    - Otherwise the transition to implemented is checked with the lint package's CheckTransition function, which takes the record's current status, the implemented status and a boolean, here false, and returns an error
+    - 'A refused transition prints: Cannot complete <id>: followed by the error text'
+    - A refused transition returns the transition's error unchanged
+    - When force is false every associated spec path of the record must exist under the repo root
+    - When force is true the spec existence check is skipped
+    - A record with missing specs is refused
+    - 'The missing-specs message starts with: Cannot mark <id> as implemented'
+    - 'The missing-specs message then has a blank line and the line, indented by two spaces: The following associated specs do not exist on disk:'
+    - Each missing spec is then listed on its own line as four spaces, a middle dot, a space, the path, two spaces and ✗ not found
+    - 'After the list come a blank line and the two-space-indented lines: Create the missing spec files or remove them from, and then, on the next line, associated_specs before completing this record.'
+    - 'The error returned for missing specs has the message: missing specs'
+    - The checks run in the order schema, already implemented, transition, spec existence
+    - Only the first failing check is reported
+    - The function returns nil when the record may be completed
+    - cmd/provenance/complete_multi_test.go is the spec (--force, single-record equivalence)
+    - The repo's root directory is its Root field
+    - The path of an associated spec is the Path field of the associated spec type of the record package
+    - The existence of each spec file is checked with the Stat function of the os package
+    - The spec file's path is built with the Join function of the path/filepath package from the repo root and the spec's path
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_multi_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 3
+  associated_specs:
+    - path: cmd/provenance/complete_multi_test.go
+  tags:
+    - cli

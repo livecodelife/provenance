@@ -1,0 +1,36 @@
+id: prov-2026-75f5f209
+version: 4
+content_hash: sha256:04ebd7f1acdcef0a590d404f42e76bb3fd83c096054d6cf799e246144c8a105c
+parent_hash: sha256:6a90a01fb513421e670b87a4306f882c581f0b9539d78adb6ab427ae061ffa94
+reason: the once-per-operation tests changed on disk
+author: calebcowen@gmail.com
+created_at: "2026-12-03T18:17:59Z"
+spec_hashes:
+  - sha256:e14adfe7967f9ed40cc5eb33a961d39c5f8baa993d1f29847d96e61398af19e2
+content:
+  id: prov-2026-75f5f209
+  title: finishSeal reports a record whose seal is committed
+  type: imprint
+  created_at: "2026-12-03"
+  author: calebcowen@gmail.com
+  intent: The finishSeal function finishes a sealed record after the commit step by reconciling file permissions and printing the seal result and the pending-children warning.
+  constraints:
+    - The function lives in cmd/provenance/complete_multi_run.go, package main
+    - The function adds no imports of its own
+    - The function finishSeal takes, in order, out (an output writer), r (a pointer to the repo) and p (a pendingSeal)
+    - The function returns nothing
+    - The pendingSeal type is defined in complete_multi_run.go; its fields used here are Rec, a record pointer, Outcomes, a list of specOutcome values (a type defined in run_specs_run.go), and All, a list of record pointers
+    - The repo type is defined in common_run.go
+    - It first calls reconcileQuietly, defined in reconcile_run.go, which takes the repo and returns nothing
+    - It then calls printSealResult, defined in complete_multi_run.go, which takes the output writer, the record and the list of specOutcome values and returns nothing, with the pendingSeal Rec and Outcomes
+    - It then calls pendingChildrenWarning, defined in complete_multi_run.go, which takes the output writer, the record and the list of all records and returns nothing, with the pendingSeal Rec and All
+    - cmd/provenance/complete_batch_commit_test.go is the spec
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_batch_commit_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 7
+  associated_specs:
+    - path: cmd/provenance/complete_batch_commit_test.go
+  tags:
+    - cli

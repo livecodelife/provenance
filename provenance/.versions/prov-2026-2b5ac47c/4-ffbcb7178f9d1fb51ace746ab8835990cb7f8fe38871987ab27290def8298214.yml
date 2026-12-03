@@ -1,0 +1,50 @@
+id: prov-2026-2b5ac47c
+version: 4
+content_hash: sha256:ffbcb7178f9d1fb51ace746ab8835990cb7f8fe38871987ab27290def8298214
+parent_hash: sha256:8f894e1ea75c3bad1040879ff159a506f66b35dc25ec9d5c88b7a587cd3f9d0c
+reason: the once-per-operation test setup changed on disk
+author: calebcowen@gmail.com
+created_at: "2026-12-03T18:27:45Z"
+spec_hashes:
+  - sha256:874be59859b0786d48e4df238ff89c3387672fa291206cf2bbb420a8fd847d13
+content:
+  id: prov-2026-2b5ac47c
+  title: seedVerifiedSpecs marks the specs already verified for this commit
+  type: imprint
+  created_at: "2026-12-03"
+  author: calebcowen@gmail.com
+  intent: The seedVerifiedSpecs function records as passed, in a spec result cache, the specs that were announced as verified for the commit being made.
+  constraints:
+    - The function lives in cmd/provenance/run_specs_run.go, package main
+    - The function adds no imports of its own
+    - The function is named seedVerifiedSpecs and takes, in order, r (a pointer to the repo), specs (a list of associated specs, the AssociatedSpec type of the record package) and cache (a specResults)
+    - The function returns nothing
+    - The repo type and its git method are defined in common_run.go
+    - specResults, defined in run_specs_run.go, is a map from a key string to a boolean
+    - specResults is passed by value, so entries set by the function are seen by the caller
+    - The announcement is the value of the environment variable PROVENANCE_VERIFIED_SPECS
+    - An absent or empty variable leaves the cache unchanged
+    - The value is split on commas into pieces
+    - Fewer than three pieces leave the cache unchanged
+    - The repo git method takes git arguments as separate strings and returns the trimmed output text and an error
+    - The cache is left unchanged unless the first piece equals the output of rev-parse HEAD
+    - The cache is left unchanged unless the second piece equals the output of write-tree
+    - An error from either git command leaves the cache unchanged
+    - The pieces after the second are the digests of the verified keys
+    - specRunKey, defined in run_specs_run.go, takes the repo and one associated spec and returns a key string and a skip boolean
+    - specKeyDigest, defined in run_specs_run.go, takes a key string and returns a digest string
+    - A spec for which specRunKey reports skip is ignored
+    - For each other spec whose key digest is among the verified digests, the cache entry for its key is set to true
+    - The function never stores false in the cache
+    - The function prints nothing
+    - The function runs no spec
+    - cmd/provenance/complete_once_per_operation_test.go is the spec for running each spec once per operation
+  affected_scope:
+    - cmd/provenance/run_specs_run.go
+    - cmd/provenance/complete_once_per_operation_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 8
+  associated_specs:
+    - path: cmd/provenance/complete_once_per_operation_test.go
+  tags:
+    - cli

@@ -1,0 +1,52 @@
+id: prov-2026-98eb1bef
+title: announceVerifiedSpecs tells the commit hook which specs passed
+type: imprint
+status: implemented
+version: 4
+reason: the once-per-operation test setup changed on disk
+created_at: "2026-12-03"
+author: calebcowen@gmail.com
+intent: The announceVerifiedSpecs function publishes in the process environment which specs passed for the commit that is about to be made, and returns the function that withdraws the announcement.
+constraints:
+  - The function lives in cmd/provenance/complete_multi_run.go, package main
+  - The function adds no imports of its own
+  - The function is named announceVerifiedSpecs and takes, in order, r (a pointer to the repo), pending (a list of pendingSeal values) and results (a specResults)
+  - The function returns one value, a function that takes no arguments and returns nothing
+  - The function never returns an error
+  - 'pendingSeal, defined in complete_multi_run.go, has the fields used here: RecordPath, a string relative to the repo root, and Evidence, a list of evidence file path strings'
+  - specResults, defined in run_specs_run.go, is a map from a key string to a boolean that is true when that spec run passed
+  - The repo type, its git method, its Root field, its Config field and its env field are defined in common_run.go
+  - When the CommitOnStatusChange boolean of the repo Config field is false it does nothing and returns a function that does nothing
+  - When pending is empty it does nothing and returns a function that does nothing
+  - When no entry of results is true it does nothing and returns a function that does nothing
+  - The repo git method takes git arguments as separate strings and returns the trimmed output text and an error
+  - Otherwise it first stages, with one git call of add followed by -- and the paths, every element RecordPath and every evidence file of every element
+  - Each evidence file is given as a path relative to the repo Root field, falling back to the path as it is when it cannot be made relative
+  - After staging it reads the head with git rev-parse HEAD
+  - After staging it reads the tree with git write-tree
+  - An error from any of these git calls makes it return a function that does nothing, with the environment unchanged
+  - specKeyDigest, defined in run_specs_run.go, takes a key string and returns a digest string
+  - The value announced is the head, the tree and then the specKeyDigest of every key whose result is true, all joined by commas
+  - The digests are in sorted order
+  - The value is set as the environment variable PROVENANCE_VERIFIED_SPECS of the process
+  - The env field of the repo is a cached list of the environment strings given to git commands, rebuilt from the process environment when it is nil
+  - After setting the variable it sets the repo env field to nil, so that the commit and its hooks receive the variable
+  - The returned function restores the previous value of the variable when it had one
+  - The returned function unsets the variable when it had none before, which is different from setting it to the empty string
+  - After restoring or unsetting the variable the returned function sets the repo env field to nil
+  - cmd/provenance/complete_once_per_operation_test.go is the spec for running each spec once per operation
+affected_scope:
+  - cmd/provenance/complete_multi_run.go
+  - cmd/provenance/complete_once_per_operation_test.go
+forbidden_scope: []
+implements: prov-2026-22b77e30
+implements_version: 9
+related: []
+sealed_at_sha: dfd0a860924548b4e4fa9233d3e5dbacba85ede0
+associated_specs:
+  - path: cmd/provenance/complete_once_per_operation_test.go
+    run_command: go test ./cmd/provenance -run OncePerOperation
+associated_traces: []
+monitors: []
+tags:
+  - cli

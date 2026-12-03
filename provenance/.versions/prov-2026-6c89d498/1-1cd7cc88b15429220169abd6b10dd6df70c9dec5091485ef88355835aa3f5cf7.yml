@@ -1,0 +1,37 @@
+id: prov-2026-6c89d498
+version: 1
+content_hash: sha256:1cd7cc88b15429220169abd6b10dd6df70c9dec5091485ef88355835aa3f5cf7
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-03T17:18:14Z"
+spec_hashes:
+  - sha256:df1d036cbbf3df46e2045071e082245ece204c7f53ecf0a4e022bff9bb228f47
+content:
+  id: prov-2026-6c89d498
+  title: pendingSeal holds a sealed record that awaits its commit
+  type: imprint
+  created_at: "2026-12-03"
+  author: calebcowen@gmail.com
+  intent: The pendingSeal type holds what is known about one record that has been sealed on disk and not yet committed.
+  constraints:
+    - The type lives in cmd/provenance/complete_multi_run.go, package main
+    - The type adds no imports of its own
+    - The field Rec is a pointer to a Record of the record package and holds the sealed record
+    - The record package is imported as github.com/livecodelife/provenance/record by the import declarations already in the file
+    - The field RecordPath is a string holding the record file path relative to the repo root
+    - The field Evidence is a list of strings holding the evidence file paths exactly as recordSealEvidence returned them
+    - The field Outcomes is a list of specOutcome values, a type defined in run_specs_run.go, and is nil when specs were not verified
+    - The field All is a list of pointers to records of the record package, holding every record of the repo as loaded when this record was sealed
+    - The field Snapshot is a list of fileState values, a type defined in common_run.go, holding the record file as it was before sealing
+    - The field Note is a string holding the rolled-back note text of this record
+    - 'The type pendingSeal is a struct type with exactly seven fields, declared in this order: Rec, RecordPath, Evidence, Outcomes, All, Snapshot, Note'
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_batch_commit_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 4
+  associated_specs:
+    - path: cmd/provenance/complete_batch_commit_test.go
+  tags:
+    - cli

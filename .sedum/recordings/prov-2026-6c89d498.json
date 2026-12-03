@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-6c89d498",
+      "gen": "sha256:a525f9a26f9451df7da6ded633996245e933a56112d24713610b14f0aaa32482",
+      "created_at": "2026-12-03",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_multi_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setType",
+              "kwargs": {
+                "code": "type pendingSeal struct {\n\tRec        *record.Record\n\tRecordPath string\n\tEvidence   []string\n\tOutcomes   []specOutcome\n\tAll        []*record.Record\n\tSnapshot   []fileState\n\tNote       string\n}",
+                "file": "cmd/provenance/complete_multi_run.go",
+                "name": "pendingSeal"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "setType",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:ebb283283a745fdc09f0294b6e79bd879a830829cb964550ec6b4432fee5bb72",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "pendingSeal"
+          },
+          "kwargs": {
+            "code": "type pendingSeal struct {\n\tRec        *record.Record\n\tRecordPath string\n\tEvidence   []string\n\tOutcomes   []specOutcome\n\tAll        []*record.Record\n\tSnapshot   []fileState\n\tNote       string\n}",
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "pendingSeal"
+          },
+          "kwargs_hash": "sha256:a11eb4a9fba033e74511b8dd5c8205280c993fa8af7902f75784f151e553228c",
+          "body": "sha256:86d1af765c7b3ae6421e71d53e7f8e43a8a54a876217df1420e9d9f821709397"
+        }
+      ]
+    }
+  ]
+}

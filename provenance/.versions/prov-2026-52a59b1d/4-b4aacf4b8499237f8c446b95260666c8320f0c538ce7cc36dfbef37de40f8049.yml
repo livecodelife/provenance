@@ -1,0 +1,43 @@
+id: prov-2026-52a59b1d
+version: 4
+content_hash: sha256:b4aacf4b8499237f8c446b95260666c8320f0c538ce7cc36dfbef37de40f8049
+parent_hash: sha256:7ed55add8551239b4a75b5c2c0c8f52571b20e9a3986a6ca707b6973f87c70b6
+reason: each import of run_specs_run.go is stated by the unit that declares it
+author: calebcowen@gmail.com
+created_at: "2026-12-03T17:25:26Z"
+spec_hashes:
+  - sha256:16b8198d89b5e68ca307c67f4a343bc1436f382a898a235b1705834d8ab9c73e
+content:
+  id: prov-2026-52a59b1d
+  title: specCommandBase picks the base command for a spec
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The specCommandBase function decides the base command used to run one associated spec, or that the spec is skipped.
+  constraints:
+    - The function lives in cmd/provenance/run_specs_run.go, package main
+    - The function declares the imports os (as a value) and github.com/livecodelife/provenance/record (for its types), each as its own import, and declares no other import
+    - The function specCommandBase takes one associated spec, the associated spec type of the record package
+    - The function returns a base command string, a templated boolean and a skip boolean
+    - Without a run command, type linespec gives the local ./linespec test command when a file named linespec exists in the working directory
+    - The existence of that file is checked with the os package's Stat function
+    - Without a run command, type linespec gives linespec test otherwise
+    - 'Without a run command, type rspec gives: bundle exec rspec'
+    - 'Without a run command, type pytest gives: pytest'
+    - 'Without a run command, type jest gives: npx jest'
+    - Without a run command, any other type gives skip true
+    - cmd/provenance/run_specs_test.go is the spec
+    - 'The associated spec type of the record package has three string fields: Path, Type and RunCommand'
+    - The field holding a spec's run command is named RunCommand, not Run
+    - The path placeholder is two opening curly braces, the word path and two closing curly braces
+    - When the spec's RunCommand contains the path placeholder, the result is an empty base string, templated true and skip false
+    - When the spec's RunCommand is not empty and does not contain the path placeholder, the base is the RunCommand itself, templated false and skip false
+  affected_scope:
+    - cmd/provenance/run_specs_run.go
+    - cmd/provenance/run_specs_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/run_specs_test.go
+  tags:
+    - cli

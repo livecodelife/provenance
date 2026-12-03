@@ -1,0 +1,117 @@
+id: prov-2026-85dec1fc
+version: 12
+content_hash: sha256:8ddf04916110c01c1cdd2607c4614b73e470c3547596b56812d579cbe2c00865
+parent_hash: sha256:acc63237b7d607de3cd8d6d19dab0e64c620f512af26a12e2825a6b82ff3cb76
+reason: the once-per-operation test setup changed on disk
+author: calebcowen@gmail.com
+created_at: "2026-12-03T18:27:46Z"
+spec_hashes:
+  - sha256:28f8892566a0ff8d865bef91a04ca2409e980193b70ba17f4f1517440793f7c2
+  - sha256:e14adfe7967f9ed40cc5eb33a961d39c5f8baa993d1f29847d96e61398af19e2
+  - sha256:874be59859b0786d48e4df238ff89c3387672fa291206cf2bbb420a8fd847d13
+content:
+  id: prov-2026-85dec1fc
+  title: runCompleteBatch completes the resolved records in order
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: 'The runCompleteBatch function completes the given records: it resolves and checks the targets, runs the shared specs once, seals the targets in order, commits several sealed records in one commit and reports the outcome.'
+  constraints:
+    - The function lives in cmd/provenance/complete_multi_run.go, package main
+    - The function is where the file's imports are declared
+    - The function runCompleteBatch takes an output writer, the repo, a list of id strings, a blueprint id string for children and a force boolean
+    - The function returns an error
+    - The repo type is defined in common_run.go
+    - The ordered ids come from resolveCompleteTargets, which takes the repo, a list of ids and a blueprint id and returns a list of id strings and an error
+    - An error from resolveCompleteTargets is returned unchanged
+    - Each target is loaded with the repo's resolve method, which takes an id and returns a record, a document and an error
+    - Each target is checked with precheckComplete, which takes the repo, a record and a force boolean and returns an error after printing its own message
+    - A target that fails its check is added to the unsealed list, a list of completeFailure values (type defined in complete_multi_run.go), with the check's error
+    - A target that fails its check is not sealed
+    - A failing check does not stop the other targets
+    - When exactly one id remains after merging, deduplication and with-children expansion, the function seals that one target directly
+    - For that single target a failed check returns the check's error unchanged
+    - For that single target the error of sealRecord is returned unchanged
+    - For that single target no summary is printed
+    - For that single target sealRecord receives an empty specPlan
+    - For that single target one new, empty specResults is passed to sealRecord as both its spec-run results and its overlap results
+    - The specResults type is defined in run_specs_run.go
+    - sealRecord takes an output writer, the repo, a record id string, a specPlan, a specResults for spec runs, a specResults for the overlap check and a force boolean
+    - sealRecord returns an error that is nil when the record was sealed
+    - With several targets the spec plan is built only when force is false
+    - With several targets the spec plan is built only when the RunAssociatedSpecsOnComplete boolean of the repo's configuration, defined in common_run.go, is true
+    - The plan is built with planSpecRuns, which takes the repo and a list of records and returns a specPlan
+    - The records given to planSpecRuns are the targets that passed their check
+    - That run is runSharedSpecs, which takes an output writer, the repo and a specPlan and returns a specResults
+    - When no target passed its check nothing is sealed
+    - The blueprint id compared with each record's implements field is the canonical id obtained from resolution, not the text the user gave
+    - A blueprint that fails its own check is listed as unsealed
+    - The children of a blueprint that fails its own check are still sealed
+    - The function returns the result of printCompleteSummary, which takes an output writer, the sealed list, the unsealed list, a runs number and a planned number and returns an error
+    - The runs number passed is the number of specs in the plan, or zero when no plan was built
+    - The planned number passed is the number of records given to planSpecRuns, or zero when no plan was built
+    - cmd/provenance/complete_multi_test.go is the spec
+    - specResults is a map type, and is passed and received by value everywhere, never as a pointer
+    - 'The file complete_multi_run.go declares every import that any function in it uses: errors, fmt, io, os, path/filepath, sort, strings, github.com/livecodelife/provenance/lint (as a value) and github.com/livecodelife/provenance/record (for its types and status constants), each as its own import'
+    - The list of records is a list of pointers to records (the slice element type is a pointer to the record type of the record package)
+    - The function adds no placeholder assignments to silence imports
+    - The function adds no blank-identifier uses to silence imports
+    - The function uses only the packages it needs
+    - An import that looks unused in this function is used by another function in the file
+    - When a blueprint id is given, the blueprint is the last target in the sealing loop
+    - The decision about the blueprint is made in the sealing loop when the loop reaches the blueprint, not before sealing starts
+    - At the blueprint's turn the function calls unsealedChildren, which takes the blueprint id, the list of target records and the list of failures recorded so far and returns a list of id strings
+    - The list of target records passed to unsealedChildren includes the targets that failed their pre-check, so a child that failed its check blocks the blueprint
+    - 'A skipped blueprint is added to the unsealed list with an error whose message is: records that implement it were not sealed: followed by the unsealed child ids joined by comma and space'
+    - 'A skipped blueprint also prints through the repo''s fail method: Cannot complete <blueprint>: records that implement it were not sealed: <ids joined by comma and space>'
+    - The plan's specs are run once before the sealing loop starts
+    - The plan built for the shared run includes the blueprint's specs when the blueprint passed its check
+    - The shared run is not repeated when the loop reaches the blueprint
+    - When either condition is not met no plan is built and every stageSeal call receives an empty specPlan
+    - With several targets sealRecord is not called
+    - With several targets, each target that passed its check is staged one at a time in order with stageSeal
+    - stageSeal, defined in complete_multi_run.go, takes the output writer, the repo, a record id string, a specPlan, a specResults for spec runs, a specResults for the overlap check and a force boolean and returns a pendingSeal and an error
+    - The pendingSeal type, defined in complete_multi_run.go, is a struct whose field Rec is a pointer to the sealed record, with its id in the ID field
+    - The specResults returned by runSharedSpecs is passed to every stageSeal call as its spec-run results
+    - The specResults returned by runSharedSpecs is also passed to every stageSeal call as its overlap results, the same map and not a copy or a new one
+    - A target for which stageSeal returned a nil error has its pendingSeal appended to a list of pendingSeal values in sealing order
+    - A target for which stageSeal returned an error is added to the unsealed list with that error
+    - After a stageSeal error the staging loop continues with the next target
+    - A target is not added to the sealed list inside the staging loop
+    - The failures recorded so far are the pre-check failures and the errors returned by stageSeal for the targets staged earlier in the loop
+    - A non-empty result from unsealedChildren means the blueprint is not passed to stageSeal
+    - A child whose stageSeal call returned an error blocks the blueprint, such as a child whose spec run failed
+    - After the staging loop commitSealBatch is called exactly once with the list of pendingSeal values
+    - commitSealBatch, defined in complete_multi_run.go, takes the repo and a list of pendingSeal values and returns an error
+    - When commitSealBatch returns an error, each pending record is added to the unsealed list with that error, in sealing order
+    - When commitSealBatch returns an error, no pending record is added to the sealed list
+    - When commitSealBatch returns an error, finishSeal is not called
+    - When commitSealBatch returns nil, finishSeal is called for each pendingSeal in sealing order
+    - When commitSealBatch returns nil, each pending record id is appended to the sealed list after its finishSeal call
+    - finishSeal, defined in complete_multi_run.go, takes the output writer, the repo and a pendingSeal and returns nothing
+    - A record that failed its pre-check, failed to stage or was skipped is never in the list given to commitSealBatch
+    - A skipped blueprint or a record that failed its pre-check is never saved
+    - cmd/provenance/complete_batch_commit_test.go is the spec
+    - The pendingSeal type, defined in complete_multi_run.go, has exactly the fields Rec, RecordPath, Evidence, Outcomes, All, Snapshot and Note, and has no id field of its own
+    - The record id of a pendingSeal is the ID field of its Rec field
+    - The id of each unsealed entry added for a pending record is the ID field of that pendingSeal Rec field
+    - The id appended to the sealed list for a pending record is the ID field of that pendingSeal Rec field
+    - The shared specResults is available after the staging loop
+    - The shared specResults is empty when no target passed its check
+    - announceVerifiedSpecs, defined in complete_multi_run.go, takes the repo, a list of pendingSeal values and the specResults and returns a function that takes no arguments and returns nothing
+    - After the staging loop and before commitSealBatch, announceVerifiedSpecs is called with the repo, the list of pendingSeal values and the shared specResults
+    - The function returned by announceVerifiedSpecs is called after commitSealBatch returns, whether or not it returned an error
+    - cmd/provenance/complete_once_per_operation_test.go is the spec for running each spec once per operation
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_multi_test.go
+    - cmd/provenance/complete_batch_commit_test.go
+    - cmd/provenance/complete_once_per_operation_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 8
+  associated_specs:
+    - path: cmd/provenance/complete_multi_test.go
+    - path: cmd/provenance/complete_batch_commit_test.go
+    - path: cmd/provenance/complete_once_per_operation_test.go
+  tags:
+    - cli

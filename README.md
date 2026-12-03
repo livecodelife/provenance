@@ -293,7 +293,15 @@ repository root) to either command.
 
 `provenance hooks install` writes three git hooks (existing ones are kept as
 `.bak`): `pre-commit` (lint staged records, run specs on completion),
-`commit-msg` (`check --staged`) and `pre-push`.
+`commit-msg` (`check --staged`) and `pre-push`. When one commit seals several
+records, `pre-commit` runs each distinct spec once for all of them.
+
+Hooks are copied into the clone, so **run `provenance hooks install` again after
+upgrading**. An older installed `pre-commit` keeps working with a newer
+provenance but runs the specs once per record. A newer hook works with an older
+provenance by running them record by record. The hooks use `$PROVENANCE`, else
+`provenance` on PATH; if that is older than 3.4.0, its `commit-msg` check rejects
+a commit that seals several records, and `complete` rolls the batch back.
 
 The `pre-push` hook is opt-in per repository. It does nothing unless
 `.provenance.yml` sets `pre_push_command`; then it runs that command with
@@ -328,7 +336,9 @@ provenance complete <id> <id> <id>                  # several records
 provenance complete --with-children <blueprint-id>  # every imprint of a blueprint, then the blueprint
 ```
 
-Each distinct spec (same command, same spec file content) runs once for the whole set. A record is sealed only if the specs it points at passed and did not change before it was sealed; a failing record stays open, the rest are sealed, and the command exits non-zero. With `--with-children` the blueprint is sealed last and only when every child was sealed. Each record still gets its own commit and evidence, identical to completing them one at a time.
+Each distinct spec (same command, same spec file content) runs once for the whole set. A record is sealed only if the specs it points at passed and did not change before it was sealed; a failing record stays open, the rest are sealed, and the command exits non-zero. With `--with-children` the blueprint is sealed last and only when every child was sealed. Within one `complete` a spec runs at most once, own specs and the overlap specs of sealed records together, and the `pre-commit` hook of the commit `complete` makes skips what already ran and passed (hand-made commits, `--force` and specs turned off behave as before).
+
+Each record gets the record file and evidence it would get on its own. With `commit_on_status_change: true` the sealed records are committed together, in one commit tagged with every `[id@version]`; if that commit is rejected, none of them is sealed and nothing stays staged.
 
 ## Record size limit
 

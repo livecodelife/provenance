@@ -2,14 +2,14 @@ id: prov-2026-b3c32827
 title: specRunKey identifies a spec run by command and content
 type: imprint
 status: implemented
-version: 2
-reason: state field names, pointer and value types, and key lookup shapes in words
+version: 4
+reason: drop a sentence about imports this function does not declare
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: The specRunKey function builds the key that identifies a spec run by its built command and the content of its spec file.
 constraints:
   - The function lives in cmd/provenance/run_specs_run.go, package main
-  - The function adds no imports of its own
+  - The function declares the imports path/filepath, crypto/sha256 and encoding/hex (as values), each as its own import, and declares no other import
   - The function specRunKey takes the repo and one associated spec
   - The function returns a key string and a skip boolean
   - The repo type is defined in common_run.go
@@ -34,7 +34,7 @@ forbidden_scope: []
 implements: prov-2026-409e803e
 implements_version: 14
 related: []
-sealed_at_sha: 6b7bbf9c0c697beee31e7c82469aeb57370c0ab2
+sealed_at_sha: dfd0a860924548b4e4fa9233d3e5dbacba85ede0
 associated_specs:
   - path: cmd/provenance/run_specs_test.go
     run_command: go test ./cmd/provenance/ -count=1

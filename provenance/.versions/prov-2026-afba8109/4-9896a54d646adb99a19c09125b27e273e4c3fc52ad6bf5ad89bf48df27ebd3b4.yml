@@ -1,0 +1,50 @@
+id: prov-2026-afba8109
+version: 4
+content_hash: sha256:9896a54d646adb99a19c09125b27e273e4c3fc52ad6bf5ad89bf48df27ebd3b4
+parent_hash: sha256:335ca84fad22b71a2ef572eaef065bf07745cceeac5f7924dc641193624879fe
+reason: the batch completion tests changed on disk
+author: calebcowen@gmail.com
+created_at: "2026-12-03T17:22:42Z"
+spec_hashes:
+  - sha256:28f8892566a0ff8d865bef91a04ca2409e980193b70ba17f4f1517440793f7c2
+  - sha256:5033605788782cdfcb6265ae9e9a9ca9482270e13b5c8e496ad1063ae3e81fde
+content:
+  id: prov-2026-afba8109
+  title: commitSealedRecord auto-commits a sealed record with its evidence
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The commitSealedRecord function commits a sealed record and its evidence files when the configuration asks for auto-commits, and cleans up when the commit is rejected.
+  constraints:
+    - The function lives in cmd/provenance/complete_multi_run.go, package main
+    - The function adds no imports of its own
+    - The function commitSealedRecord takes the repo, a record, the record file's path relative to the repo root, a list of evidence file path strings and the rolled-back note text
+    - The function returns an error
+    - The repo type, its commit method and its fail method are defined in common_run.go
+    - The tag function, defined in common_run.go, takes an id string and a version number and returns a string
+    - The record type comes from the record package
+    - The function does nothing and returns nil when the CommitOnStatusChange boolean of the repo's configuration, defined in common_run.go, is false
+    - Otherwise it commits with the repo's commit method, which takes a message string and relative paths as separate strings and returns an error
+    - 'The commit message is: Complete provenance record, a space, and the tag for the record''s id and version'
+    - The committed paths are the record file path
+    - The committed paths also include each evidence file, as a path relative to the repo root
+    - When the commit succeeds the function returns nil
+    - When the commit is rejected the evidence files recorded by the run are removed
+    - 'When the commit is rejected it prints through the repo''s fail method: Cannot complete <id>: the auto-commit was rejected:'
+    - 'After that comes the line, indented by two spaces: Resolve the issue above (e.g. a failing pre-commit hook) and run ''provenance complete'' again.'
+    - When the commit is rejected it returns the commit's error
+    - The function does not restore or unstage the record file
+    - cmd/provenance/complete_test.go is the spec (auto-commit and its rollback)
+    - After that come a blank line, the commit's error indented by four spaces, and a blank line
+    - 'Then comes the rolled-back note, followed on the same line by a space and: Nothing was staged.'
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_multi_test.go
+    - cmd/provenance/complete_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 3
+  associated_specs:
+    - path: cmd/provenance/complete_multi_test.go
+    - path: cmd/provenance/complete_test.go
+  tags:
+    - cli

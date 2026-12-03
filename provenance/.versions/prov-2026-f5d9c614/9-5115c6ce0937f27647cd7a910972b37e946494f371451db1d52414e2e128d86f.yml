@@ -1,0 +1,37 @@
+id: prov-2026-f5d9c614
+version: 9
+content_hash: sha256:5115c6ce0937f27647cd7a910972b37e946494f371451db1d52414e2e128d86f
+parent_hash: sha256:5d513c9751a3cfd76220df2c5382c745b96337756c0f121b6ab7d6461e345575
+reason: 'Release 3.4.0: adds one-commit batch completion with a single deduplicated hook spec run'
+author: calebcowen@gmail.com
+created_at: "2026-12-03T17:46:22Z"
+spec_hashes:
+  - sha256:18ce48e2cc28660ce4ab2a46196ea4dbbea2c8eb8ada9f19fe703d8bca2ee212
+content:
+  id: prov-2026-f5d9c614
+  title: 'go: version constant'
+  type: imprint
+  created_at: "2026-10-19"
+  author: calebcowen@gmail.com
+  intent: The Version constant in package version holds the program's release version as a bare semantic version string.
+  constraints:
+    - The file declares package version
+    - The file exports a constant named Version
+    - Version has type string
+    - Version is made of three dot-separated non-negative integers
+    - Version has no v prefix
+    - Version has no pre-release or build suffix
+    - Version is declared as a constant, not a variable
+    - Version is not set at build time
+    - go build and go run report the same value of Version
+    - Version has a doc comment saying it is the release version of the program
+    - The file adds no imports
+    - The version package test decides whether the value is correct
+    - The file declares no exported name other than Version
+    - The value of Version is the string 3.4.0
+  affected_scope:
+    - version/version.go
+  implements: prov-2026-c8efa14f
+  implements_version: 7
+  associated_specs:
+    - path: version/version_test.go

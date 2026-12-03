@@ -2,100 +2,57 @@ id: prov-2026-448bcc0e
 title: sealRecord seals one record and commits it
 type: imprint
 status: implemented
-version: 4
-reason: the batch completion tests changed on disk
+version: 13
+reason: the once-per-operation test setup changed on disk
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
-intent: The sealRecord function seals one open record as implemented at the current HEAD by saving it and calling the validation, spec, overlap, evidence, commit and printing steps in order, restoring the record file when any step fails.
+intent: The sealRecord function seals one open record as implemented at the current HEAD by staging the seal, committing it and reporting it.
 constraints:
   - The function lives in cmd/provenance/complete_multi_run.go, package main
   - The function adds no imports of its own
-  - The function sealRecord takes an output writer, the repo, a record id string, a specPlan, a specResults for spec runs, a specResults for the overlap check and a force boolean
+  - The function sealRecord takes, in order, out (an output writer), r (a pointer to the repo), id (a record id string), plan (a specPlan), specRes (a specResults for spec runs), overlapRes (a specResults for the overlap check) and force (a boolean)
   - The function returns an error, nil when the record was sealed
-  - The specPlan type is defined in complete_multi_run.go
-  - The specResults and specOutcome types are defined in run_specs_run.go
-  - The record and document types come from the record package
-  - Progress output goes to the output writer
-  - Failures are printed through the repo's fail method, which takes a format string and arguments and returns nothing
-  - The record and its document are loaded with the repo's resolve method, which takes an id and returns a record, a document and an error
-  - An error from resolve is returned unchanged
-  - An error from listing or loading is returned unchanged
-  - Listing and loading happen on every call, so records sealed earlier in the same run count as sealed
-  - HEAD is read on every call with the repo's git method, which takes git arguments as separate strings and returns the output text and an error, using rev-parse HEAD
-  - 'A failure reading HEAD prints: Failed to get HEAD SHA: followed by the error'
-  - A failure reading HEAD returns that error
-  - The record file path relative to the repo root comes from the repo's recordPath method, which takes an id and returns a string
-  - Before changing anything the record file's content is saved with snapshotFiles, which takes absolute paths and returns a list of file states
-  - Rolling back calls restoreFiles, which takes that list of file states and returns nothing
-  - Only a rejected auto-commit also unstages the record file, with the repo's unstage method, which takes relative paths and returns nothing
-  - Every other failing step rolls back without unstaging
-  - 'The rolled-back note is, indented by two spaces: The transition was rolled back — <id> is unchanged (still <original status>).'
-  - The record's status is set to implemented
-  - The record's sealed_at_sha is set to the HEAD that was read
-  - The record's version is left unchanged
-  - A failure saving rolls back without unstaging
-  - 'A failure saving prints: Failed to save record: followed by the error'
-  - A failure saving returns that error
-  - Validation is validateSealedRecord, which takes the repo, the record and the rolled-back note and returns an error
-  - An error from validateSealedRecord rolls back
-  - An error from validateSealedRecord is returned unchanged
-  - Specs are verified only when force is false
-  - Specs are verified only when the RunAssociatedSpecsOnComplete boolean of the repo's configuration, defined in common_run.go, is true
-  - Specs are verified only when the record has at least one associated spec
-  - When specs are verified and the plan's Keys has an entry for the record, verifyPlannedSpecs is called
-  - verifyPlannedSpecs takes the repo, the record, the plan, the spec-run specResults and the rolled-back note and returns a list of specOutcome values and an error
-  - runOwnSpecs takes the output writer, the repo, the record, the spec-run specResults and the rolled-back note and returns a list of specOutcome values and an error
-  - An error from verifyPlannedSpecs or runOwnSpecs rolls back
-  - An error from verifyPlannedSpecs or runOwnSpecs is returned unchanged
-  - When force is true the spec plan is not read
-  - The overlap check is overlapGate, which takes the output writer, the repo, the record, the list of all records, the overlap specResults and the rolled-back note and returns an error
-  - An error from overlapGate rolls back
-  - An error from overlapGate is returned unchanged
-  - Evidence is handled by recordSealEvidence, which takes the output writer, the repo, the record, a verified boolean that is true when specs were verified, the force boolean and the rolled-back note and returns a list of evidence file paths and an error
-  - An error from recordSealEvidence rolls back
-  - An error from recordSealEvidence is returned unchanged
-  - The auto-commit is commitSealedRecord, which takes the repo, the record, the record file path relative to the repo root, the evidence file paths and the rolled-back note and returns an error
-  - An error from commitSealedRecord rolls back and also unstages the record file
+  - The specPlan and pendingSeal types are defined in complete_multi_run.go
+  - The specResults type is defined in run_specs_run.go
+  - specResults is a map type passed by value
+  - The repo type, its Root field and unstage method, and the restoreFiles function, are defined in common_run.go
+  - It first calls stageSeal, defined in complete_multi_run.go, which takes the output writer, the repo, the record id, the specPlan, the spec-run specResults, the overlap specResults and the force boolean, all passed through unchanged, and returns a pendingSeal and an error
+  - An error from stageSeal is returned unchanged with nothing else done
+  - 'pendingSeal has the fields used here: Rec, a record pointer; RecordPath, the record file path relative to the repo root; Evidence, a list of evidence file paths; Snapshot, a list of fileState values (a type defined in common_run.go); and Note, the rolled-back note string'
+  - It then calls commitSealedRecord, defined in complete_multi_run.go, which takes the repo, the record, the record file path, the evidence file paths and the rolled-back note and returns an error, with the pendingSeal Rec, RecordPath, Evidence and Note
+  - When commitSealedRecord returns an error, the snapshot is restored with restoreFiles, which takes the list of fileState values (a type defined in common_run.go) and returns nothing
+  - After restoring, the record file path is unstaged with the repo unstage method, which takes paths as separate strings and returns nothing
+  - After restoring, every evidence file of the pendingSeal is also unstaged with the repo unstage method
+  - Each evidence file is unstaged by its path relative to the repo Root field, falling back to the path as it is when it cannot be made relative
   - An error from commitSealedRecord is returned unchanged
-  - reconcileQuietly, defined in reconcile_run.go, which takes the repo and returns nothing, is called after the commit step
-  - The result is printed with printSealResult, which takes the output writer, the record and the list of specOutcome values from the spec step, nil when specs were not verified, and returns nothing
-  - The pending warning is pendingChildrenWarning, which takes the output writer, the record and the list of all records and returns nothing
-  - The record is saved after HEAD is read
-  - The record file is snapshotted before the record is saved
-  - Validation runs after the record is saved
-  - Spec verification runs after validation
-  - The overlap check runs after spec verification
-  - Evidence is recorded after the overlap check
-  - The auto-commit runs after evidence is recorded
-  - reconcileQuietly is called after the auto-commit
-  - The result is printed after reconcileQuietly is called
-  - The pending warning is printed after the result
-  - Any failing step leaves the record file as it was before the call
+  - After a successful commit step it calls finishSeal, defined in complete_multi_run.go, which takes the output writer, the repo and the pendingSeal and returns nothing
+  - On success it returns nil
   - cmd/provenance/complete_test.go is the spec for single-record sealing
-  - cmd/provenance/complete_multi_test.go is the spec for the batch cases
-  - All records are listed with the List method of the repo's Store field, which takes no arguments and returns a list of id strings and an error
-  - Each record is loaded with the Load method of the repo's Store field, which takes an id and returns a record, a document and an error
-  - The record is saved with the Save method of the repo's Store field, which takes a record and a document and returns an error
-  - The repo type, its fail, git, recordPath and unstage methods, and the functions snapshotFiles and restoreFiles are defined in common_run.go
-  - Only the record file is snapshotted, saved and restored by this function
-  - When specs are verified and the plan has no entry for the record, runOwnSpecs is called
-  - specResults is a map type, and is passed and received by value everywhere, never as a pointer
-  - The record's keys are read from the Keys field of the specPlan, indexed by the record's id
-  - The specPlan is a struct value, not a map, so it is not indexed itself
+  - cmd/provenance/complete_batch_commit_test.go is the spec
+  - announceVerifiedSpecs, defined in complete_multi_run.go, takes the repo, a list of pendingSeal values and a specResults and returns a function that takes no arguments and returns nothing
+  - After stageSeal succeeds and before commitSealedRecord, it calls announceVerifiedSpecs with the repo, a list holding only the staged pendingSeal and the spec-run specResults
+  - The function returned by announceVerifiedSpecs is deferred, so it runs when sealRecord returns
+  - cmd/provenance/complete_once_per_operation_test.go is the spec for running each spec once per operation
 affected_scope:
   - cmd/provenance/complete_multi_run.go
   - cmd/provenance/complete_multi_test.go
   - cmd/provenance/complete_test.go
+  - cmd/provenance/complete_batch_commit_test.go
+  - cmd/provenance/complete_once_per_operation_test.go
 forbidden_scope: []
 implements: prov-2026-22b77e30
-implements_version: 3
+implements_version: 9
 related: []
-sealed_at_sha: 5afa9718ec34c0852957ad33957c86b1c0def424
+sealed_at_sha: dfd0a860924548b4e4fa9233d3e5dbacba85ede0
 associated_specs:
   - path: cmd/provenance/complete_multi_test.go
     run_command: go test ./cmd/provenance/ -count=1
   - path: cmd/provenance/complete_test.go
     run_command: go test ./cmd/provenance/ -count=1
+  - path: cmd/provenance/complete_batch_commit_test.go
+    run_command: go test ./cmd/provenance -run BatchCommit
+  - path: cmd/provenance/complete_once_per_operation_test.go
+    run_command: go test ./cmd/provenance -run OncePerOperation
 associated_traces: []
 monitors: []
 tags:

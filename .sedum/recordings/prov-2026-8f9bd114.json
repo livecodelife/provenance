@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-8f9bd114",
+      "gen": "sha256:67c25f38804048d7237b64ef23c517abc6a8659a27ce1d9c6a045d6eb01890b6",
+      "created_at": "2026-12-03",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_multi_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func commitSealBatch(r *repo, pending []pendingSeal) error {\n\tif !r.Config.CommitOnStatusChange || len(pending) == 0 {\n\t\treturn nil\n\t}\n\tvar ids, tags, paths, evidence []string\n\tvar snapshots []fileState\n\tfor _, p := range pending {\n\t\tids = append(ids, p.Rec.ID)\n\t\ttags = append(tags, tag(p.Rec.ID, p.Rec.Version))\n\t\tpaths = append(paths, p.RecordPath)\n\t\tfor _, ev := range p.Evidence {\n\t\t\trel, err := filepath.Rel(r.Root, ev)\n\t\t\tif err != nil {\n\t\t\t\trel = ev\n\t\t\t}\n\t\t\tpaths = append(paths, rel)\n\t\t\tevidence = append(evidence, rel)\n\t\t}\n\t\tsnapshots = append(snapshots, p.Snapshot...)\n\t}\n\tmessage := \"Complete provenance records \" + strings.Join(tags, \" \")\n\tif len(pending) == 1 {\n\t\tmessage = \"Complete provenance record \" + tags[0]\n\t}\n\terr := r.commit(message, paths...)\n\tif err == nil {\n\t\treturn nil\n\t}\n\tr.unstage(paths...)\n\tfor _, rel := range evidence {\n\t\t_ = os.Remove(filepath.Join(r.Root, rel))\n\t}\n\trestoreFiles(snapshots)\n\tr.fail(\"Cannot complete %s: the batch auto-commit was rejected:\\n\\n    %s\\n\\nNone of these records was sealed and nothing is staged.\\n  The hook output above names the spec or check that failed; resolve it and run 'provenance complete' again.\\n\", strings.Join(ids, \", \"), err)\n\treturn err\n}\n",
+                "file": "cmd/provenance/complete_multi_run.go",
+                "name": "commitSealBatch"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "commitSealBatch"
+          },
+          "kwargs": {
+            "code": "func commitSealBatch(r *repo, pending []pendingSeal) error {\n\tif !r.Config.CommitOnStatusChange || len(pending) == 0 {\n\t\treturn nil\n\t}\n\tvar ids, tags, paths, evidence []string\n\tvar snapshots []fileState\n\tfor _, p := range pending {\n\t\tids = append(ids, p.Rec.ID)\n\t\ttags = append(tags, tag(p.Rec.ID, p.Rec.Version))\n\t\tpaths = append(paths, p.RecordPath)\n\t\tfor _, ev := range p.Evidence {\n\t\t\trel, err := filepath.Rel(r.Root, ev)\n\t\t\tif err != nil {\n\t\t\t\trel = ev\n\t\t\t}\n\t\t\tpaths = append(paths, rel)\n\t\t\tevidence = append(evidence, rel)\n\t\t}\n\t\tsnapshots = append(snapshots, p.Snapshot...)\n\t}\n\tmessage := \"Complete provenance records \" + strings.Join(tags, \" \")\n\tif len(pending) == 1 {\n\t\tmessage = \"Complete provenance record \" + tags[0]\n\t}\n\terr := r.commit(message, paths...)\n\tif err == nil {\n\t\treturn nil\n\t}\n\tr.unstage(paths...)\n\tfor _, rel := range evidence {\n\t\t_ = os.Remove(filepath.Join(r.Root, rel))\n\t}\n\trestoreFiles(snapshots)\n\tr.fail(\"Cannot complete %s: the batch auto-commit was rejected:\\n\\n    %s\\n\\nNone of these records was sealed and nothing is staged.\\n  The hook output above names the spec or check that failed; resolve it and run 'provenance complete' again.\\n\", strings.Join(ids, \", \"), err)\n\treturn err\n}\n",
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "commitSealBatch"
+          },
+          "kwargs_hash": "sha256:c604d5fb5e64dbc179db264b37111f3a090da2352edb7b34eb51aa7c4a892383",
+          "body": "sha256:4c7b5f18d6c1f5aa721802010350daafc84e91d7517b034c039cf40c4443ba87"
+        }
+      ]
+    }
+  ]
+}

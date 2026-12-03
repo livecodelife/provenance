@@ -1,0 +1,46 @@
+id: prov-2026-b3c32827
+version: 3
+content_hash: sha256:30021a169efb99f55e039917d09f07fa4b8192c6efe396e9e9580adf84cd9478
+parent_hash: sha256:554333ab7ba0cb8f1d7828d4587ff67d6e6d7ef51f21749bd3de8c3b133dab32
+reason: each import of run_specs_run.go is stated by the unit that declares it
+author: calebcowen@gmail.com
+created_at: "2026-12-03T17:25:27Z"
+spec_hashes:
+  - sha256:16b8198d89b5e68ca307c67f4a343bc1436f382a898a235b1705834d8ab9c73e
+content:
+  id: prov-2026-b3c32827
+  title: specRunKey identifies a spec run by command and content
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The specRunKey function builds the key that identifies a spec run by its built command and the content of its spec file.
+  constraints:
+    - The function lives in cmd/provenance/run_specs_run.go, package main
+    - The function declares the imports path/filepath, crypto/sha256 and encoding/hex (as values), each as its own import, and declares no other import
+    - The os and record packages used here are imported by the declarations already in the file
+    - The function specRunKey takes the repo and one associated spec
+    - The function returns a key string and a skip boolean
+    - The repo type is defined in common_run.go
+    - The repo's root directory is its Root field
+    - The command comes from buildSpecCommand, defined in run_specs_run.go, which takes one associated spec and returns a command string and a skip boolean
+    - When buildSpecCommand reports skip, the function returns an empty key and skip true
+    - Otherwise the key is the built command, a newline and a hash string
+    - The hash string is the lowercase hexadecimal SHA-256 of the content of the spec file
+    - The hash is computed with the sha256 package and the hex package
+    - The spec file is the repo root joined with the spec's path
+    - 'When the spec file cannot be read the hash part is the word: missing'
+    - A changed spec file gives a different key
+    - cmd/provenance/run_specs_test.go is the spec
+    - The spec file is read with the ReadFile function of the os package
+    - The spec file's path is built with the Join function of the path/filepath package from the repo root and the spec's path
+    - 'The associated spec type of the record package has three string fields: Path, Type and RunCommand'
+    - The field holding a spec's run command is named RunCommand, not Run
+  affected_scope:
+    - cmd/provenance/run_specs_run.go
+    - cmd/provenance/run_specs_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/run_specs_test.go
+  tags:
+    - cli

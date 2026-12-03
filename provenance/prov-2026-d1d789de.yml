@@ -1,8 +1,8 @@
 id: prov-2026-d1d789de
 title: provenance hooks command
 status: implemented
-version: 13
-reason: 'Hook template test: every case arm starts with a parenthesis and each hook parses under sh, bash --posix and dash'
+version: 17
+reason: the once-per-operation tests changed on disk
 created_at: "2026-10-15"
 author: calebcowen@gmail.com
 intent: |-
@@ -38,7 +38,7 @@ intent: |-
     dir is relative, join it to r.Root. For pre-commit, commit-msg, then pre-push (prePushHook, a constant defined in hooks_pre_push_run.go) call installHook and return any error; the pre-push result is bound as `pushResult, err := installHook(dir, "pre-push", prePushHook)`. Then bind `mergeResult, err := ensureMergeDriver(r.Root)` (a helper that already exists in package main, in gitattributes_run.go: it makes git merge .provenance/versions.jsonl with provenance merge-manifest and returns "created", "updated" or "unchanged" plus an error) and return any error. Print "\n✓ Installed git hooks to
     %s\n\n" (dir), then "  pre-commit (<result>):\n    · Lints staged
     provenance records (nearest .provenance.yml, else .linespec.yml)\n    ·
-    Runs a record's associated specs when it moves open -> implemented\n\n",
+    Runs the specs of records moving open -> implemented, each distinct spec once\n\n",
     then "  commit-msg (<result>):\n    · Checks staged files against
     provenance scope (provenance check --staged)\n    · Validates provenance
     tags, including [id@version]\n\n", then "  pre-push (<pushResult>):
@@ -55,8 +55,8 @@ intent: |-
   PRE-COMMIT text (indented four spaces here; the constant has no indent):
       #!/bin/sh
       # provenance pre-commit hook, installed by `provenance hooks install`.
-      # Lints each staged provenance record with the config nearest to it, and runs
-      # a record's associated specs when it moves from open to implemented.
+      # Lints each staged provenance record with the config nearest to it, then runs
+      # the associated specs of the records moving from open to implemented.
 
       # $PROVENANCE, else provenance on PATH. Never a file in the repo: a
       # hook must not run whatever is checked in under that name.
@@ -97,6 +97,7 @@ intent: |-
       }
 
       exit_code=0
+      sealed=""
       for file in $staged; do
           record=$(basename "$file" | sed -E 's/\.ya?ml$//')
           config=$(find_config "$file")
@@ -110,9 +111,34 @@ intent: |-
               exit_code=1
           fi
           if [ "$(status_of "HEAD:$file")" = "open" ] && [ "$(status_of ":$file")" = "implemented" ]; then
-              if ! "$PROV" "$@" run-specs --record "$record"; then
+              sealed="$sealed${config:--}|$record
+      "
+          fi
+      done
+
+      # One spec run per config covers every record this commit seals, each distinct
+      # spec once. A provenance without run-specs --records runs them one by one.
+      batch=""
+      if [ -n "$sealed" ] && "$PROV" run-specs --help 2>/dev/null | grep -q -e "--records"; then
+          batch=yes
+      fi
+      for config in $(printf '%s' "$sealed" | cut -d'|' -f1 | sort -u); do
+          if [ "$config" = "-" ]; then
+              set --
+          else
+              set -- -c "$config"
+          fi
+          records=$(printf '%s' "$sealed" | awk -F'|' -v c="$config" '$1 == c {print $2}')
+          if [ -n "$batch" ]; then
+              if ! "$PROV" "$@" run-specs --records "$(echo $records | tr ' ' ',')"; then
                   exit_code=1
               fi
+          else
+              for record in $records; do
+                  if ! "$PROV" "$@" run-specs --record "$record"; then
+                      exit_code=1
+                  fi
+              done
           fi
       done
 
@@ -141,8 +167,8 @@ intent: |-
       # A .linespec.yml is a root only when it has a provenance block.
       dirs=$(find . \( -name .provenance.yml -o -name .linespec.yml \) -not -path "./.git/*" 2>/dev/null | while read -r f; do
           case "$f" in
-              */.provenance.yml) echo "$f" ;;
-              *) grep -q '^provenance:' "$f" && echo "$f" ;;
+              (*/.provenance.yml) echo "$f" ;;
+              (*) grep -q '^provenance:' "$f" && echo "$f" ;;
           esac
       done | xargs -n1 dirname 2>/dev/null | sort -u)
 
@@ -188,6 +214,12 @@ constraints:
   - A commit made through the installed hooks is refused when it is out of scope.
   - A commit made through the installed hooks is refused when a record fails lint.
   - Every case arm in a generated hook starts with an opening parenthesis, so the hook parses under bash 3.2, bash 5 and dash.
+  - cmd/provenance/complete_batch_commit_test.go is a spec, run with go test ./cmd/provenance -run BatchCommit
+  - The pre-commit hook groups the staged records that move from open to implemented by the config found for each record file, records with no config forming their own group
+  - When the provenance the pre-commit hook uses has the run-specs --records flag, the hook calls run-specs --records once per config group with the group record ids joined by commas
+  - When the provenance the pre-commit hook uses lacks the --records flag, the hook calls run-specs --record once for each of those records
+  - A failing run-specs call in the pre-commit hook blocks the commit
+  - cmd/provenance/hooks_old_binary_test.go is the spec for the pre-commit hook fallback with a provenance that lacks run-specs --records
 affected_scope:
   - cmd/provenance/main.go
   - cmd/provenance/hooks_cmd.go
@@ -197,12 +229,14 @@ affected_scope:
   - cmd/provenance/hooks_pre_push_run.go
   - cmd/provenance/hooks_roots_test.go
   - cmd/provenance/hooks_commit_hint_test.go
+  - cmd/provenance/complete_batch_commit_test.go
+  - cmd/provenance/hooks_old_binary_test.go
 forbidden_scope: []
 type: imprint
 implements: prov-2026-409e803e
 implements_version: 14
 related: []
-sealed_at_sha: e0857f5c062b56b6c9be77ef5a8f49a1236dc0fa
+sealed_at_sha: dfd0a860924548b4e4fa9233d3e5dbacba85ede0
 associated_specs:
   - path: cmd/provenance/hooks_test.go
     run_command: go test ./cmd/provenance/ -count=1
@@ -210,6 +244,10 @@ associated_specs:
     run_command: go test ./cmd/provenance/ -count=1 -run TestHooksIgnoreLinespecRunnerConfig
   - path: cmd/provenance/hooks_commit_hint_test.go
     run_command: go test ./cmd/provenance -run TestHooksInstallTellsToCommit
+  - path: cmd/provenance/complete_batch_commit_test.go
+    run_command: go test ./cmd/provenance -run BatchCommit
+  - path: cmd/provenance/hooks_old_binary_test.go
+    run_command: go test ./cmd/provenance -run HooksOldBinary
 associated_traces: []
 monitors: []
 tags:

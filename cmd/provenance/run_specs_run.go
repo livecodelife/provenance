@@ -1,76 +1,131 @@
 package main
 
 // sedum:anchor:imports
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-09442ec1","gen":"sha256:d2f512e5092de1235964160bf3ff6b8dc5db74931ae7a93862f0c9c03909d6a6","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"errors"},"kwargs":"sha256:0860696790834c8c40b76be4c7cfcc8fc079c2ba7ec16781d6a698b886b4a368","body":"sha256:2b718237ba0a56467c8fd494cc131e942ef410e6228c03b644d70476c71862dc"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-09442ec1","gen":"sha256:955c7bebc13b68f6b75af095e15e4fb496563ee62b516cacad9836ff352452d2","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"errors"},"kwargs":"sha256:0860696790834c8c40b76be4c7cfcc8fc079c2ba7ec16781d6a698b886b4a368","body":"sha256:2b718237ba0a56467c8fd494cc131e942ef410e6228c03b644d70476c71862dc"}
 import "errors"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-09442ec1","gen":"sha256:d2f512e5092de1235964160bf3ff6b8dc5db74931ae7a93862f0c9c03909d6a6","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"fmt"},"kwargs":"sha256:ec505cee1b4dbd35210701d5b776a9a0f97f2d7387dfda42a0ced675b57239db","body":"sha256:bcbac51883cbf8064e9196b371cb880cee429866652447ad557533d817857609"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-09442ec1","gen":"sha256:955c7bebc13b68f6b75af095e15e4fb496563ee62b516cacad9836ff352452d2","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"fmt"},"kwargs":"sha256:ec505cee1b4dbd35210701d5b776a9a0f97f2d7387dfda42a0ced675b57239db","body":"sha256:bcbac51883cbf8064e9196b371cb880cee429866652447ad557533d817857609"}
 import "fmt"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-09442ec1","gen":"sha256:d2f512e5092de1235964160bf3ff6b8dc5db74931ae7a93862f0c9c03909d6a6","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"io"},"kwargs":"sha256:339bee8e6d44392ae275f2db5a522da91c973168999ff8b53073984fdf5d69a0","body":"sha256:ef8e8abf4ef5ee40a19dc85b49bf09c5df1fe32abfe834e0ab4c2175baf80ddf"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-09442ec1","gen":"sha256:955c7bebc13b68f6b75af095e15e4fb496563ee62b516cacad9836ff352452d2","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"io"},"kwargs":"sha256:339bee8e6d44392ae275f2db5a522da91c973168999ff8b53073984fdf5d69a0","body":"sha256:ef8e8abf4ef5ee40a19dc85b49bf09c5df1fe32abfe834e0ab4c2175baf80ddf"}
 import "io"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-09442ec1","gen":"sha256:d2f512e5092de1235964160bf3ff6b8dc5db74931ae7a93862f0c9c03909d6a6","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"github.com/spf13/cobra"},"kwargs":"sha256:4d2f5a1ad2ab56bfe65af520bde3ddf1e14eb568f13da5f5d2cf8ecad59f4639","body":"sha256:f361c02d0f8e1999cf3fb715393e16310eeec9debd5aaa13936af7617e2b46aa"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-09442ec1","gen":"sha256:955c7bebc13b68f6b75af095e15e4fb496563ee62b516cacad9836ff352452d2","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"github.com/spf13/cobra"},"kwargs":"sha256:4d2f5a1ad2ab56bfe65af520bde3ddf1e14eb568f13da5f5d2cf8ecad59f4639","body":"sha256:f361c02d0f8e1999cf3fb715393e16310eeec9debd5aaa13936af7617e2b46aa"}
 import "github.com/spf13/cobra"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-52a59b1d","gen":"sha256:0b77513b12dbb3c72b844a8780c44937ea5b554404069c80e70f69392867c8b0","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"os"},"kwargs":"sha256:69589300325a8ee9dbb4ee9698ec32b431667156c345a3697bec6c7253d0b30b","body":"sha256:7c6e309eb2575d4aa451ec2ab83161d13e9ae03bbca3a4d2ecf30ce12adf0905"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-09442ec1","gen":"sha256:955c7bebc13b68f6b75af095e15e4fb496563ee62b516cacad9836ff352452d2","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"strings"},"kwargs":"sha256:d2acbd55b06a86e996bb072a3a63bfe820591bcf6749c00c6f4c3c9e34fa8d21","body":"sha256:a9af3c0bc4bf9342df9d7e89a324523fdba7941a9ca4190270e68ff3c4a25ea6"}
+import "strings"
+
+// /sedum:addImport
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-52a59b1d","gen":"sha256:ca1ff8d154cdd9637e44602ba85373cdbb8c4156dfe9d3270a6bd1c626eb05ad","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"os"},"kwargs":"sha256:69589300325a8ee9dbb4ee9698ec32b431667156c345a3697bec6c7253d0b30b","body":"sha256:7c6e309eb2575d4aa451ec2ab83161d13e9ae03bbca3a4d2ecf30ce12adf0905"}
 import "os"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-52a59b1d","gen":"sha256:0b77513b12dbb3c72b844a8780c44937ea5b554404069c80e70f69392867c8b0","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"github.com/livecodelife/provenance/record"},"kwargs":"sha256:9adc6fd048b573d09dc2fc2883718fc5059819a28bb238bf78a3408fa5afedcb","body":"sha256:acbf8628061291d11aa39e9ea64ecc91095a117057cfe6f1958ef2c437fac003"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-52a59b1d","gen":"sha256:ca1ff8d154cdd9637e44602ba85373cdbb8c4156dfe9d3270a6bd1c626eb05ad","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"github.com/livecodelife/provenance/record"},"kwargs":"sha256:9adc6fd048b573d09dc2fc2883718fc5059819a28bb238bf78a3408fa5afedcb","body":"sha256:acbf8628061291d11aa39e9ea64ecc91095a117057cfe6f1958ef2c437fac003"}
 import "github.com/livecodelife/provenance/record"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-5f67c78e","gen":"sha256:293a0ad01f58387e06f93229b4814a69a96cdab82b53708bf1ebca67edfc5d7f","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"os/exec"},"kwargs":"sha256:51dcedffde2fc70ebe546c590a9443efecc3cf01f1c4fa79f00b0f8344c07f8e","body":"sha256:5970e9ca793f55e2beb08de623e98bdbc0ced178860fedd953eef7e15026ee19"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-5f67c78e","gen":"sha256:e5a32f8470a3fd32a5af3632661975487937a207ac3a952d2e0e13d42a847999","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"os/exec"},"kwargs":"sha256:51dcedffde2fc70ebe546c590a9443efecc3cf01f1c4fa79f00b0f8344c07f8e","body":"sha256:5970e9ca793f55e2beb08de623e98bdbc0ced178860fedd953eef7e15026ee19"}
 import "os/exec"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-b3c32827","gen":"sha256:40233cb4df04c70b7e4df41d46d0a67c3966cea80d929770f41104545e2820ac","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"path/filepath"},"kwargs":"sha256:44132aa8b3412daba7b0be0856b1b374d4dd21666b60327b8f21496cdc060ee9","body":"sha256:a6d196b558491e646be93f56a321f339068c64c76aa9d49bb18046e7f9c777a1"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-b3c32827","gen":"sha256:86d4ee96c2c9581a209d52dc2441f55d1c2f30d982d16fa6cdf02a899aa2e400","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"path/filepath"},"kwargs":"sha256:44132aa8b3412daba7b0be0856b1b374d4dd21666b60327b8f21496cdc060ee9","body":"sha256:a6d196b558491e646be93f56a321f339068c64c76aa9d49bb18046e7f9c777a1"}
 import "path/filepath"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-b3c32827","gen":"sha256:40233cb4df04c70b7e4df41d46d0a67c3966cea80d929770f41104545e2820ac","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"crypto/sha256"},"kwargs":"sha256:53b00b4574330e4a3e068f246c52888018b84fc439a174ea9629ddd745187e1f","body":"sha256:449ec1ed24bf227b1713290d01a3cedc4fc91ebc26ceac7be6fe2ad3eedd60a1"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-b3c32827","gen":"sha256:86d4ee96c2c9581a209d52dc2441f55d1c2f30d982d16fa6cdf02a899aa2e400","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"crypto/sha256"},"kwargs":"sha256:53b00b4574330e4a3e068f246c52888018b84fc439a174ea9629ddd745187e1f","body":"sha256:449ec1ed24bf227b1713290d01a3cedc4fc91ebc26ceac7be6fe2ad3eedd60a1"}
 import "crypto/sha256"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-b3c32827","gen":"sha256:40233cb4df04c70b7e4df41d46d0a67c3966cea80d929770f41104545e2820ac","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"encoding/hex"},"kwargs":"sha256:578dc28d5dc8c2d2108ca694ea954a0fdafadfd6552b75612ca583a4350b5934","body":"sha256:5b4bad0c96848696f832da102bacefeeafa1eec6d331d5241ac31b3f4b803432"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-b3c32827","gen":"sha256:86d4ee96c2c9581a209d52dc2441f55d1c2f30d982d16fa6cdf02a899aa2e400","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/run_specs_run.go","path":"encoding/hex"},"kwargs":"sha256:578dc28d5dc8c2d2108ca694ea954a0fdafadfd6552b75612ca583a4350b5934","body":"sha256:5b4bad0c96848696f832da102bacefeeafa1eec6d331d5241ac31b3f4b803432"}
 import "encoding/hex"
 
 // /sedum:addImport
 
 // sedum:anchor:decls
-// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-09442ec1","gen":"sha256:d2f512e5092de1235964160bf3ff6b8dc5db74931ae7a93862f0c9c03909d6a6","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/run_specs_run.go","name":"runRunSpecs"},"kwargs":"sha256:8cc52db1670ff3a47a2856c8ca9170b218b4df7dea540178b54d7367429fcd34","body":"sha256:9bb266239cc0082421d7ecdf6c42c9c3f960c01434719b4385357fa96c1ccb37"}
+// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-09442ec1","gen":"sha256:955c7bebc13b68f6b75af095e15e4fb496563ee62b516cacad9836ff352452d2","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/run_specs_run.go","name":"runRunSpecs"},"kwargs":"sha256:c0a50b7c0ece265115cfdbb240983c4a26668183088b0e13d3f2a1616286cdfe","body":"sha256:19164b1cf72accf36ea4483743f5852aa2eb9f4fa12b5c44a823ef773cf56625"}
 func runRunSpecs(out io.Writer, cmd *cobra.Command, args []string) error {
 	r, err := openRepo(cmd)
 	if err != nil {
 		return err
 	}
-	id, _ := cmd.Flags().GetString("record")
-	if id == "" {
-		return errors.New("required flag(s) \"record\" not set")
+	values, _ := cmd.Flags().GetStringArray("records")
+	var ids []string
+	for _, value := range values {
+		for _, piece := range strings.Split(value, ",") {
+			if piece != "" {
+				ids = append(ids, piece)
+			}
+		}
 	}
-	rec, _, err := r.resolve(id)
-	if err != nil {
-		return err
-	}
-	if !r.Config.RunAssociatedSpecsOnComplete || len(rec.AssociatedSpecs) == 0 {
+	if len(ids) == 0 {
+		id, _ := cmd.Flags().GetString("record")
+		if id == "" {
+			return errors.New("required flag(s) \"record\" not set")
+		}
+		rec, _, err := r.resolve(id)
+		if err != nil {
+			return err
+		}
+		if !r.Config.RunAssociatedSpecsOnComplete || len(rec.AssociatedSpecs) == 0 {
+			return nil
+		}
+		fmt.Fprintf(out, "\nRunning %d associated spec(s) for %s...\n\n", len(rec.AssociatedSpecs), id)
+		cache := make(specResults)
+		seedVerifiedSpecs(r, rec.AssociatedSpecs, cache)
+		_, failed, _ := runRecordSpecs(out, r, rec, cache)
+		if failed {
+			return errors.New("one or more associated specs failed — commit blocked")
+		}
+		fmt.Fprintf(out, "All associated specs passed.\n\n")
 		return nil
 	}
-	fmt.Fprintf(out, "\nRunning %d associated spec(s) for %s...\n\n", len(rec.AssociatedSpecs), id)
-	_, failed, _ := runRecordSpecs(out, r, rec, nil)
-	if failed {
-		return errors.New("one or more associated specs failed — commit blocked")
+	recs := make([]*record.Record, 0, len(ids))
+	for _, id := range ids {
+		rec, _, err := r.resolve(id)
+		if err != nil {
+			return err
+		}
+		recs = append(recs, rec)
+	}
+	if !r.Config.RunAssociatedSpecsOnComplete {
+		return nil
+	}
+	var withSpecs []*record.Record
+	for _, rec := range recs {
+		if len(rec.AssociatedSpecs) > 0 {
+			withSpecs = append(withSpecs, rec)
+		}
+	}
+	plan := planSpecRuns(r, withSpecs)
+	results := make(specResults)
+	seedVerifiedSpecs(r, plan.Specs, results)
+	if len(plan.Specs) > 0 {
+		fmt.Fprintf(out, "\nRunning %d distinct associated spec(s) for %d record(s)...\n\n", len(plan.Specs), len(plan.Keys))
+		runSpecList(out, r, plan.Specs, results)
+	}
+	var failed []string
+	for _, rec := range withSpecs {
+		for _, key := range plan.Keys[rec.ID] {
+			if !results[key] {
+				failed = append(failed, rec.ID)
+				break
+			}
+		}
+	}
+	if len(failed) > 0 {
+		return fmt.Errorf("associated specs failed for %s — commit blocked", strings.Join(failed, ", "))
 	}
 	fmt.Fprintf(out, "All associated specs passed.\n\n")
 	return nil
 }
 
 // /sedum:setFunction
-// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-52a59b1d","gen":"sha256:0b77513b12dbb3c72b844a8780c44937ea5b554404069c80e70f69392867c8b0","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/run_specs_run.go","name":"specCommandBase"},"kwargs":"sha256:382bf5d08a265f1297133d8c12707b6e49c7e96bd2d9a4cc3beb902b3ac1bcc4","body":"sha256:927a2613d7f0881bf7b4b7718523600a68a54b685112f558b50bd73318e89238"}
+// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-52a59b1d","gen":"sha256:ca1ff8d154cdd9637e44602ba85373cdbb8c4156dfe9d3270a6bd1c626eb05ad","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/run_specs_run.go","name":"specCommandBase"},"kwargs":"sha256:382bf5d08a265f1297133d8c12707b6e49c7e96bd2d9a4cc3beb902b3ac1bcc4","body":"sha256:927a2613d7f0881bf7b4b7718523600a68a54b685112f558b50bd73318e89238"}
 func specCommandBase(spec record.AssociatedSpec) (string, bool, bool) {
 	if spec.RunCommand != "" {
 		for i := 0; i+len("{{path}}") <= len(spec.RunCommand); i++ {
@@ -97,7 +152,7 @@ func specCommandBase(spec record.AssociatedSpec) (string, bool, bool) {
 }
 
 // /sedum:setFunction
-// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-5f67c78e","gen":"sha256:293a0ad01f58387e06f93229b4814a69a96cdab82b53708bf1ebca67edfc5d7f","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/run_specs_run.go","name":"runShell"},"kwargs":"sha256:f0e71d93c9939c6b528e2bb0c28f5f9383a52e3032034bf52b5efc125a1e4234","body":"sha256:df2b845e892cdb246d2059ceb36906e129e04903eb4bd33103a4c44d9944053e"}
+// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-5f67c78e","gen":"sha256:e5a32f8470a3fd32a5af3632661975487937a207ac3a952d2e0e13d42a847999","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/run_specs_run.go","name":"runShell"},"kwargs":"sha256:f0e71d93c9939c6b528e2bb0c28f5f9383a52e3032034bf52b5efc125a1e4234","body":"sha256:df2b845e892cdb246d2059ceb36906e129e04903eb4bd33103a4c44d9944053e"}
 func runShell(out io.Writer, dir string, command string) error {
 	cmd := exec.Command("sh", "-c", command)
 	cmd.Dir = dir
@@ -184,7 +239,7 @@ func runSpecList(out io.Writer, r *repo, specs []record.AssociatedSpec, cache sp
 }
 
 // /sedum:setFunction
-// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-b3c32827","gen":"sha256:40233cb4df04c70b7e4df41d46d0a67c3966cea80d929770f41104545e2820ac","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/run_specs_run.go","name":"specRunKey"},"kwargs":"sha256:58eb3b29e641856b52a219e4c9b9ab749918277f937918a1399fb42ea7bdde81","body":"sha256:153b5ebddd74b792ae96c5bb98842d7313e56c22352fb989184f734a89492f40"}
+// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-b3c32827","gen":"sha256:86d4ee96c2c9581a209d52dc2441f55d1c2f30d982d16fa6cdf02a899aa2e400","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/run_specs_run.go","name":"specRunKey"},"kwargs":"sha256:58eb3b29e641856b52a219e4c9b9ab749918277f937918a1399fb42ea7bdde81","body":"sha256:153b5ebddd74b792ae96c5bb98842d7313e56c22352fb989184f734a89492f40"}
 func specRunKey(r *repo, spec record.AssociatedSpec) (string, bool) {
 	command, skip := buildSpecCommand(spec)
 	if skip {
@@ -323,3 +378,44 @@ func runRecordSpecs(out io.Writer, r *repo, rec *record.Record, cache specResult
 type specResults map[string]bool
 
 // /sedum:setType
+// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-2b5ac47c","gen":"sha256:9d494ca856e50c38e79623dab4ef5ad7cd8bb7b7892211d94d6cfd9c27ce0e8a","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/run_specs_run.go","name":"seedVerifiedSpecs"},"kwargs":"sha256:8ea7908617929f49ab2af283f20a7632aec62709f2ab9e145d97d56b67867bd4","body":"sha256:088fd4af59672eea1e42f53f261173d60af1767429fecd90f4a4ea86bf598098"}
+func seedVerifiedSpecs(r *repo, specs []record.AssociatedSpec, cache specResults) {
+	announced := os.Getenv("PROVENANCE_VERIFIED_SPECS")
+	if announced == "" {
+		return
+	}
+	pieces := strings.Split(announced, ",")
+	if len(pieces) < 3 {
+		return
+	}
+	head, err := r.git("rev-parse", "HEAD")
+	if err != nil || pieces[0] != head {
+		return
+	}
+	tree, err := r.git("write-tree")
+	if err != nil || pieces[1] != tree {
+		return
+	}
+	verified := make(map[string]bool)
+	for _, digest := range pieces[2:] {
+		verified[digest] = true
+	}
+	for _, spec := range specs {
+		key, skip := specRunKey(r, spec)
+		if skip {
+			continue
+		}
+		if verified[specKeyDigest(key)] && cache != nil {
+			cache[key] = true
+		}
+	}
+}
+
+// /sedum:setFunction
+// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-f788c4b5","gen":"sha256:ac9120bd655d096182d09a6d9e17d7b1f9e2d5f6f9387eab47e5213a742438d2","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/run_specs_run.go","name":"specKeyDigest"},"kwargs":"sha256:c5802dd4709e3b3c198e356a7262975d5751bd1257383454215d0207ec5d76ff","body":"sha256:bcc0876e926503348bc67cd9cdc1eacf8a5f769354b8b117ec96498ece49eea4"}
+func specKeyDigest(key string) string {
+	sum := sha256.Sum256([]byte(key))
+	return hex.EncodeToString(sum[:])
+}
+
+// /sedum:setFunction

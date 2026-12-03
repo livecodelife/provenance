@@ -2,7 +2,7 @@ id: prov-2026-a0171e8e
 title: printCompleteSummary reports sealed and unsealed records
 type: imprint
 status: implemented
-version: 2
+version: 3
 reason: the batch completion tests changed on disk
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
@@ -32,9 +32,9 @@ affected_scope:
   - cmd/provenance/complete_multi_test.go
 forbidden_scope: []
 implements: prov-2026-22b77e30
-implements_version: 3
+implements_version: 9
 related: []
-sealed_at_sha: e02280a0f06e25b4dbca7992d910fee5f2ab1fcd
+sealed_at_sha: dfd0a860924548b4e4fa9233d3e5dbacba85ede0
 associated_specs:
   - path: cmd/provenance/complete_multi_test.go
     run_command: go test ./cmd/provenance/ -count=1
