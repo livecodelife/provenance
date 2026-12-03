@@ -336,7 +336,9 @@ provenance complete <id> <id> <id>                  # several records
 provenance complete --with-children <blueprint-id>  # every imprint of a blueprint, then the blueprint
 ```
 
-Each distinct spec (same command, same spec file content) runs once for the whole set. A record is sealed only if the specs it points at passed and did not change before it was sealed; a failing record stays open, the rest are sealed, and the command exits non-zero. With `--with-children` the blueprint is sealed last and only when every child was sealed. Each record gets the record file and evidence it would get on its own. With `commit_on_status_change: true` the sealed records are committed together, in one commit tagged with every `[id@version]`; if that commit is rejected, none of them is sealed and nothing stays staged.
+Each distinct spec (same command, same spec file content) runs once for the whole set. A record is sealed only if the specs it points at passed and did not change before it was sealed; a failing record stays open, the rest are sealed, and the command exits non-zero. With `--with-children` the blueprint is sealed last and only when every child was sealed. Within one `complete` a spec runs at most once, own specs and the overlap specs of sealed records together, and the `pre-commit` hook of the commit `complete` makes skips what already ran and passed (hand-made commits, `--force` and specs turned off behave as before).
+
+Each record gets the record file and evidence it would get on its own. With `commit_on_status_change: true` the sealed records are committed together, in one commit tagged with every `[id@version]`; if that commit is rejected, none of them is sealed and nothing stays staged.
 
 ## Record size limit
 
