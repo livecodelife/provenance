@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-584edf3a",
+      "gen": "sha256:3822444028bf96c51f05bd3859b981c669e662f33fe01ec936a2d4cf1a0f4530",
+      "created_at": "2026-12-03",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_multi_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func stageSeal(out io.Writer, r *repo, id string, plan specPlan, specRes specResults, overlapRes specResults, force bool) (pendingSeal, error) {\n\trec, doc, err := r.resolve(id)\n\tif err != nil {\n\t\treturn pendingSeal{}, err\n\t}\n\tids, err := r.Store.List()\n\tif err != nil {\n\t\treturn pendingSeal{}, err\n\t}\n\tvar all []*record.Record\n\tfor _, other := range ids {\n\t\tloaded, _, err := r.Store.Load(other)\n\t\tif err != nil {\n\t\t\treturn pendingSeal{}, err\n\t\t}\n\t\tall = append(all, loaded)\n\t}\n\tsha, err := r.git(\"rev-parse\", \"HEAD\")\n\tif err != nil {\n\t\tr.fail(\"Failed to get HEAD SHA: %v\", err)\n\t\treturn pendingSeal{}, err\n\t}\n\trelPath := r.recordPath(id)\n\tabsPath := filepath.Join(r.Root, relPath)\n\tsnapshot := snapshotFiles(absPath)\n\tnote := fmt.Sprintf(\"  The transition was rolled back — %s is unchanged (still %s).\", id, string(rec.Status))\n\trec.Status = \"implemented\"\n\trec.SealedAtSHA = strings.TrimSpace(sha)\n\tif err := r.Store.Save(rec, doc); err != nil {\n\t\tr.fail(\"Failed to save record: %v\", err)\n\t\trestoreFiles(snapshot)\n\t\treturn pendingSeal{}, err\n\t}\n\tif err := validateSealedRecord(r, rec, note); err != nil {\n\t\trestoreFiles(snapshot)\n\t\treturn pendingSeal{}, err\n\t}\n\tvar outcomes []specOutcome\n\tverified := false\n\tif !force \u0026\u0026 r.Config.RunAssociatedSpecsOnComplete \u0026\u0026 len(rec.AssociatedSpecs) \u003e 0 {\n\t\tverified = true\n\t\tif _, ok := plan.Keys[id]; ok {\n\t\t\toutcomes, err = verifyPlannedSpecs(r, rec, plan, specRes, note)\n\t\t} else {\n\t\t\toutcomes, err = runOwnSpecs(out, r, rec, specRes, note)\n\t\t}\n\t\tif err != nil {\n\t\t\trestoreFiles(snapshot)\n\t\t\treturn pendingSeal{}, err\n\t\t}\n\t}\n\tif err := overlapGate(out, r, rec, all, overlapRes, note); err != nil {\n\t\trestoreFiles(snapshot)\n\t\treturn pendingSeal{}, err\n\t}\n\tevidence, err := recordSealEvidence(out, r, rec, verified, force, note)\n\tif err != nil {\n\t\trestoreFiles(snapshot)\n\t\treturn pendingSeal{}, err\n\t}\n\treturn pendingSeal{\n\t\tRec:        rec,\n\t\tRecordPath: relPath,\n\t\tEvidence:   evidence,\n\t\tOutcomes:   outcomes,\n\t\tAll:        all,\n\t\tSnapshot:   snapshot,\n\t\tNote:       note,\n\t}, nil\n}\n",
+                "file": "cmd/provenance/complete_multi_run.go",
+                "name": "stageSeal"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "stageSeal"
+          },
+          "kwargs": {
+            "code": "func stageSeal(out io.Writer, r *repo, id string, plan specPlan, specRes specResults, overlapRes specResults, force bool) (pendingSeal, error) {\n\trec, doc, err := r.resolve(id)\n\tif err != nil {\n\t\treturn pendingSeal{}, err\n\t}\n\tids, err := r.Store.List()\n\tif err != nil {\n\t\treturn pendingSeal{}, err\n\t}\n\tvar all []*record.Record\n\tfor _, other := range ids {\n\t\tloaded, _, err := r.Store.Load(other)\n\t\tif err != nil {\n\t\t\treturn pendingSeal{}, err\n\t\t}\n\t\tall = append(all, loaded)\n\t}\n\tsha, err := r.git(\"rev-parse\", \"HEAD\")\n\tif err != nil {\n\t\tr.fail(\"Failed to get HEAD SHA: %v\", err)\n\t\treturn pendingSeal{}, err\n\t}\n\trelPath := r.recordPath(id)\n\tabsPath := filepath.Join(r.Root, relPath)\n\tsnapshot := snapshotFiles(absPath)\n\tnote := fmt.Sprintf(\"  The transition was rolled back — %s is unchanged (still %s).\", id, string(rec.Status))\n\trec.Status = \"implemented\"\n\trec.SealedAtSHA = strings.TrimSpace(sha)\n\tif err := r.Store.Save(rec, doc); err != nil {\n\t\tr.fail(\"Failed to save record: %v\", err)\n\t\trestoreFiles(snapshot)\n\t\treturn pendingSeal{}, err\n\t}\n\tif err := validateSealedRecord(r, rec, note); err != nil {\n\t\trestoreFiles(snapshot)\n\t\treturn pendingSeal{}, err\n\t}\n\tvar outcomes []specOutcome\n\tverified := false\n\tif !force \u0026\u0026 r.Config.RunAssociatedSpecsOnComplete \u0026\u0026 len(rec.AssociatedSpecs) \u003e 0 {\n\t\tverified = true\n\t\tif _, ok := plan.Keys[id]; ok {\n\t\t\toutcomes, err = verifyPlannedSpecs(r, rec, plan, specRes, note)\n\t\t} else {\n\t\t\toutcomes, err = runOwnSpecs(out, r, rec, specRes, note)\n\t\t}\n\t\tif err != nil {\n\t\t\trestoreFiles(snapshot)\n\t\t\treturn pendingSeal{}, err\n\t\t}\n\t}\n\tif err := overlapGate(out, r, rec, all, overlapRes, note); err != nil {\n\t\trestoreFiles(snapshot)\n\t\treturn pendingSeal{}, err\n\t}\n\tevidence, err := recordSealEvidence(out, r, rec, verified, force, note)\n\tif err != nil {\n\t\trestoreFiles(snapshot)\n\t\treturn pendingSeal{}, err\n\t}\n\treturn pendingSeal{\n\t\tRec:        rec,\n\t\tRecordPath: relPath,\n\t\tEvidence:   evidence,\n\t\tOutcomes:   outcomes,\n\t\tAll:        all,\n\t\tSnapshot:   snapshot,\n\t\tNote:       note,\n\t}, nil\n}\n",
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "stageSeal"
+          },
+          "kwargs_hash": "sha256:cd31fe54db28a2e00feb1455b9e9f81c2c8cd98ba686e04bfe521b715127a1cf",
+          "body": "sha256:a577c997a08c77762775153b333d1f8bc02535a7aba517b3253c5b118a042ef0"
+        }
+      ]
+    }
+  ]
+}

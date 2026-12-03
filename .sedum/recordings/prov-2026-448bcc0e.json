@@ -10,7 +10,7 @@
   "records": [
     {
       "record_id": "prov-2026-448bcc0e",
-      "gen": "sha256:889c53b7b34a22ed4b3f6c1fe9fd3b5cc343ee012fd217aa14f6ff981378848c",
+      "gen": "sha256:e9f71cacbf8de6446ae62b75de4c084a2753416aa79ee518013a61c8d9c88653",
       "created_at": "2026-12-01",
       "files": [
         {
@@ -30,7 +30,7 @@
             {
               "action": "setFunction",
               "kwargs": {
-                "code": "func sealRecord(out io.Writer, r *repo, id string, plan specPlan, specRes specResults, overlapRes specResults, force bool) error {\n\trec, doc, err := r.resolve(id)\n\tif err != nil {\n\t\treturn err\n\t}\n\tids, err := r.Store.List()\n\tif err != nil {\n\t\treturn err\n\t}\n\tall := make([]*record.Record, 0, len(ids))\n\tfor _, other := range ids {\n\t\tloaded, _, err := r.Store.Load(other)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tall = append(all, loaded)\n\t}\n\theadOut, err := r.git(\"rev-parse\", \"HEAD\")\n\tif err != nil {\n\t\tr.fail(\"Failed to get HEAD SHA: %v\", err)\n\t\treturn err\n\t}\n\tsha := strings.TrimSpace(headOut)\n\trelPath := r.recordPath(id)\n\tsnapshot := snapshotFiles(filepath.Join(r.Root, relPath))\n\toriginalStatus := rec.Status\n\tnote := fmt.Sprintf(\"  The transition was rolled back — %s is unchanged (still %s).\", id, originalStatus)\n\trec.Status = \"implemented\"\n\trec.SealedAtSHA = sha\n\tif err := r.Store.Save(rec, doc); err != nil {\n\t\tr.fail(\"Failed to save record: %v\", err)\n\t\trestoreFiles(snapshot)\n\t\treturn err\n\t}\n\tif err := validateSealedRecord(r, rec, note); err != nil {\n\t\trestoreFiles(snapshot)\n\t\treturn err\n\t}\n\tvar outcomes []specOutcome\n\tverified := false\n\tif !force \u0026\u0026 r.Config.RunAssociatedSpecsOnComplete \u0026\u0026 len(rec.AssociatedSpecs) \u003e 0 {\n\t\tverified = true\n\t\tif _, ok := plan.Keys[id]; ok {\n\t\t\toutcomes, err = verifyPlannedSpecs(r, rec, plan, specRes, note)\n\t\t} else {\n\t\t\toutcomes, err = runOwnSpecs(out, r, rec, specRes, note)\n\t\t}\n\t\tif err != nil {\n\t\t\trestoreFiles(snapshot)\n\t\t\treturn err\n\t\t}\n\t}\n\tif err := overlapGate(out, r, rec, all, overlapRes, note); err != nil {\n\t\trestoreFiles(snapshot)\n\t\treturn err\n\t}\n\tevidence, err := recordSealEvidence(out, r, rec, verified, force, note)\n\tif err != nil {\n\t\trestoreFiles(snapshot)\n\t\treturn err\n\t}\n\tif err := commitSealedRecord(r, rec, relPath, evidence, note); err != nil {\n\t\trestoreFiles(snapshot)\n\t\tr.unstage(relPath)\n\t\treturn err\n\t}\n\treconcileQuietly(r)\n\tprintSealResult(out, rec, outcomes)\n\tpendingChildrenWarning(out, rec, all)\n\treturn nil\n}",
+                "code": "func sealRecord(out io.Writer, r *repo, id string, plan specPlan, specRes specResults, overlapRes specResults, force bool) error {\n\tpending, err := stageSeal(out, r, id, plan, specRes, overlapRes, force)\n\tif err != nil {\n\t\treturn err\n\t}\n\tif err := commitSealedRecord(r, pending.Rec, pending.RecordPath, pending.Evidence, pending.Note); err != nil {\n\t\trestoreFiles(pending.Snapshot)\n\t\tr.unstage(pending.RecordPath)\n\t\treturn err\n\t}\n\tfinishSeal(out, r, pending)\n\treturn nil\n}",
                 "file": "cmd/provenance/complete_multi_run.go",
                 "name": "sealRecord"
               }
@@ -50,12 +50,12 @@
             "name": "sealRecord"
           },
           "kwargs": {
-            "code": "func sealRecord(out io.Writer, r *repo, id string, plan specPlan, specRes specResults, overlapRes specResults, force bool) error {\n\trec, doc, err := r.resolve(id)\n\tif err != nil {\n\t\treturn err\n\t}\n\tids, err := r.Store.List()\n\tif err != nil {\n\t\treturn err\n\t}\n\tall := make([]*record.Record, 0, len(ids))\n\tfor _, other := range ids {\n\t\tloaded, _, err := r.Store.Load(other)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tall = append(all, loaded)\n\t}\n\theadOut, err := r.git(\"rev-parse\", \"HEAD\")\n\tif err != nil {\n\t\tr.fail(\"Failed to get HEAD SHA: %v\", err)\n\t\treturn err\n\t}\n\tsha := strings.TrimSpace(headOut)\n\trelPath := r.recordPath(id)\n\tsnapshot := snapshotFiles(filepath.Join(r.Root, relPath))\n\toriginalStatus := rec.Status\n\tnote := fmt.Sprintf(\"  The transition was rolled back — %s is unchanged (still %s).\", id, originalStatus)\n\trec.Status = \"implemented\"\n\trec.SealedAtSHA = sha\n\tif err := r.Store.Save(rec, doc); err != nil {\n\t\tr.fail(\"Failed to save record: %v\", err)\n\t\trestoreFiles(snapshot)\n\t\treturn err\n\t}\n\tif err := validateSealedRecord(r, rec, note); err != nil {\n\t\trestoreFiles(snapshot)\n\t\treturn err\n\t}\n\tvar outcomes []specOutcome\n\tverified := false\n\tif !force \u0026\u0026 r.Config.RunAssociatedSpecsOnComplete \u0026\u0026 len(rec.AssociatedSpecs) \u003e 0 {\n\t\tverified = true\n\t\tif _, ok := plan.Keys[id]; ok {\n\t\t\toutcomes, err = verifyPlannedSpecs(r, rec, plan, specRes, note)\n\t\t} else {\n\t\t\toutcomes, err = runOwnSpecs(out, r, rec, specRes, note)\n\t\t}\n\t\tif err != nil {\n\t\t\trestoreFiles(snapshot)\n\t\t\treturn err\n\t\t}\n\t}\n\tif err := overlapGate(out, r, rec, all, overlapRes, note); err != nil {\n\t\trestoreFiles(snapshot)\n\t\treturn err\n\t}\n\tevidence, err := recordSealEvidence(out, r, rec, verified, force, note)\n\tif err != nil {\n\t\trestoreFiles(snapshot)\n\t\treturn err\n\t}\n\tif err := commitSealedRecord(r, rec, relPath, evidence, note); err != nil {\n\t\trestoreFiles(snapshot)\n\t\tr.unstage(relPath)\n\t\treturn err\n\t}\n\treconcileQuietly(r)\n\tprintSealResult(out, rec, outcomes)\n\tpendingChildrenWarning(out, rec, all)\n\treturn nil\n}",
+            "code": "func sealRecord(out io.Writer, r *repo, id string, plan specPlan, specRes specResults, overlapRes specResults, force bool) error {\n\tpending, err := stageSeal(out, r, id, plan, specRes, overlapRes, force)\n\tif err != nil {\n\t\treturn err\n\t}\n\tif err := commitSealedRecord(r, pending.Rec, pending.RecordPath, pending.Evidence, pending.Note); err != nil {\n\t\trestoreFiles(pending.Snapshot)\n\t\tr.unstage(pending.RecordPath)\n\t\treturn err\n\t}\n\tfinishSeal(out, r, pending)\n\treturn nil\n}",
             "file": "cmd/provenance/complete_multi_run.go",
             "name": "sealRecord"
           },
-          "kwargs_hash": "sha256:6a13f6bbdfbd9040bd1c1674b699375355b0a1796352ccc54227968b06d61370",
-          "body": "sha256:6cc132958497ed3c533e18f284a9e4242e92de43fbbccd6e76237019c7a22bd0"
+          "kwargs_hash": "sha256:207561c0736b588f339f8a495e6d84575caa6d61ea6706e6466d28c012174ebe",
+          "body": "sha256:40f339ad7ea8d722f00dc769b52a420babfba8272fecabf9c8b7cc26edfbbc9d"
         }
       ]
     }

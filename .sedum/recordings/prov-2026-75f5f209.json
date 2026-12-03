@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-75f5f209",
+      "gen": "sha256:bc2410febf3f6ec307bc2324ce71b4078d347fbbff23c011d076da488fb48021",
+      "created_at": "2026-12-03",
+      "files": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "complete_multi_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func finishSeal(out io.Writer, r *repo, p pendingSeal) {\n\treconcileQuietly(r)\n\tprintSealResult(out, p.Rec, p.Outcomes)\n\tpendingChildrenWarning(out, p.Rec, p.All)\n}",
+                "file": "cmd/provenance/complete_multi_run.go",
+                "name": "finishSeal"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/complete_multi_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "finishSeal"
+          },
+          "kwargs": {
+            "code": "func finishSeal(out io.Writer, r *repo, p pendingSeal) {\n\treconcileQuietly(r)\n\tprintSealResult(out, p.Rec, p.Outcomes)\n\tpendingChildrenWarning(out, p.Rec, p.All)\n}",
+            "file": "cmd/provenance/complete_multi_run.go",
+            "name": "finishSeal"
+          },
+          "kwargs_hash": "sha256:c025e5f25294ac57875c1be4f760617048bda2333012e839f85d20a39f00843a",
+          "body": "sha256:8781cf8936145ed90a29f9212aacc2085e27f54b01fd6799e8b77df89db693db"
+        }
+      ]
+    }
+  ]
+}
