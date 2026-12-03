@@ -1,0 +1,36 @@
+id: prov-2026-e77bb3d3
+title: remote.Pacing
+type: imprint
+status: open
+version: 1
+reason: ""
+created_at: "2026-12-03"
+author: calebcowen@gmail.com
+intent: Pacing is the set of options that control how a Client spaces its writes and waits out a rate limit.
+constraints:
+  - Pacing is an exported struct type with six exported fields, declared in the order Interval, MaxWait, Backoff, Sleep, Now, Notify; the fields carry no struct tags.
+  - Field Interval is a time.Duration, the minimum gap between the end of one write and the start of the next; zero means no gap.
+  - Field MaxWait is a time.Duration, the total time a client may spend waiting out rate limits across all its writes; zero means a rate-limited write is never retried.
+  - Field Backoff is a time.Duration, the first wait when the server gives no timing; zero means 5 seconds.
+  - Field Sleep is a function with parameters ctx (a context.Context) and d (a time.Duration), returning an error; nil means a real sleep that ends early with the context's error.
+  - Field Now is a function with no parameters returning a time.Time; nil means the current time.
+  - Field Notify is a function with parameters wait (a time.Duration), attempt (an int) and err (an error), returning nothing; nil means silent.
+  - Notify is called before each wait with the wait about to happen, the attempt number starting at 1 for the first retry of the current write, and the rate-limit failure.
+  - This unit declares only the type; the behaviour of the fields is carried out by other units.
+  - context.Context comes from the standard-library package context, imported as a value.
+  - time.Duration and time.Time come from the standard-library package time, imported as a value.
+  - This unit imports, each as a value, the packages context and time, and adds no other imports to the file.
+affected_scope:
+  - remote/ratelimit.go
+  - remote/ratelimit_test.go
+forbidden_scope: []
+implements: prov-2026-fe19dbf4
+implements_version: 9
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: remote/ratelimit_test.go
+    run_command: go test ./remote/ -count=1
+associated_traces: []
+monitors: []
+tags: []
