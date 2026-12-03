@@ -197,6 +197,8 @@ what each one implements. Versions you create there are marked as made in the UI
 | `import` says a version differs between the server and this repository | Both sides have the same version number with different content. `revise` the record locally, then publish. |
 | Versions published but no commit shown | The repository was cloned shallow. Use `fetch-depth: 0` in CI or `git fetch --unshallow`. |
 | The CI Plan step passes but nothing is published | `PROVISIO_PUBLISH` is not `true`. That is the intended first stage. |
+| `rate limited by your PDS; waiting …` while publishing | Your PDS limits how fast records can be written. `publish` paces its writes (one a second) and waits out the limit, using the time the server gives. Nothing to do. |
+| `publish paused: your PDS is rate limiting writes …` | The limit outlasted the wait (10 minutes by default). What was written is kept; run the same command again later and it resumes. Set `PROVISIO_PUBLISH_MAX_WAIT` (for example `30m`) to wait longer, or `PROVISIO_PUBLISH_INTERVAL` (for example `2s`, `0` for none) to change the pace. |
 
 ## Open points
 
