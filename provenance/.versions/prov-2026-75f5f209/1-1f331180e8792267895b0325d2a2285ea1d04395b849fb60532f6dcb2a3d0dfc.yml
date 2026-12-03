@@ -1,0 +1,35 @@
+id: prov-2026-75f5f209
+version: 1
+content_hash: sha256:1f331180e8792267895b0325d2a2285ea1d04395b849fb60532f6dcb2a3d0dfc
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-03T17:18:14Z"
+spec_hashes:
+  - sha256:df1d036cbbf3df46e2045071e082245ece204c7f53ecf0a4e022bff9bb228f47
+content:
+  id: prov-2026-75f5f209
+  title: finishSeal reports a record whose seal is committed
+  type: imprint
+  created_at: "2026-12-03"
+  author: calebcowen@gmail.com
+  intent: The finishSeal function finishes a sealed record after the commit step by reconciling file permissions and printing the seal result and the pending-children warning.
+  constraints:
+    - The function lives in cmd/provenance/complete_multi_run.go, package main
+    - The function adds no imports of its own
+    - The function finishSeal takes, in order, an output writer, a pointer to the repo and a pendingSeal
+    - The function returns nothing
+    - The pendingSeal type is defined in complete_multi_run.go; its fields used here are Rec, a record pointer, Outcomes, a list of specOutcome values, and All, a list of record pointers
+    - The repo type is defined in common_run.go
+    - It first calls reconcileQuietly, defined in reconcile_run.go, which takes the repo and returns nothing
+    - It then calls printSealResult, defined in complete_multi_run.go, which takes the output writer, the record and the list of specOutcome values and returns nothing, with the pendingSeal Rec and Outcomes
+    - It then calls pendingChildrenWarning, defined in complete_multi_run.go, which takes the output writer, the record and the list of all records and returns nothing, with the pendingSeal Rec and All
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_batch_commit_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 4
+  associated_specs:
+    - path: cmd/provenance/complete_batch_commit_test.go
+  tags:
+    - cli
