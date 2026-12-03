@@ -58,7 +58,7 @@ affected_scope:
   - cmd/provenance/complete_test.go
 forbidden_scope: []
 implements: prov-2026-22b77e30
-implements_version: 3
+implements_version: 6
 related: []
 sealed_at_sha: ""
 associated_specs:
