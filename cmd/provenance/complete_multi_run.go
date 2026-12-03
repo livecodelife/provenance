@@ -546,7 +546,7 @@ func runOwnSpecs(out io.Writer, r *repo, rec *record.Record, results specResults
 }
 
 // /sedum:setFunction
-// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-584edf3a","gen":"sha256:3822444028bf96c51f05bd3859b981c669e662f33fe01ec936a2d4cf1a0f4530","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/complete_multi_run.go","name":"stageSeal"},"kwargs":"sha256:cd31fe54db28a2e00feb1455b9e9f81c2c8cd98ba686e04bfe521b715127a1cf","body":"sha256:a577c997a08c77762775153b333d1f8bc02535a7aba517b3253c5b118a042ef0"}
+// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-584edf3a","gen":"sha256:d46d4a75240e499ed4dd8f99599638ac40f3fe3cfabde3dbadec5454b7885f8d","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/complete_multi_run.go","name":"stageSeal"},"kwargs":"sha256:cd31fe54db28a2e00feb1455b9e9f81c2c8cd98ba686e04bfe521b715127a1cf","body":"sha256:a577c997a08c77762775153b333d1f8bc02535a7aba517b3253c5b118a042ef0"}
 func stageSeal(out io.Writer, r *repo, id string, plan specPlan, specRes specResults, overlapRes specResults, force bool) (pendingSeal, error) {
 	rec, doc, err := r.resolve(id)
 	if err != nil {
