@@ -1,0 +1,44 @@
+id: prov-2026-3578f662
+version: 1
+content_hash: sha256:502924471e605ef88ecbe93cc0c4d384ea9538eb424f8fae4330fdcbccaf05c0
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-03T19:12:14Z"
+spec_hashes:
+  - sha256:e1929df33fb2fb7321388c1d8d19901c991bcde9b577a54e0840fb36b4b6c705
+content:
+  id: prov-2026-3578f662
+  title: remote.Client.paced
+  type: imprint
+  created_at: "2026-12-03"
+  author: calebcowen@gmail.com
+  intent: The paced method runs one write, waiting out and retrying rate-limit failures within the wait budget.
+  constraints:
+    - paced is an unexported method with a pointer receiver of type Client, with parameters ctx (a context.Context) and fn (a function with no parameters returning an error), returning an error.
+    - The attempt count starts at 0 on every call to paced; the client's waited field is not reset by paced.
+    - 'Step 1: call the client''s pace method with ctx; when it fails, return that error without calling fn.'
+    - pace is a method of Client defined elsewhere in package remote with one parameter, a context.Context, returning an error.
+    - 'Step 2: call fn, then set the client''s last field to the current time, the result of the Now field of the client''s Pacing when it is not nil and time.Now() otherwise; this happens after every call to fn, whether it succeeded or not.'
+    - 'Step 3: when fn returns nil, paced returns nil.'
+    - 'Step 4: when RateLimitWait, called with fn''s error, reports false, or when the MaxWait field of the client''s Pacing is zero or less, paced returns fn''s error itself, unchanged and not wrapped.'
+    - RateLimitWait is a function defined elsewhere in package remote with one parameter, an error, returning a time.Duration and a bool.
+    - 'Step 5: otherwise the attempt count goes up by one, and the wait is the duration RateLimitWait returned when it is above zero, else the result of backoffWait called with the Backoff field of the client''s Pacing and the attempt count.'
+    - backoffWait is a function defined elsewhere in package remote with parameters base (a time.Duration) and attempt (an int), returning a time.Duration.
+    - 'Step 6: when the client''s waited field plus the wait is more than MaxWait (a total equal to MaxWait is allowed), paced returns a pointer to a RateLimitedError whose Waited is the client''s waited field and whose Err is fn''s error, without waiting and without calling Notify.'
+    - RateLimitedError is a struct type defined elsewhere in package remote with the time.Duration field Waited and the error field Err.
+    - 'Step 7: otherwise, when the Notify field is not nil, call it with the wait, the attempt count and fn''s error.'
+    - 'Step 8: call sleepFor with ctx, the client''s Pacing value and the wait; when it returns an error, paced returns that error and does not call fn again; the waited field is not increased in that case.'
+    - sleepFor is a function defined elsewhere in package remote with parameters ctx (a context.Context), p (a Pacing value) and d (a time.Duration), returning an error.
+    - 'Step 9: after a completed wait, add the wait to the client''s waited field, then go back to step 2 (the retry does not call pace again, and a further failure repeats steps 3 to 9).'
+    - The loop has no limit on the number of attempts other than the MaxWait budget.
+    - Client is a struct type defined elsewhere in package remote with the exported field Pacing and the unexported fields last (a time.Time) and waited (a time.Duration); Pacing has the fields MaxWait, Backoff, Now and Notify, where Notify takes a time.Duration, an int and an error and returns nothing.
+    - context.Context comes from the standard-library package context, and time.Now, time.Time and time.Duration from the standard-library package time, both already imported by another unit.
+    - This unit adds no imports to the file.
+  affected_scope:
+    - remote/ratelimit.go
+    - remote/ratelimit_test.go
+  implements: prov-2026-fe19dbf4
+  implements_version: 9
+  associated_specs:
+    - path: remote/ratelimit_test.go
