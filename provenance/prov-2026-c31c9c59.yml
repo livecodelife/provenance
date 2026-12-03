@@ -1,8 +1,8 @@
 id: prov-2026-c31c9c59
 title: provenance run-specs command wiring
 status: open
-version: 10
-reason: the batch completion tests changed on disk
+version: 11
+reason: one requirement per constraint, name parameters and defining files, name the batch spec
 created_at: "2026-10-15"
 author: calebcowen@gmail.com
 intent: 'The wiring of the provenance run-specs command: a top-level command that is described (use and short description), registered on the root command in cmd/provenance/main.go by a root AddCommand call of newRunSpecsCmd() with no arguments, and run by calling runRunSpecs.'
@@ -28,6 +28,7 @@ constraints:
   - 'The flag records has the usage text: Records whose associated specs to run once, shared specs deduplicated (used by the pre-commit hook)'
   - The flag records has no short form
   - The flag records defaults to nil
+  - cmd/provenance/complete_batch_commit_test.go is the spec
 affected_scope:
   - cmd/provenance/run_specs_cmd.go
   - cmd/provenance/run_specs_test.go

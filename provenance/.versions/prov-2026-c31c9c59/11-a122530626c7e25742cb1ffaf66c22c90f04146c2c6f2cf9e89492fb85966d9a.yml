@@ -1,0 +1,52 @@
+id: prov-2026-c31c9c59
+version: 11
+content_hash: sha256:a122530626c7e25742cb1ffaf66c22c90f04146c2c6f2cf9e89492fb85966d9a
+parent_hash: sha256:ab2297b8cb05e93909444ff81a043d40f49531b49b332d4a1cbf9b9e6a8dcb74
+reason: one requirement per constraint, name parameters and defining files, name the batch spec
+author: calebcowen@gmail.com
+created_at: "2026-12-03T17:23:33Z"
+spec_hashes:
+  - sha256:16b8198d89b5e68ca307c67f4a343bc1436f382a898a235b1705834d8ab9c73e
+  - sha256:e73e7c13d4ca3ebaf96c49cb44f975a8addc229e336d2e4156d19cc590bc9248
+content:
+  id: prov-2026-c31c9c59
+  title: provenance run-specs command wiring
+  type: imprint
+  created_at: "2026-10-15"
+  author: calebcowen@gmail.com
+  intent: 'The wiring of the provenance run-specs command: a top-level command that is described (use and short description), registered on the root command in cmd/provenance/main.go by a root AddCommand call of newRunSpecsCmd() with no arguments, and run by calling runRunSpecs.'
+  constraints:
+    - The wiring lives in cmd/provenance/run_specs_cmd.go, package main
+    - The function newRunSpecsCmd takes no arguments
+    - The function newRunSpecsCmd returns a pointer to a cobra command
+    - The file run_specs_cmd.go imports github.com/spf13/cobra as a value
+    - 'The command is used as: run-specs'
+    - 'The command''s short description is: Run a record''s associated specs (used by the pre-commit hook)'
+    - The command accepts no positional arguments
+    - 'The command has a string flag record with the usage text: Record whose associated specs to run'
+    - The flag record has no short form
+    - The flag record defaults to the empty string
+    - The run function calls runRunSpecs, defined in run_specs_run.go, with the command's output writer, the command and the positional args
+    - The run function returns the error of runRunSpecs unchanged
+    - cmd/provenance/run_specs_test.go is the spec
+    - The command is a top-level command
+    - The command is registered on the root command in cmd/provenance/main.go
+    - The registration in main.go calls newRunSpecsCmd with no arguments
+    - The registration in main.go is a call of the root command's AddCommand method
+    - The command has a string slice flag records, the cobra StringSlice kind whose values are comma separated, and not the StringArray kind
+    - 'The flag records has the usage text: Records whose associated specs to run once, shared specs deduplicated (used by the pre-commit hook)'
+    - The flag records has no short form
+    - The flag records defaults to nil
+    - cmd/provenance/complete_batch_commit_test.go is the spec
+  affected_scope:
+    - cmd/provenance/run_specs_cmd.go
+    - cmd/provenance/run_specs_test.go
+    - cmd/provenance/main.go
+    - cmd/provenance/complete_batch_commit_test.go
+  implements: prov-2026-409e803e
+  implements_version: 14
+  associated_specs:
+    - path: cmd/provenance/run_specs_test.go
+    - path: cmd/provenance/complete_batch_commit_test.go
+  tags:
+    - cli
