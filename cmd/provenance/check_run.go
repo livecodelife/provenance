@@ -21,11 +21,11 @@ import "fmt"
 import "strings"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-8a4ab260","gen":"sha256:a7dc5997876799228c9784085c7d65d3a338fbc1a0c47b317da66a8e506c0dc6","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/check_run.go","path":"github.com/livecodelife/provenance/lint"},"kwargs":"sha256:40fd44ebf11e33ee82f78ac85e0c08b4734c16aa57af4776a8728d7ca1875369","body":"sha256:9abff5a2d82dd8a4177704699227186fed48d7e0d093d2d2d5c565b09ff787d7"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-8a4ab260","gen":"sha256:bcddec78c1a07428b9773b2d252dceb5857cc27b76d8beab5d547f7f6035515c","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/check_run.go","path":"github.com/livecodelife/provenance/lint"},"kwargs":"sha256:40fd44ebf11e33ee82f78ac85e0c08b4734c16aa57af4776a8728d7ca1875369","body":"sha256:9abff5a2d82dd8a4177704699227186fed48d7e0d093d2d2d5c565b09ff787d7"}
 import "github.com/livecodelife/provenance/lint"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-8a4ab260","gen":"sha256:a7dc5997876799228c9784085c7d65d3a338fbc1a0c47b317da66a8e506c0dc6","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/check_run.go","path":"github.com/livecodelife/provenance/scope"},"kwargs":"sha256:3e6627102947a22f3bfb35e2e327e2d1b27a3a12dc196a29243b0a535683506d","body":"sha256:4ec0116f2b0d829a4ed0e1f2a40f17d465f6f981c35c8fd5427721c94a450e53"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-8a4ab260","gen":"sha256:bcddec78c1a07428b9773b2d252dceb5857cc27b76d8beab5d547f7f6035515c","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/check_run.go","path":"github.com/livecodelife/provenance/scope"},"kwargs":"sha256:3e6627102947a22f3bfb35e2e327e2d1b27a3a12dc196a29243b0a535683506d","body":"sha256:4ec0116f2b0d829a4ed0e1f2a40f17d465f6f981c35c8fd5427721c94a450e53"}
 import "github.com/livecodelife/provenance/scope"
 
 // /sedum:addImport
@@ -240,7 +240,7 @@ func runCheck(out io.Writer, cmd *cobra.Command, args []string) error {
 }
 
 // /sedum:setFunction
-// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-8a4ab260","gen":"sha256:a7dc5997876799228c9784085c7d65d3a338fbc1a0c47b317da66a8e506c0dc6","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/check_run.go","name":"checkChange"},"kwargs":"sha256:e528d7ae22f824f27cb219bb8f1e18bbd0e9cfd51b8cdb3f6752d81e0770fd0b","body":"sha256:a0ee27d4f91a9c75b3cbf48b91d9da16f0b2743c1a200145ec4d3753c0a95cb9"}
+// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-8a4ab260","gen":"sha256:bcddec78c1a07428b9773b2d252dceb5857cc27b76d8beab5d547f7f6035515c","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/check_run.go","name":"checkChange"},"kwargs":"sha256:5ea5b1dd6678e389bd3e0fccdc6a8e15a4e8bd7f11e11511ef37a2c8c527109b","body":"sha256:ac3908708aead9630f44539b458515af4f3326c402f206357a8b2c297a7703e8"}
 func checkChange(r *repo, base, tree string, changed []string, message string, manifestIDs ...map[string]bool) ([]violation, error) {
 	store := &record.FilesStore{Root: tree, CacheRoot: r.Root, Dir: r.Config.Dir, SpecRoot: tree}
 	shared, _ := loadShared(r)
@@ -364,6 +364,16 @@ func checkChange(r *repo, base, tree string, changed []string, message string, m
 
 		own := r.Config.Dir + "/" + rec.ID + ".yml"
 		baseOwn, hasBaseOwn := headRecord(r, base, own)
+
+		stagesOwn := false
+		for _, p := range changed {
+			if p == own {
+				stagesOwn = true
+			}
+		}
+		completion := stagesOwn && hasBaseOwn && baseOwn != nil && baseOwn.Status != record.StatusImplemented
+		siblingCompletion := completion && rec.Status == record.StatusImplemented
+
 		var enforce []string
 		for _, p := range nonExcluded {
 			if p == manifestPath {
@@ -380,19 +390,19 @@ func checkChange(r *repo, base, tree string, changed []string, message string, m
 					continue
 				}
 			}
+			if other := recordFileID(r, p); other != "" && other != rec.ID && tagIDs[other] && siblingCompletion {
+				if oldOther, ok := headRecord(r, base, p); ok && oldOther != nil && oldOther.Status != record.StatusImplemented {
+					if stagedOther, _, err := store.Load(other); err == nil && stagedOther != nil && stagedOther.Status == record.StatusImplemented {
+						continue
+					}
+				}
+			}
 			enforce = append(enforce, p)
 		}
 		if len(enforce) == 0 {
 			continue
 		}
 
-		stagesOwn := false
-		for _, p := range changed {
-			if p == own {
-				stagesOwn = true
-			}
-		}
-		completion := stagesOwn && hasBaseOwn && baseOwn != nil && baseOwn.Status != record.StatusImplemented
 		if rec.Status == record.StatusImplemented && !completion {
 			out = append(out, violation{RecordID: rec.ID, Message: rec.ID + " is implemented: run 'provenance revise " + rec.ID + "' to start a new version, then tag the commit with it."})
 			continue
