@@ -76,9 +76,9 @@ func TestBatchCommitIsOneCommitAcceptedByHooks(t *testing.T) {
 			t.Fatalf("%s not sealed:\n%s", id, out)
 		}
 	}
-	// Once for complete's shared run, once for the commit's pre-commit hook.
-	if n := runCount(t, counter); n != 2 {
-		t.Fatalf("the shared spec ran %d times, want 2:\n%s", n, out)
+	// Once for complete's shared run; the commit's pre-commit hook skips it.
+	if n := runCount(t, counter); n != 1 {
+		t.Fatalf("the shared spec ran %d times, want 1:\n%s", n, out)
 	}
 	if s := gitStatus(t, root); s != "" {
 		t.Fatalf("batch left changes behind:\n%s", s)
