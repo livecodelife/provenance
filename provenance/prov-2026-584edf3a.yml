@@ -2,8 +2,8 @@ id: prov-2026-584edf3a
 title: stageSeal seals one record on disk without committing it
 type: imprint
 status: open
-version: 3
-reason: one requirement per constraint, name parameters and defining files, name the batch spec
+version: 4
+reason: state the load-before-save order and where failures are printed
 created_at: "2026-12-03"
 author: calebcowen@gmail.com
 intent: The stageSeal function seals one open record as implemented at the current HEAD on disk, verifies it and records its evidence, and returns what is needed to commit or roll it back.
@@ -31,7 +31,7 @@ constraints:
   - An error from listing or loading is returned unchanged
   - Listing and loading happen on every call, so records sealed earlier in the same run count as implemented
   - HEAD is read on every call with the repo git method, which takes git arguments as separate strings and returns the output text and an error, using rev-parse HEAD
-  - 'A failure reading HEAD prints: Failed to get HEAD SHA: followed by the error'
+  - 'A failure reading HEAD is printed through the repo fail method, not to the output writer, as: Failed to get HEAD SHA: followed by the error'
   - A failure reading HEAD returns that error
   - The record file path relative to the repo root comes from the repo recordPath method, which takes the given id and returns a string
   - Before anything is changed the record file is saved with snapshotFiles, which takes the absolute path, the repo Root field joined with the relative path, and returns a list of fileState values
@@ -40,7 +40,7 @@ constraints:
   - The record sealed_at_sha is set to the HEAD that was read, with surrounding whitespace removed
   - The record version is left unchanged
   - The record is saved with the Save method of the repo Store field, which takes a record and a document and returns an error
-  - 'A failure saving prints: Failed to save record: followed by the error'
+  - 'A failure saving is printed through the repo fail method, not to the output writer, as: Failed to save record: followed by the error'
   - The saved record is validated with validateSealedRecord, defined in complete_multi_run.go, which takes the repo, the record and the rolled-back note and returns an error
   - Specs are verified only when force is false, the RunAssociatedSpecsOnComplete boolean of the repo Config field is true and the record has at least one associated spec
   - When specs are verified and the plan Keys map has an entry for the record id, verifyPlannedSpecs is called
@@ -71,6 +71,12 @@ constraints:
   - The repo root is the repo Root field
   - The setting that enables spec runs is the repo Config.RunAssociatedSpecsOnComplete field
   - cmd/provenance/complete_batch_commit_test.go is the spec
+  - All records are listed and loaded after the record is resolved and before HEAD is read
+  - All records are listed and loaded before the record status is changed
+  - All records are listed and loaded before the record is saved
+  - The list of all records holds separately loaded copies, never the record pointer returned by resolve, so the record being sealed appears with its status from before sealing and is not counted as a sealed record overlapping itself
+  - The snapshot is taken after HEAD is read
+  - The record status and sealed_at_sha are set after the snapshot is taken
 affected_scope:
   - cmd/provenance/complete_multi_run.go
   - cmd/provenance/complete_batch_commit_test.go

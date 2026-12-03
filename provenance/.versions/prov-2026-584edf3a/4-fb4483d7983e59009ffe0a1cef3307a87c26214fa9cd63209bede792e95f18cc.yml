@@ -1,0 +1,95 @@
+id: prov-2026-584edf3a
+version: 4
+content_hash: sha256:fb4483d7983e59009ffe0a1cef3307a87c26214fa9cd63209bede792e95f18cc
+parent_hash: sha256:c19c96460feefb1b48f2b4bd95cc4b6fe82ac7b074b5c390fc5fcccf2380357c
+reason: state the load-before-save order and where failures are printed
+author: calebcowen@gmail.com
+created_at: "2026-12-03T17:40:12Z"
+spec_hashes:
+  - sha256:e73e7c13d4ca3ebaf96c49cb44f975a8addc229e336d2e4156d19cc590bc9248
+content:
+  id: prov-2026-584edf3a
+  title: stageSeal seals one record on disk without committing it
+  type: imprint
+  created_at: "2026-12-03"
+  author: calebcowen@gmail.com
+  intent: The stageSeal function seals one open record as implemented at the current HEAD on disk, verifies it and records its evidence, and returns what is needed to commit or roll it back.
+  constraints:
+    - The function lives in cmd/provenance/complete_multi_run.go, package main
+    - The function adds no imports of its own
+    - The function stageSeal takes, in order, out (an output writer), r (a pointer to the repo), id (a record id string), plan (a specPlan), specRes (a specResults for spec runs), overlapRes (a specResults for the overlap check) and force (a boolean)
+    - The function returns two values, a pendingSeal and an error
+    - The pendingSeal and specPlan types are defined in complete_multi_run.go
+    - pendingSeal is a struct with fields Rec (record pointer), RecordPath (string), Evidence (list of strings), Outcomes (list of specOutcome), All (list of record pointers), Snapshot (list of fileState) and Note (string)
+    - specPlan is a struct value whose Keys field is a map from record id string to a list of key strings
+    - The specResults type is defined in run_specs_run.go
+    - The specOutcome type is defined in run_specs_run.go
+    - specResults is a map type passed by value
+    - The record type comes from the record package
+    - A record document is the second value returned by the repo resolve method
+    - The repo type and its fail, resolve, git and recordPath methods, the fileState type and the functions snapshotFiles and restoreFiles are defined in common_run.go
+    - Every failure returns a zero pendingSeal together with the error
+    - Progress output goes to the output writer
+    - The fail method takes a format string and arguments and returns nothing
+    - The record and its document are loaded with the repo resolve method, which takes an id and returns a record, a document and an error
+    - An error from resolve is returned unchanged
+    - All records are listed with the List method of the repo Store field, which takes no arguments and returns a list of id strings and an error
+    - Each listed record is loaded with the Load method of the repo Store field, which takes an id and returns a record, a document and an error
+    - An error from listing or loading is returned unchanged
+    - Listing and loading happen on every call, so records sealed earlier in the same run count as implemented
+    - HEAD is read on every call with the repo git method, which takes git arguments as separate strings and returns the output text and an error, using rev-parse HEAD
+    - 'A failure reading HEAD is printed through the repo fail method, not to the output writer, as: Failed to get HEAD SHA: followed by the error'
+    - A failure reading HEAD returns that error
+    - The record file path relative to the repo root comes from the repo recordPath method, which takes the given id and returns a string
+    - Before anything is changed the record file is saved with snapshotFiles, which takes the absolute path, the repo Root field joined with the relative path, and returns a list of fileState values
+    - 'The rolled-back note is, indented by two spaces: The transition was rolled back — <id> is unchanged (still <original status>).'
+    - The record status is set to implemented
+    - The record sealed_at_sha is set to the HEAD that was read, with surrounding whitespace removed
+    - The record version is left unchanged
+    - The record is saved with the Save method of the repo Store field, which takes a record and a document and returns an error
+    - 'A failure saving is printed through the repo fail method, not to the output writer, as: Failed to save record: followed by the error'
+    - The saved record is validated with validateSealedRecord, defined in complete_multi_run.go, which takes the repo, the record and the rolled-back note and returns an error
+    - Specs are verified only when force is false, the RunAssociatedSpecsOnComplete boolean of the repo Config field is true and the record has at least one associated spec
+    - When specs are verified and the plan Keys map has an entry for the record id, verifyPlannedSpecs is called
+    - verifyPlannedSpecs, defined in complete_multi_run.go, takes the repo, the record, the plan, the spec-run specResults and the rolled-back note and returns a list of specOutcome values and an error
+    - When specs are verified and the plan has no entry for the record id, runOwnSpecs is called
+    - runOwnSpecs, defined in complete_multi_run.go, takes the output writer, the repo, the record, the spec-run specResults and the rolled-back note and returns a list of specOutcome values and an error
+    - After spec verification the overlap check runs with overlapGate, defined in complete_multi_run.go, which takes the output writer, the repo, the record, the list of all records, the overlap specResults and the rolled-back note and returns an error
+    - After the overlap check evidence is recorded with recordSealEvidence, defined in complete_multi_run.go, which takes the output writer, the repo, the record, a verified boolean that is true when specs were verified, the force boolean and the rolled-back note and returns a list of evidence file paths and an error
+    - A failure of saving, validation, spec verification, the overlap check or evidence recording first restores the snapshot with restoreFiles, which takes the list of fileState values
+    - A failure of saving, validation, spec verification, the overlap check or evidence recording returns that step error unchanged
+    - The function unstages nothing
+    - The function makes no commit
+    - The function does not call reconcileQuietly
+    - The function prints no seal result
+    - The function prints no pending-children warning
+    - On success the returned error is nil
+    - On success the returned pendingSeal field Rec is the sealed record
+    - On success the returned pendingSeal field RecordPath is the relative record file path
+    - On success the returned pendingSeal field Evidence is the evidence paths from recordSealEvidence
+    - On success the returned pendingSeal field Outcomes is the spec outcomes, nil when specs were not verified
+    - On success the returned pendingSeal field All is the list of all records
+    - On success the returned pendingSeal field Snapshot is the snapshot of the record file
+    - On success the returned pendingSeal field Note is the rolled-back note
+    - The record is saved after HEAD is read
+    - The record is saved after the snapshot is taken
+    - Specs are verified after validation
+    - The record status and sealed_at_sha are the record fields Status and SealedAtSHA
+    - The repo root is the repo Root field
+    - The setting that enables spec runs is the repo Config.RunAssociatedSpecsOnComplete field
+    - cmd/provenance/complete_batch_commit_test.go is the spec
+    - All records are listed and loaded after the record is resolved and before HEAD is read
+    - All records are listed and loaded before the record status is changed
+    - All records are listed and loaded before the record is saved
+    - The list of all records holds separately loaded copies, never the record pointer returned by resolve, so the record being sealed appears with its status from before sealing and is not counted as a sealed record overlapping itself
+    - The snapshot is taken after HEAD is read
+    - The record status and sealed_at_sha are set after the snapshot is taken
+  affected_scope:
+    - cmd/provenance/complete_multi_run.go
+    - cmd/provenance/complete_batch_commit_test.go
+  implements: prov-2026-22b77e30
+  implements_version: 4
+  associated_specs:
+    - path: cmd/provenance/complete_batch_commit_test.go
+  tags:
+    - cli
