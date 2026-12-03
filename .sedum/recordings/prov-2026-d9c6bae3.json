@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-d9c6bae3",
+      "gen": "sha256:c9bc75fcfe182179e925b260d156c1482ce00b64d1a30da61c7dfcb785762573",
+      "created_at": "2026-12-03",
+      "files": [
+        {
+          "path": "cmd/provenance/publish_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "publish_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func publishPacing(w io.Writer) remote.Pacing {\n\treturn remote.Pacing{\n\t\tInterval: envDuration(\"PROVISIO_PUBLISH_INTERVAL\", time.Second),\n\t\tMaxWait:  envDuration(\"PROVISIO_PUBLISH_MAX_WAIT\", 10*time.Minute),\n\t\tBackoff:  5 * time.Second,\n\t\tNotify: func(wait time.Duration, attempt int, _ error) {\n\t\t\tfmt.Fprintf(w, \"  rate limited by your PDS; waiting %s (retry %d)\\n\", wait, attempt)\n\t\t},\n\t}\n}",
+                "file": "cmd/provenance/publish_run.go",
+                "name": "publishPacing"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/publish_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/publish_run.go",
+            "name": "publishPacing"
+          },
+          "kwargs": {
+            "code": "func publishPacing(w io.Writer) remote.Pacing {\n\treturn remote.Pacing{\n\t\tInterval: envDuration(\"PROVISIO_PUBLISH_INTERVAL\", time.Second),\n\t\tMaxWait:  envDuration(\"PROVISIO_PUBLISH_MAX_WAIT\", 10*time.Minute),\n\t\tBackoff:  5 * time.Second,\n\t\tNotify: func(wait time.Duration, attempt int, _ error) {\n\t\t\tfmt.Fprintf(w, \"  rate limited by your PDS; waiting %s (retry %d)\\n\", wait, attempt)\n\t\t},\n\t}\n}",
+            "file": "cmd/provenance/publish_run.go",
+            "name": "publishPacing"
+          },
+          "kwargs_hash": "sha256:3d1d47fb55b81952939e8a4f1408aa3300724e2863eaae5038da6233ef1744d3",
+          "body": "sha256:6547726fcaf43f0b64dd7b5252800a4d275b0ff731dd42ce1067d73be5591f58"
+        }
+      ]
+    }
+  ]
+}

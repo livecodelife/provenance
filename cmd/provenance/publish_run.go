@@ -13,19 +13,19 @@ import "strings"
 import "github.com/livecodelife/provenance/remote"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-50c9b7be","gen":"sha256:8091f07ebbb51f363b40f23beed20cec9a67d51de4f3275e0687ef8efee7ada1","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/publish_run.go","path":"fmt"},"kwargs":"sha256:4b8695b720995d71fc74ce4649336f7da2b486a25aa967398af3cfd410028dc3","body":"sha256:bcbac51883cbf8064e9196b371cb880cee429866652447ad557533d817857609"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-50c9b7be","gen":"sha256:2c0cac4ac39320af8cac7767489291376d1a45dfb581a1f387da42aca1cd07d4","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/publish_run.go","path":"fmt"},"kwargs":"sha256:4b8695b720995d71fc74ce4649336f7da2b486a25aa967398af3cfd410028dc3","body":"sha256:bcbac51883cbf8064e9196b371cb880cee429866652447ad557533d817857609"}
 import "fmt"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-50c9b7be","gen":"sha256:8091f07ebbb51f363b40f23beed20cec9a67d51de4f3275e0687ef8efee7ada1","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/publish_run.go","path":"io"},"kwargs":"sha256:b46d227bf9da719336a3295c1f129fc322682afc2b8aae84f3e93b1057a28095","body":"sha256:ef8e8abf4ef5ee40a19dc85b49bf09c5df1fe32abfe834e0ab4c2175baf80ddf"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-50c9b7be","gen":"sha256:2c0cac4ac39320af8cac7767489291376d1a45dfb581a1f387da42aca1cd07d4","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/publish_run.go","path":"io"},"kwargs":"sha256:b46d227bf9da719336a3295c1f129fc322682afc2b8aae84f3e93b1057a28095","body":"sha256:ef8e8abf4ef5ee40a19dc85b49bf09c5df1fe32abfe834e0ab4c2175baf80ddf"}
 import "io"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-50c9b7be","gen":"sha256:8091f07ebbb51f363b40f23beed20cec9a67d51de4f3275e0687ef8efee7ada1","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/publish_run.go","path":"strconv"},"kwargs":"sha256:57afcaea645a92f1425b90111116ee1e2ca8a4bc1bb233d0baad5a0a2a9a43f1","body":"sha256:f33f981c64a42d78a5daa7ff3fca15b10045080cccd282fef544b59eaf7f6dc8"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-50c9b7be","gen":"sha256:2c0cac4ac39320af8cac7767489291376d1a45dfb581a1f387da42aca1cd07d4","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/publish_run.go","path":"strconv"},"kwargs":"sha256:57afcaea645a92f1425b90111116ee1e2ca8a4bc1bb233d0baad5a0a2a9a43f1","body":"sha256:f33f981c64a42d78a5daa7ff3fca15b10045080cccd282fef544b59eaf7f6dc8"}
 import "strconv"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-50c9b7be","gen":"sha256:8091f07ebbb51f363b40f23beed20cec9a67d51de4f3275e0687ef8efee7ada1","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/publish_run.go","path":"github.com/spf13/cobra"},"kwargs":"sha256:25c4d6c31374964d24f389baf676aa9af3c0a1aefe07db194a59605c13a3af1b","body":"sha256:f361c02d0f8e1999cf3fb715393e16310eeec9debd5aaa13936af7617e2b46aa"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-50c9b7be","gen":"sha256:2c0cac4ac39320af8cac7767489291376d1a45dfb581a1f387da42aca1cd07d4","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/publish_run.go","path":"github.com/spf13/cobra"},"kwargs":"sha256:25c4d6c31374964d24f389baf676aa9af3c0a1aefe07db194a59605c13a3af1b","body":"sha256:f361c02d0f8e1999cf3fb715393e16310eeec9debd5aaa13936af7617e2b46aa"}
 import "github.com/spf13/cobra"
 
 // /sedum:addImport
@@ -39,6 +39,14 @@ import "github.com/livecodelife/provenance/record"
 // /sedum:addImport
 // sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-b8cb30d5","gen":"sha256:0604e95152d8f50c4c7576551c6513df7c9b67351e2b87af6e518c82a1684cd0","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/publish_run.go","path":"net/url"},"kwargs":"sha256:f09dec6d1d9ece5b6af14a36f3794cd28b9525a5181d806a3091750dfdaadfa8","body":"sha256:aa1b9c8cbbf7d8fa2cca57a3d32474f38995ed4c153b2adeb9ffc2ed1592337b"}
 import "net/url"
+
+// /sedum:addImport
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-fbf23cf3","gen":"sha256:a7c62222842c8ec6b4f587f20a262de0c55d3e03ac1d56c46a9f4ed1ab3ef9d7","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/publish_run.go","path":"os"},"kwargs":"sha256:34b5534be75fd0c3a7e53b99df847a7544192912b3cfc1038ddd525e8a23b5c7","body":"sha256:7c6e309eb2575d4aa451ec2ab83161d13e9ae03bbca3a4d2ecf30ce12adf0905"}
+import "os"
+
+// /sedum:addImport
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-fbf23cf3","gen":"sha256:a7c62222842c8ec6b4f587f20a262de0c55d3e03ac1d56c46a9f4ed1ab3ef9d7","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"cmd/provenance/publish_run.go","path":"time"},"kwargs":"sha256:003a737085354c0418b77e70db0f5759a851285ea3688ee4d890aa1e4f7a2e38","body":"sha256:e99128ebf4e36998f40b33adf2eef57f4d6c315f1a4d1bdd3b7fc09a0d7bc82d"}
+import "time"
 
 // /sedum:addImport
 
@@ -63,7 +71,7 @@ func headUpdate(it remote.PublishItem) string {
 }
 
 // /sedum:setFunction
-// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-50c9b7be","gen":"sha256:8091f07ebbb51f363b40f23beed20cec9a67d51de4f3275e0687ef8efee7ada1","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/publish_run.go","name":"runPublish"},"kwargs":"sha256:3ed4198efe209851356543ad1808f093fdbfb3558ee787d1e3c5e9ed1f1af2a3","body":"sha256:f4d60263015c31a8ca5fc62e212ce519720d8718eb5569e71e05ba6a2e6c6a8c"}
+// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-50c9b7be","gen":"sha256:2c0cac4ac39320af8cac7767489291376d1a45dfb581a1f387da42aca1cd07d4","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/publish_run.go","name":"runPublish"},"kwargs":"sha256:00859e93cc4cfc1c1ab92543d88ecb52cfb6a64826d1a44d935da8aeccead336","body":"sha256:d8d04504579558a80432194e1223e40264c4506b3dcded17e2dacb308aed3707"}
 func runPublish(out io.Writer, cmd *cobra.Command, args []string) error {
 	all, _ := cmd.Flags().GetBool("all")
 	yes, _ := cmd.Flags().GetBool("yes")
@@ -86,6 +94,7 @@ func runPublish(out io.Writer, cmd *cobra.Command, args []string) error {
 	if err != nil {
 		return err
 	}
+	client.Pacing = publishPacing(out)
 	src, notes := publishSource(r)
 	pl, err := remote.PlanPublishWith(cmd.Context(), r.Store, ids, client, remote.HeadWant{Project: project, Source: src})
 	if err != nil {
@@ -154,6 +163,10 @@ func runPublish(out io.Writer, cmd *cobra.Command, args []string) error {
 		fmt.Fprintf(out, "  published  %s v%d\n", id, version)
 	}
 	if err := remote.ApplyPublish(cmd.Context(), pl, client, project, commitOf, progress); err != nil {
+		var rl *remote.RateLimitedError
+		if errors.As(err, &rl) {
+			return fmt.Errorf("publish paused: your PDS is rate limiting writes (waited %v). %d write(s) were published; run the same command again later to continue: %w", rl.Waited, writes, err)
+		}
 		return err
 	}
 	fmt.Fprintln(out)
@@ -320,3 +333,30 @@ func writePlan(out io.Writer, plan *remote.PublishPlan) {
 var handleSyntax = regexp.MustCompile(`^(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$`)
 
 // /sedum:setVar
+// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-d9c6bae3","gen":"sha256:c9bc75fcfe182179e925b260d156c1482ce00b64d1a30da61c7dfcb785762573","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/publish_run.go","name":"publishPacing"},"kwargs":"sha256:3d1d47fb55b81952939e8a4f1408aa3300724e2863eaae5038da6233ef1744d3","body":"sha256:6547726fcaf43f0b64dd7b5252800a4d275b0ff731dd42ce1067d73be5591f58"}
+func publishPacing(w io.Writer) remote.Pacing {
+	return remote.Pacing{
+		Interval: envDuration("PROVISIO_PUBLISH_INTERVAL", time.Second),
+		MaxWait:  envDuration("PROVISIO_PUBLISH_MAX_WAIT", 10*time.Minute),
+		Backoff:  5 * time.Second,
+		Notify: func(wait time.Duration, attempt int, _ error) {
+			fmt.Fprintf(w, "  rate limited by your PDS; waiting %s (retry %d)\n", wait, attempt)
+		},
+	}
+}
+
+// /sedum:setFunction
+// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-fbf23cf3","gen":"sha256:a7c62222842c8ec6b4f587f20a262de0c55d3e03ac1d56c46a9f4ed1ab3ef9d7","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"cmd/provenance/publish_run.go","name":"envDuration"},"kwargs":"sha256:e3974d704d36381ee45c21447d82fae11b3e161fd483da8ecae6dcb15245bec8","body":"sha256:d29c8ceb2f6d6541f3ed85b44c2c7dcbfa3c131c0e84d998c4913dbffd090aad"}
+func envDuration(name string, def time.Duration) time.Duration {
+	v := os.Getenv(name)
+	if v == "" {
+		return def
+	}
+	d, err := time.ParseDuration(v)
+	if err != nil || d < 0 {
+		return def
+	}
+	return d
+}
+
+// /sedum:setFunction
