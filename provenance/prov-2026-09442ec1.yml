@@ -2,8 +2,8 @@ id: prov-2026-09442ec1
 title: runRunSpecs runs the specs of the record named by the flag
 type: imprint
 status: open
-version: 5
-reason: the batch completion tests changed on disk
+version: 6
+reason: one requirement per constraint, name parameters and defining files, name the batch spec
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: The runRunSpecs function runs the associated specs of the record named by the record flag, or once each of the specs of the records named by the records flag, and fails when any spec fails.
@@ -26,26 +26,32 @@ constraints:
   - Otherwise it returns nil
   - cmd/provenance/run_specs_test.go is the spec
   - specResults is a map type, and is passed and received by value everywhere, never as a pointer
-  - The function declares the imports errors, fmt, io, strings and github.com/spf13/cobra (as a value), each as its own import, and declares no other import
-  - The record package type used for lists of records is imported by the declarations already in the file
+  - 'The imports of run_specs_run.go are declared with this function, each as its own import: crypto/sha256, encoding/hex, errors, fmt, io, os, os/exec, path/filepath, strings, github.com/spf13/cobra (as a value) and github.com/livecodelife/provenance/record (for its types)'
   - The list of record ids is the string slice value of the command flag named records, read with the GetStringSlice method of the command flags
   - The record id is the string value of the record flag
   - 'When the records list is empty and the record flag is empty the function returns an error with the message: required flag(s) "record" not set'
-  - When the records list is empty the function handles the single record flag and does not plan or share spec runs
+  - When the records list is empty the function handles only the record named by the record flag
+  - When the records list is empty the function does not call planSpecRuns
+  - When the records list is empty the function does not call runSharedSpecs
   - When the records list is not empty the record flag is ignored
-  - With a non-empty records list every id is resolved in the given order with the repo resolve method, and a resolve error is returned unchanged before any spec runs
+  - With a non-empty records list every id is resolved with the repo resolve method in the given order
+  - An error from resolving a listed id is returned unchanged
+  - Every listed id is resolved before any spec runs
   - With a non-empty records list the function returns nil, printing nothing and running nothing, when RunAssociatedSpecsOnComplete is false
   - With a non-empty records list only the resolved records that have at least one associated spec, in the given order, are planned, as a list of record pointers
   - The plan is built with planSpecRuns, defined in complete_multi_run.go, which takes the repo and a list of record pointers and returns a specPlan
-  - specPlan is a struct whose Keys field is a map from record id string to a list of key strings
+  - The specPlan type, defined in complete_multi_run.go, is a struct whose Keys field is a map from record id string to a list of key strings
   - The specs are run with runSharedSpecs, defined in complete_multi_run.go, which takes the output writer, the repo and the specPlan and returns a specResults
   - specResults is a map from a key string to a boolean that is true when that spec run passed
   - With a non-empty records list a record has failed when any of its keys in the plan has a false result
   - 'When any record of the list has failed the function returns an error with the message: associated specs failed for <ids> — commit blocked'
   - In that message <ids> is the canonical ids of the failed records in the given order, joined by a comma and a space
-  - 'With a non-empty records list and no failed record the function prints: All associated specs passed., followed by a blank line, and returns nil'
+  - 'With a non-empty records list and no failed record the function prints: All associated specs passed., followed by a blank line'
+  - With a non-empty records list and no failed record the function returns nil
   - cmd/provenance/complete_batch_commit_test.go is the spec for the records list
-  - Resolving the record named by the record flag, running runRecordSpecs and printing its heading and success lines happen only when the records list is empty
+  - The record named by the record flag is resolved only when the records list is empty
+  - runRecordSpecs is called only when the records list is empty
+  - The heading line that names a single record id is printed only when the records list is empty
 affected_scope:
   - cmd/provenance/run_specs_run.go
   - cmd/provenance/run_specs_test.go
