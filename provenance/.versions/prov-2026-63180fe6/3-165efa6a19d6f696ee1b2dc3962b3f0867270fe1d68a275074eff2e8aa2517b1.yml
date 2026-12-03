@@ -1,0 +1,42 @@
+id: prov-2026-63180fe6
+version: 3
+content_hash: sha256:165efa6a19d6f696ee1b2dc3962b3f0867270fe1d68a275074eff2e8aa2517b1
+parent_hash: sha256:af09ac72ff37be91e49495dcdba5d22c3c03ddb6230e8fa0c85ec8d870c9c2b4
+reason: State when last is stamped
+author: calebcowen@gmail.com
+created_at: "2026-12-03T19:15:31Z"
+spec_hashes:
+  - sha256:29ab18ab9c215a4b61f79606b5b4825ff41fa0004a735b0fe78c8935c3a6966b
+  - sha256:81a42e8bcd208afb5d11f5a086dbe98b9679bfba367b2f9028a31ea9376ba353
+content:
+  id: prov-2026-63180fe6
+  title: remote.Client
+  type: imprint
+  created_at: "2026-10-22"
+  author: calebcowen@gmail.com
+  intent: Client talks to the record server over its API base, with each request run through an authentication function.
+  constraints:
+    - Client is an exported struct type.
+    - Field Base is a string, the API base URL.
+    - Field HTTP is a pointer to http.Client.
+    - Field Auth is a function with parameters ctx (a context.Context) and fn (a function taking a bearer string and returning an error), returning an error.
+    - Auth runs fn with a bearer token and retries it once when fn reports the bearer was unauthorised.
+    - The fields carry no struct tags.
+    - This unit declares only the type; its methods are defined by other units.
+    - http.Client comes from the standard-library package net/http.
+    - context.Context comes from the standard-library package context.
+    - This unit imports, each as a value, the packages context and net/http.
+    - This unit adds no other imports to the file.
+    - Client has six fields, declared in the order Base, HTTP, Auth, Pacing, last, waited; the first four are exported and the last two are unexported.
+    - Field Pacing is a value (not a pointer) of the type Pacing, defined elsewhere in package remote; a Client whose Pacing is the zero value never waits between writes and never retries a rate-limited write.
+    - Field waited is a time.Duration, the total time this client has spent waiting out rate limits; it starts at zero.
+    - time.Time and time.Duration come from the standard-library package time, already imported by another unit.
+    - Field last is a time.Time, the moment the most recent paced write call ended, stamped after the call whether it succeeded or failed; it is the zero time before any write.
+  affected_scope:
+    - remote/client.go
+    - remote/ratelimit_test.go
+  implements: prov-2026-fe19dbf4
+  implements_version: 9
+  associated_specs:
+    - path: remote/client_test.go
+    - path: remote/ratelimit_test.go

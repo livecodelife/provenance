@@ -2,8 +2,8 @@ id: prov-2026-387d13cd
 title: remote.Client.pace
 type: imprint
 status: open
-version: 1
-reason: ""
+version: 2
+reason: Spec file content changed
 created_at: "2026-12-03"
 author: calebcowen@gmail.com
 intent: The pace method makes a client keep a minimum gap between two writes.

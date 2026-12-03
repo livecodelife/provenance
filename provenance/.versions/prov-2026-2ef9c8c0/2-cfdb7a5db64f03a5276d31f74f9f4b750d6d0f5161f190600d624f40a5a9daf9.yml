@@ -1,0 +1,32 @@
+id: prov-2026-2ef9c8c0
+version: 2
+content_hash: sha256:cfdb7a5db64f03a5276d31f74f9f4b750d6d0f5161f190600d624f40a5a9daf9
+parent_hash: sha256:5fe855013a0d6fe5584dc739a409c31bfb85b8f97ca71602d4e3838c591f74a4
+reason: Spec file content changed
+author: calebcowen@gmail.com
+created_at: "2026-12-03T19:15:32Z"
+spec_hashes:
+  - sha256:81a42e8bcd208afb5d11f5a086dbe98b9679bfba367b2f9028a31ea9376ba353
+content:
+  id: prov-2026-2ef9c8c0
+  title: remote.sleepFor
+  type: imprint
+  created_at: "2026-12-03"
+  author: calebcowen@gmail.com
+  intent: sleepFor waits for a duration, stopping early when the context ends.
+  constraints:
+    - sleepFor is an unexported function with parameters ctx (a context.Context), p (a Pacing value, not a pointer) and d (a time.Duration), returning an error.
+    - When d is zero or less, sleepFor returns nil at once without calling any sleep function.
+    - When the Sleep field of p is not nil, sleepFor returns the result of calling it with ctx and d.
+    - Otherwise sleepFor waits d with a timer from time.NewTimer, which it stops before returning, and returns nil once the timer fires.
+    - When ctx ends before the timer fires, sleepFor returns ctx.Err() at once.
+    - Pacing is a struct type defined elsewhere in package remote with the field Sleep, a function from a context.Context and a time.Duration to an error.
+    - context.Context comes from the standard-library package context, and time.NewTimer and time.Duration from the standard-library package time, both already imported by another unit.
+    - This unit adds no imports to the file.
+  affected_scope:
+    - remote/ratelimit.go
+    - remote/ratelimit_test.go
+  implements: prov-2026-fe19dbf4
+  implements_version: 9
+  associated_specs:
+    - path: remote/ratelimit_test.go

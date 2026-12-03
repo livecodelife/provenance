@@ -147,11 +147,16 @@ func TestPacedReturnsOtherFailuresAtOnce(t *testing.T) {
 func TestPacedKeepsTheIntervalBetweenWrites(t *testing.T) {
 	var slept []time.Duration
 	now := time.Date(2026, 12, 3, 12, 0, 0, 0, time.UTC)
-	c := &Client{Pacing: Pacing{Interval: time.Second, Sleep: recorder(&slept), Now: func() time.Time { return now }}}
+	c := &Client{Pacing: Pacing{Interval: time.Second, Sleep: func(_ context.Context, d time.Duration) error {
+		slept = append(slept, d)
+		now = now.Add(d)
+		return nil
+	}, Now: func() time.Time { return now }}}
 	for i := 0; i < 3; i++ {
-		if err := c.paced(context.Background(), func() error { now = now.Add(300 * time.Millisecond); return nil }); err != nil {
+		if err := c.paced(context.Background(), func() error { return nil }); err != nil {
 			t.Fatal(err)
 		}
+		now = now.Add(300 * time.Millisecond)
 	}
 	if len(slept) != 2 || slept[0] != 700*time.Millisecond || slept[1] != 700*time.Millisecond {
 		t.Fatalf("slept %v, want two waits of 700ms (none before the first write)", slept)
