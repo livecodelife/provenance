@@ -1,0 +1,32 @@
+id: prov-2026-d814983c
+title: remote.backoffWait
+type: imprint
+status: open
+version: 1
+reason: ""
+created_at: "2026-12-03"
+author: calebcowen@gmail.com
+intent: backoffWait computes the exponential wait for a retry attempt.
+constraints:
+  - backoffWait is an unexported function with parameters base (a time.Duration) and attempt (an int), returning a time.Duration.
+  - A base of zero or less means 5 seconds.
+  - An attempt below 1 counts as attempt 1.
+  - 'The result for attempt 1 is base, for attempt 2 it is twice base, for attempt 3 four times base: base doubled for each attempt after the first.'
+  - The result is never more than 60 seconds; a doubling that would pass 60 seconds gives exactly 60 seconds, for any attempt however large, without overflowing.
+  - With a base of 5 seconds the results for attempts 1 to 6 are 5s, 10s, 20s, 40s, 60s and 60s.
+  - time.Duration and time.Second come from the standard-library package time, already imported by another unit.
+  - This unit adds no imports to the file.
+affected_scope:
+  - remote/ratelimit.go
+  - remote/ratelimit_test.go
+forbidden_scope: []
+implements: prov-2026-fe19dbf4
+implements_version: 9
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: remote/ratelimit_test.go
+    run_command: go test ./remote/ -count=1
+associated_traces: []
+monitors: []
+tags: []
