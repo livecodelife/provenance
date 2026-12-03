@@ -4,3 +4,4 @@
 {"at":"2026-12-03T17:48:37Z","parent":"prov-2026-22b77e30","from":4,"to":6,"reason":"checked against the one-commit batch completion; its constraints still agree","author":"calebcowen@gmail.com"}
 {"at":"2026-12-03T18:16:54Z","parent":"prov-2026-22b77e30","from":6,"to":7,"reason":"constraints stated against running each spec once per operation","author":"calebcowen@gmail.com"}
 {"at":"2026-12-03T18:21:54Z","parent":"prov-2026-22b77e30","from":7,"to":8,"reason":"checked against the current blueprint; its constraints still agree","author":"calebcowen@gmail.com"}
+{"at":"2026-12-03T18:27:51Z","parent":"prov-2026-22b77e30","from":8,"to":9,"reason":"the parent changed only in its proof file hash; the constraints still agree","author":"calebcowen@gmail.com"}
