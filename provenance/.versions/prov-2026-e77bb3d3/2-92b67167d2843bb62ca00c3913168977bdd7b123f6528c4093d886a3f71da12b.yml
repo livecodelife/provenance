@@ -1,0 +1,38 @@
+id: prov-2026-e77bb3d3
+version: 2
+content_hash: sha256:92b67167d2843bb62ca00c3913168977bdd7b123f6528c4093d886a3f71da12b
+parent_hash: sha256:c6edbcb0be4480a2c89f275889fc4d069ef68ba6242f90b7fcdcacbfddbcb35d
+reason: State the interval measurement and the Pacing field rules one requirement at a time
+author: calebcowen@gmail.com
+created_at: "2026-12-03T19:15:22Z"
+spec_hashes:
+  - sha256:81a42e8bcd208afb5d11f5a086dbe98b9679bfba367b2f9028a31ea9376ba353
+content:
+  id: prov-2026-e77bb3d3
+  title: remote.Pacing
+  type: imprint
+  created_at: "2026-12-03"
+  author: calebcowen@gmail.com
+  intent: Pacing is the set of options that control how a Client spaces its writes and waits out a rate limit.
+  constraints:
+    - Field MaxWait is a time.Duration, the total time a client may spend waiting out rate limits across all its writes; zero means a rate-limited write is never retried.
+    - Field Backoff is a time.Duration, the first wait when the server gives no timing; zero means 5 seconds.
+    - Field Sleep is a function with parameters ctx (a context.Context) and d (a time.Duration), returning an error; nil means a real sleep that ends early with the context's error.
+    - Field Now is a function with no parameters returning a time.Time; nil means the current time.
+    - Field Notify is a function with parameters wait (a time.Duration), attempt (an int) and err (an error), returning nothing; nil means silent.
+    - This unit declares only the type; the behaviour of the fields is carried out by other units.
+    - context.Context comes from the standard-library package context, imported as a value.
+    - time.Duration and time.Time come from the standard-library package time, imported as a value.
+    - This unit imports, each as a value, the packages context and time, and adds no other imports to the file.
+    - Pacing is an exported struct type with six exported fields, declared in the order Interval, MaxWait, Backoff, Sleep, Now, Notify.
+    - The fields of Pacing carry no struct tags.
+    - Field Interval is a time.Duration, the minimum gap measured from the end of one write (the moment the client's last field is stamped, after the write call returned) to the start of the next write; zero or less means no gap.
+    - 'Notify is called before each wait with three arguments: the wait about to happen, the attempt number and the rate-limit failure.'
+    - The attempt number is 1 for the first retry of the current write and goes up by one for each further retry of that write.
+  affected_scope:
+    - remote/ratelimit.go
+    - remote/ratelimit_test.go
+  implements: prov-2026-fe19dbf4
+  implements_version: 9
+  associated_specs:
+    - path: remote/ratelimit_test.go

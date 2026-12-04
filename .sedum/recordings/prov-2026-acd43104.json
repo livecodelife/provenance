@@ -1,0 +1,72 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-acd43104",
+      "gen": "sha256:91412cca1042aec3630d7786fbc3e6c3bcd300fffa599d7f7be08e188e1501b6",
+      "created_at": "2026-12-03",
+      "files": [
+        {
+          "path": "remote/ratelimit.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "ratelimit",
+            "pkg": "remote"
+          }
+        },
+        {
+          "path": "remote/ratelimit_test.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "ratelimit_test",
+            "pkg": "remote"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setType",
+              "kwargs": {
+                "code": "type RateLimitedError struct {\n\tWaited time.Duration\n\tErr    error\n}",
+                "file": "remote/ratelimit.go",
+                "name": "RateLimitedError"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "remote/ratelimit.go",
+          "action": "setType",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:ebb283283a745fdc09f0294b6e79bd879a830829cb964550ec6b4432fee5bb72",
+          "id": {
+            "file": "remote/ratelimit.go",
+            "name": "RateLimitedError"
+          },
+          "kwargs": {
+            "code": "type RateLimitedError struct {\n\tWaited time.Duration\n\tErr    error\n}",
+            "file": "remote/ratelimit.go",
+            "name": "RateLimitedError"
+          },
+          "kwargs_hash": "sha256:8ada570fa51abf41ce9835804654c47218ed67494601c2061503813bffe03c58",
+          "body": "sha256:a243eb7c07ef47196dd70a1f686bb8f702e009269c8ea5559003ef62c7cb06a6"
+        }
+      ]
+    }
+  ]
+}

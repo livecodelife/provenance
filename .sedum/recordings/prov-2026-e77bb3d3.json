@@ -1,0 +1,120 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-e77bb3d3",
+      "gen": "sha256:c4d214cd59013b070738fd50c2714b62f4b055f7b23e00721f172eecbed5e598",
+      "created_at": "2026-12-03",
+      "files": [
+        {
+          "path": "remote/ratelimit.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "ratelimit",
+            "pkg": "remote"
+          }
+        },
+        {
+          "path": "remote/ratelimit_test.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "ratelimit_test",
+            "pkg": "remote"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "remote/ratelimit.go",
+                "path": "context"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "remote/ratelimit.go",
+                "path": "time"
+              }
+            },
+            {
+              "action": "setType",
+              "kwargs": {
+                "code": "type Pacing struct {\n\tInterval time.Duration\n\tMaxWait  time.Duration\n\tBackoff  time.Duration\n\tSleep    func(ctx context.Context, d time.Duration) error\n\tNow      func() time.Time\n\tNotify   func(wait time.Duration, attempt int, err error)\n}",
+                "file": "remote/ratelimit.go",
+                "name": "Pacing"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "remote/ratelimit.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "remote/ratelimit.go",
+            "path": "context"
+          },
+          "kwargs": {
+            "file": "remote/ratelimit.go",
+            "path": "context"
+          },
+          "kwargs_hash": "sha256:0b090e3e7a06ec33bed3df9b54a551baf98995f2f08c4baeda51aa13a856660b",
+          "body": "sha256:0f7443fb25d7ad6a970617d4d0df6123283e24801b94c1d84fbe431230f31e1e"
+        },
+        {
+          "path": "remote/ratelimit.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "remote/ratelimit.go",
+            "path": "time"
+          },
+          "kwargs": {
+            "file": "remote/ratelimit.go",
+            "path": "time"
+          },
+          "kwargs_hash": "sha256:f8d528f0c83bab421787575abb38569befe777f1c7c1fba7b4d38669acefcbc6",
+          "body": "sha256:e99128ebf4e36998f40b33adf2eef57f4d6c315f1a4d1bdd3b7fc09a0d7bc82d"
+        },
+        {
+          "path": "remote/ratelimit.go",
+          "action": "setType",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:ebb283283a745fdc09f0294b6e79bd879a830829cb964550ec6b4432fee5bb72",
+          "id": {
+            "file": "remote/ratelimit.go",
+            "name": "Pacing"
+          },
+          "kwargs": {
+            "code": "type Pacing struct {\n\tInterval time.Duration\n\tMaxWait  time.Duration\n\tBackoff  time.Duration\n\tSleep    func(ctx context.Context, d time.Duration) error\n\tNow      func() time.Time\n\tNotify   func(wait time.Duration, attempt int, err error)\n}",
+            "file": "remote/ratelimit.go",
+            "name": "Pacing"
+          },
+          "kwargs_hash": "sha256:bcab964a6d1cc66512d79a9461905648d052e5410a263a6b18378869bdb3327a",
+          "body": "sha256:62498a06bdcf54dd803448ffafa8c37ea4ed9099719251af70c4e161180ee5bb"
+        }
+      ]
+    }
+  ]
+}

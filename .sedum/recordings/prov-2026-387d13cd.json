@@ -1,0 +1,75 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-387d13cd",
+      "gen": "sha256:3d1f4a3d752581bbdd9584292e6cf9173d1fc6426ade9d881b1f52f65d38fd88",
+      "created_at": "2026-12-03",
+      "files": [
+        {
+          "path": "remote/ratelimit.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "ratelimit",
+            "pkg": "remote"
+          }
+        },
+        {
+          "path": "remote/ratelimit_test.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "ratelimit_test",
+            "pkg": "remote"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setMethod",
+              "kwargs": {
+                "code": "func (c *Client) pace(ctx context.Context) error {\n\tif c.Pacing.Interval \u003c= 0 {\n\t\treturn nil\n\t}\n\tif c.last.IsZero() {\n\t\treturn nil\n\t}\n\tnow := time.Now()\n\tif c.Pacing.Now != nil {\n\t\tnow = c.Pacing.Now()\n\t}\n\tremaining := c.Pacing.Interval - now.Sub(c.last)\n\tif remaining \u003e 0 {\n\t\treturn sleepFor(ctx, c.Pacing, remaining)\n\t}\n\treturn nil\n}",
+                "file": "remote/ratelimit.go",
+                "name": "pace",
+                "receiver": "Client"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "remote/ratelimit.go",
+          "action": "setMethod",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:8ea07fc52bbc260836983438ef08ad02746b86a1028c8b1a51b60eeb7b83cc2b",
+          "id": {
+            "file": "remote/ratelimit.go",
+            "name": "pace",
+            "receiver": "Client"
+          },
+          "kwargs": {
+            "code": "func (c *Client) pace(ctx context.Context) error {\n\tif c.Pacing.Interval \u003c= 0 {\n\t\treturn nil\n\t}\n\tif c.last.IsZero() {\n\t\treturn nil\n\t}\n\tnow := time.Now()\n\tif c.Pacing.Now != nil {\n\t\tnow = c.Pacing.Now()\n\t}\n\tremaining := c.Pacing.Interval - now.Sub(c.last)\n\tif remaining \u003e 0 {\n\t\treturn sleepFor(ctx, c.Pacing, remaining)\n\t}\n\treturn nil\n}",
+            "file": "remote/ratelimit.go",
+            "name": "pace",
+            "receiver": "Client"
+          },
+          "kwargs_hash": "sha256:32e18a773ab304c731dd11ccdd39977978cb29fbc5822b869e4a92bb3dddc3c3",
+          "body": "sha256:d6fec83f9b4cd6cfbcb8fb544ad535701314adf1c1d25fbbc5d0f97735c33390"
+        }
+      ]
+    }
+  ]
+}

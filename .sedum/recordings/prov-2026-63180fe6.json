@@ -1,5 +1,5 @@
 {
-  "sedum_version": "0.11.0",
+  "sedum_version": "0.14.0",
   "packages": {
     "go": {
       "extensions": [
@@ -10,7 +10,7 @@
   "records": [
     {
       "record_id": "prov-2026-63180fe6",
-      "gen": "sha256:ddbbbb739d8c2b6c7f3011db9958dc7da4465ada2eb7c69f0dd519d5033ba4f5",
+      "gen": "sha256:b853131c13d88e92b2abef40b8d3611f28d96179b2049404d79ab4dc2c7787a6",
       "created_at": "2026-10-22",
       "files": [
         {
@@ -19,6 +19,15 @@
           "template": "{pkg}/{name}.go",
           "captures": {
             "name": "client",
+            "pkg": "remote"
+          }
+        },
+        {
+          "path": "remote/ratelimit_test.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "ratelimit_test",
             "pkg": "remote"
           }
         }
@@ -30,7 +39,7 @@
             {
               "action": "setType",
               "kwargs": {
-                "code": "type Client struct {\n\tBase string\n\tHTTP *http.Client\n\tAuth func(ctx context.Context, fn func(bearer string) error) error\n}",
+                "code": "type Client struct {\n\tBase   string\n\tHTTP   *http.Client\n\tAuth   func(ctx context.Context, fn func(bearer string) error) error\n\tPacing Pacing\n\tlast   time.Time\n\twaited time.Duration\n}",
                 "file": "remote/client.go",
                 "name": "Client"
               }
@@ -50,12 +59,12 @@
             "name": "Client"
           },
           "kwargs": {
-            "code": "type Client struct {\n\tBase string\n\tHTTP *http.Client\n\tAuth func(ctx context.Context, fn func(bearer string) error) error\n}",
+            "code": "type Client struct {\n\tBase   string\n\tHTTP   *http.Client\n\tAuth   func(ctx context.Context, fn func(bearer string) error) error\n\tPacing Pacing\n\tlast   time.Time\n\twaited time.Duration\n}",
             "file": "remote/client.go",
             "name": "Client"
           },
-          "kwargs_hash": "sha256:086039f6fd77c9825347e97099547c86b728f7c30f87eb2c8823fd56b6c91979",
-          "body": "sha256:182b5b553d7934d606acba03940bd45d6100a5e02682ba4cfd6d7c785eaa529c"
+          "kwargs_hash": "sha256:2d4ce7769daa9c56d95ef0eab53f8a16f55b272a2ca12e7d4971735904404ee9",
+          "body": "sha256:96b98b348e831fb36c0e9900a694b7b644c1957a11782817344cf8439b15e0d8"
         }
       ]
     }

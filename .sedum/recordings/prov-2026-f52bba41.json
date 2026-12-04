@@ -1,5 +1,5 @@
 {
-  "sedum_version": "0.11.0",
+  "sedum_version": "0.14.0",
   "packages": {
     "go": {
       "extensions": [
@@ -10,7 +10,7 @@
   "records": [
     {
       "record_id": "prov-2026-f52bba41",
-      "gen": "sha256:5e230d9e7a8ecd83f527683677fbd6e37dd43f575674655b5082f77d1b27868f",
+      "gen": "sha256:e07c47b5679114aa608a1b20ed81ab99f2b0e00c25e9a03972ca02e8ef70216b",
       "created_at": "2026-10-22",
       "files": [
         {
@@ -19,6 +19,15 @@
           "template": "{pkg}/{name}.go",
           "captures": {
             "name": "client",
+            "pkg": "remote"
+          }
+        },
+        {
+          "path": "remote/client_retryafter_test.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "client_retryafter_test",
             "pkg": "remote"
           }
         }
@@ -30,7 +39,7 @@
             {
               "action": "setType",
               "kwargs": {
-                "code": "type APIError struct {\n\tStatus    int\n\tCode      string\n\tMessage   string\n\tRequestID string\n}",
+                "code": "type APIError struct {\n\tStatus     int\n\tCode       string\n\tMessage    string\n\tRequestID  string\n\tRetryAfter time.Duration\n}",
                 "file": "remote/client.go",
                 "name": "APIError"
               }
@@ -50,12 +59,12 @@
             "name": "APIError"
           },
           "kwargs": {
-            "code": "type APIError struct {\n\tStatus    int\n\tCode      string\n\tMessage   string\n\tRequestID string\n}",
+            "code": "type APIError struct {\n\tStatus     int\n\tCode       string\n\tMessage    string\n\tRequestID  string\n\tRetryAfter time.Duration\n}",
             "file": "remote/client.go",
             "name": "APIError"
           },
-          "kwargs_hash": "sha256:2732d8ea0abeebbefff7efd3f8af310552b2d529b34ae977770d9cbfa243eae9",
-          "body": "sha256:5359414213311c7b4fdb3988fdb3f025f13527aa5aa0057c48e026a6cfb3cabb"
+          "kwargs_hash": "sha256:0980bd7325f7aeda2553c27921d16c16f8d191e827a7714a63844b80a782aeeb",
+          "body": "sha256:c72b1f0fe05315d49fa6d1548fc6792c324443b254d20a9b9dac237c00fc41f7"
         }
       ]
     }

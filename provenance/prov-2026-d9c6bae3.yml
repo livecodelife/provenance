@@ -1,0 +1,35 @@
+id: prov-2026-d9c6bae3
+title: publishPacing
+type: imprint
+status: implemented
+version: 1
+reason: ""
+created_at: "2026-12-03"
+author: calebcowen@gmail.com
+intent: publishPacing builds the client pacing for publish from the environment and prints rate-limit waits.
+constraints:
+  - publishPacing is an unexported function with one parameter w (an io.Writer), returning a remote.Pacing value.
+  - Interval is the result of envDuration called with the name PROVISIO_PUBLISH_INTERVAL and a default of 1 second; a value of 0 therefore turns pacing off.
+  - MaxWait is the result of envDuration called with the name PROVISIO_PUBLISH_MAX_WAIT and a default of 10 minutes.
+  - Backoff is 5 seconds.
+  - Sleep and Now are left nil.
+  - 'Notify is a function that writes one line to w, with fmt.Fprintf, made of two spaces, the words rate limited by your PDS; waiting, a space, the wait in time.Duration text, a space, an opening parenthesis, the word retry, a space, the attempt number in decimal and a closing parenthesis, then a newline; for a wait of 12 seconds and attempt 2 the line is: "  rate limited by your PDS; waiting 12s (retry 2)".'
+  - Notify ignores its error argument and never writes the error's text.
+  - envDuration is a function defined elsewhere in package main with parameters name (a string) and def (a time.Duration), returning a time.Duration.
+  - remote.Pacing is a struct type from the package github.com/livecodelife/provenance/remote, already imported by another unit, with the time.Duration fields Interval, MaxWait and Backoff and the function field Notify taking a time.Duration, an int and an error and returning nothing.
+  - io.Writer comes from the standard-library package io, and fmt.Fprintf from fmt, both already imported by another unit; time.Second and time.Minute come from the standard-library package time, already imported by another unit.
+  - This unit adds no imports to the file.
+affected_scope:
+  - cmd/provenance/publish_run.go
+  - cmd/provenance/publish_pacing_test.go
+forbidden_scope: []
+implements: prov-2026-fe19dbf4
+implements_version: 9
+related: []
+sealed_at_sha: 140de34159d527625fb0f031da3d8dae41badf95
+associated_specs:
+  - path: cmd/provenance/publish_pacing_test.go
+    run_command: go test ./cmd/provenance/ -count=1
+associated_traces: []
+monitors: []
+tags: []

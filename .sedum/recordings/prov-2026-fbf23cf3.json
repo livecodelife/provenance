@@ -1,0 +1,111 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-fbf23cf3",
+      "gen": "sha256:a7c62222842c8ec6b4f587f20a262de0c55d3e03ac1d56c46a9f4ed1ab3ef9d7",
+      "created_at": "2026-12-03",
+      "files": [
+        {
+          "path": "cmd/provenance/publish_run.go",
+          "package": "go",
+          "template": "cmd/{bin}/{name}.go",
+          "captures": {
+            "bin": "provenance",
+            "name": "publish_run"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/publish_run.go",
+                "path": "os"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "cmd/provenance/publish_run.go",
+                "path": "time"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func envDuration(name string, def time.Duration) time.Duration {\n\tv := os.Getenv(name)\n\tif v == \"\" {\n\t\treturn def\n\t}\n\td, err := time.ParseDuration(v)\n\tif err != nil || d \u003c 0 {\n\t\treturn def\n\t}\n\treturn d\n}",
+                "file": "cmd/provenance/publish_run.go",
+                "name": "envDuration"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "cmd/provenance/publish_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/publish_run.go",
+            "path": "os"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/publish_run.go",
+            "path": "os"
+          },
+          "kwargs_hash": "sha256:34b5534be75fd0c3a7e53b99df847a7544192912b3cfc1038ddd525e8a23b5c7",
+          "body": "sha256:7c6e309eb2575d4aa451ec2ab83161d13e9ae03bbca3a4d2ecf30ce12adf0905"
+        },
+        {
+          "path": "cmd/provenance/publish_run.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "cmd/provenance/publish_run.go",
+            "path": "time"
+          },
+          "kwargs": {
+            "file": "cmd/provenance/publish_run.go",
+            "path": "time"
+          },
+          "kwargs_hash": "sha256:003a737085354c0418b77e70db0f5759a851285ea3688ee4d890aa1e4f7a2e38",
+          "body": "sha256:e99128ebf4e36998f40b33adf2eef57f4d6c315f1a4d1bdd3b7fc09a0d7bc82d"
+        },
+        {
+          "path": "cmd/provenance/publish_run.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "cmd/provenance/publish_run.go",
+            "name": "envDuration"
+          },
+          "kwargs": {
+            "code": "func envDuration(name string, def time.Duration) time.Duration {\n\tv := os.Getenv(name)\n\tif v == \"\" {\n\t\treturn def\n\t}\n\td, err := time.ParseDuration(v)\n\tif err != nil || d \u003c 0 {\n\t\treturn def\n\t}\n\treturn d\n}",
+            "file": "cmd/provenance/publish_run.go",
+            "name": "envDuration"
+          },
+          "kwargs_hash": "sha256:e3974d704d36381ee45c21447d82fae11b3e161fd483da8ecae6dcb15245bec8",
+          "body": "sha256:d29c8ceb2f6d6541f3ed85b44c2c7dcbfa3c131c0e84d998c4913dbffd090aad"
+        }
+      ]
+    }
+  ]
+}

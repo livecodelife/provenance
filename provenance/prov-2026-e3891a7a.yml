@@ -2,8 +2,8 @@ id: prov-2026-e3891a7a
 title: remote.ApplyPublish
 type: imprint
 status: implemented
-version: 1
-reason: ""
+version: 3
+reason: State the paced behaviour directly and trim the paced collaborator constraint
 created_at: "2026-10-22"
 author: calebcowen@gmail.com
 intent: 'ApplyPublish writes a publish plan to the server: versions oldest first, each guarded by the head the previous write returned, then any head-only update.'
@@ -35,16 +35,26 @@ constraints:
   - fmt.Errorf comes from the standard-library package fmt.
   - This unit imports the package fmt as a value.
   - This unit adds no other imports to the file.
+  - Every PutVersion call is made from inside a function with no parameters and an error result, which is passed to the paced method of c; that function stores the returned head and version in variables of ApplyPublish and returns the call's error.
+  - Every PutHead call is made the same way, through the paced method of c, with the returned head stored in a variable of ApplyPublish.
+  - The progress function is called only after the write succeeded, once, even when paced retried it.
+  - paced is a method of Client defined elsewhere in package remote with parameters ctx (a context.Context) and fn (a function with no parameters returning an error), returning an error.
+  - When PutVersion fails, including when the failure is a rate limit that paced gave up on, the failure is wrapped with the prefix stated above, so errors.As finds both the RateLimitedError and the APIError in the returned error.
+  - When PutHead fails, including when the failure is a rate limit that paced gave up on, the failure is wrapped with the prefix stated above, so errors.As finds both the RateLimitedError and the APIError in the returned error.
+  - ApplyPublish writes the snapshots of each item oldest first, and calls progress once per successful write.
 affected_scope:
   - remote/publish.go
+  - remote/ratelimit_test.go
 forbidden_scope: []
 implements: prov-2026-fe19dbf4
 implements_version: 9
 related: []
-sealed_at_sha: ec1f79f45af214d0a11d83a08b47294de4fe221e
+sealed_at_sha: 140de34159d527625fb0f031da3d8dae41badf95
 associated_specs:
   - path: remote/publish_test.go
     run_command: go test ./remote/ -count=1 -run Publish
+  - path: remote/ratelimit_test.go
+    run_command: go test ./remote/ -count=1 -run ApplyPublish
 associated_traces: []
 monitors: []
 tags: []

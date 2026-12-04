@@ -1,0 +1,37 @@
+id: prov-2026-669b20af
+version: 2
+content_hash: sha256:5db60236e70883800d9192f6ce72835a447bcc98d32b7abc23399b001e98cd21
+parent_hash: sha256:f7de6e8b0db4692eb35997d3170aaba7ded35cec83e83758df2a14b1870f27d0
+reason: One requirement per constraint for the false cases and the duration
+author: calebcowen@gmail.com
+created_at: "2026-12-03T19:15:22Z"
+spec_hashes:
+  - sha256:81a42e8bcd208afb5d11f5a086dbe98b9679bfba367b2f9028a31ea9376ba353
+content:
+  id: prov-2026-669b20af
+  title: remote.RateLimitWait
+  type: imprint
+  created_at: "2026-12-03"
+  author: calebcowen@gmail.com
+  intent: RateLimitWait reports whether an error is a rate-limit answer from the record server and how long the server asked to wait.
+  constraints:
+    - 'RateLimitWait is an exported function with one parameter err (an error) and two results: a time.Duration and a bool.'
+    - It searches err, and any error it wraps, for a pointer to APIError using errors.As.
+    - When no APIError is found, including when err is nil, it returns zero and false.
+    - The bool is true when the APIError's Status is 429, whatever its Code.
+    - The bool is true when the APIError's Status is 502 and its Code is upstream_error.
+    - APIError is a struct type defined elsewhere in package remote with the int field Status, the string field Code and the time.Duration field RetryAfter.
+    - errors.As comes from the standard-library package errors, imported as a value by this unit; time.Duration comes from the standard-library package time, already imported by another unit.
+    - This unit imports the package errors as a value, and adds no other imports to the file.
+    - The bool is false for a 502 whose Code is anything other than upstream_error, for example upstream_auth.
+    - The bool is false for every Status other than 429 and 502, for example 409 and 500.
+    - When the bool is true, the duration is the APIError's RetryAfter field.
+    - A duration of zero with a true bool means the server gave no timing.
+    - When the bool is false, the duration is zero.
+  affected_scope:
+    - remote/ratelimit.go
+    - remote/ratelimit_test.go
+  implements: prov-2026-fe19dbf4
+  implements_version: 9
+  associated_specs:
+    - path: remote/ratelimit_test.go

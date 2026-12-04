@@ -1,5 +1,5 @@
 {
-  "sedum_version": "0.11.0",
+  "sedum_version": "0.14.0",
   "packages": {
     "go": {
       "extensions": [
@@ -10,7 +10,7 @@
   "records": [
     {
       "record_id": "prov-2026-e3891a7a",
-      "gen": "sha256:43abb8fdca9036673209190cb8c66c55a5c90709e8e8405537312aeb5cfc1b81",
+      "gen": "sha256:48a8c246af73c430d3265dd63204f9be03e288cda7d57dea4bc8fe43185d41a9",
       "created_at": "2026-10-22",
       "files": [
         {
@@ -19,6 +19,15 @@
           "template": "{pkg}/{name}.go",
           "captures": {
             "name": "publish",
+            "pkg": "remote"
+          }
+        },
+        {
+          "path": "remote/ratelimit_test.go",
+          "package": "go",
+          "template": "{pkg}/{name}.go",
+          "captures": {
+            "name": "ratelimit_test",
             "pkg": "remote"
           }
         }
@@ -30,7 +39,7 @@
             {
               "action": "setFunction",
               "kwargs": {
-                "code": "func ApplyPublish(ctx context.Context, p *PublishPlan, c *Client, project string, commitOf func(id string, version int) string, progress func(id string, version int)) error {\n\tfor _, item := range p.Items {\n\t\thead := item.HeadCID\n\t\tfor i, snap := range item.Snaps {\n\t\t\tvar expected *string\n\t\t\tif head != \"\" {\n\t\t\t\th := head\n\t\t\t\texpected = \u0026h\n\t\t\t}\n\t\t\tstatus := \"\"\n\t\t\tif i == len(item.Snaps)-1 {\n\t\t\t\tstatus = item.Status\n\t\t\t}\n\t\t\tcommit := \"\"\n\t\t\tif commitOf != nil {\n\t\t\t\tcommit = commitOf(item.ID, snap.Version)\n\t\t\t}\n\t\t\treq := VersionRequest(snap, expected, status, commit, project)\n\t\t\treq.Source = item.Source\n\t\t\th, _, err := c.PutVersion(ctx, item.ID, req)\n\t\t\tif err != nil {\n\t\t\t\treturn fmt.Errorf(\"%s version %d: %w\", item.ID, snap.Version, err)\n\t\t\t}\n\t\t\thead = h.CID\n\t\t\tif progress != nil {\n\t\t\t\tprogress(item.ID, snap.Version)\n\t\t\t}\n\t\t}\n\t\tif item.HeadStatus != \"\" || item.SetProject != \"\" || item.SetSource != nil {\n\t\t\tif _, err := c.PutHead(ctx, item.ID, PutHeadRequest{\n\t\t\t\tExpectedHeadCid: head,\n\t\t\t\tVersion:         item.HeadVersion,\n\t\t\t\tStatus:          item.HeadStatus,\n\t\t\t\tSource:          item.Source,\n\t\t\t\tProject:         project,\n\t\t\t}); err != nil {\n\t\t\t\treturn fmt.Errorf(\"%s head: %w\", item.ID, err)\n\t\t\t}\n\t\t\tif progress != nil {\n\t\t\t\tprogress(item.ID, 0)\n\t\t\t}\n\t\t}\n\t}\n\treturn nil\n}",
+                "code": "func ApplyPublish(ctx context.Context, p *PublishPlan, c *Client, project string, commitOf func(id string, version int) string, progress func(id string, version int)) error {\n\tfor _, item := range p.Items {\n\t\thead := item.HeadCID\n\t\tfor i, snap := range item.Snaps {\n\t\t\tvar expected *string\n\t\t\tif head != \"\" {\n\t\t\t\th := head\n\t\t\t\texpected = \u0026h\n\t\t\t}\n\t\t\tstatus := \"\"\n\t\t\tif i == len(item.Snaps)-1 {\n\t\t\t\tstatus = item.Status\n\t\t\t}\n\t\t\tcommit := \"\"\n\t\t\tif commitOf != nil {\n\t\t\t\tcommit = commitOf(item.ID, snap.Version)\n\t\t\t}\n\t\t\treq := VersionRequest(snap, expected, status, commit, project)\n\t\t\treq.Source = item.Source\n\t\t\tvar got *Head\n\t\t\terr := c.paced(ctx, func() error {\n\t\t\t\tvar perr error\n\t\t\t\tgot, _, perr = c.PutVersion(ctx, item.ID, req)\n\t\t\t\treturn perr\n\t\t\t})\n\t\t\tif err != nil {\n\t\t\t\treturn fmt.Errorf(\"%s version %d: %w\", item.ID, snap.Version, err)\n\t\t\t}\n\t\t\thead = got.CID\n\t\t\tif progress != nil {\n\t\t\t\tprogress(item.ID, snap.Version)\n\t\t\t}\n\t\t}\n\t\tif item.HeadStatus != \"\" || item.SetProject != \"\" || item.SetSource != nil {\n\t\t\tvar hh *Head\n\t\t\terr := c.paced(ctx, func() error {\n\t\t\t\tvar perr error\n\t\t\t\thh, perr = c.PutHead(ctx, item.ID, PutHeadRequest{\n\t\t\t\t\tExpectedHeadCid: head,\n\t\t\t\t\tVersion:         item.HeadVersion,\n\t\t\t\t\tStatus:          item.HeadStatus,\n\t\t\t\t\tSource:          item.Source,\n\t\t\t\t\tProject:         project,\n\t\t\t\t})\n\t\t\t\treturn perr\n\t\t\t})\n\t\t\tif err != nil {\n\t\t\t\treturn fmt.Errorf(\"%s head: %w\", item.ID, err)\n\t\t\t}\n\t\t\t_ = hh\n\t\t\tif progress != nil {\n\t\t\t\tprogress(item.ID, 0)\n\t\t\t}\n\t\t}\n\t}\n\treturn nil\n}",
                 "file": "remote/publish.go",
                 "name": "ApplyPublish"
               }
@@ -50,12 +59,12 @@
             "name": "ApplyPublish"
           },
           "kwargs": {
-            "code": "func ApplyPublish(ctx context.Context, p *PublishPlan, c *Client, project string, commitOf func(id string, version int) string, progress func(id string, version int)) error {\n\tfor _, item := range p.Items {\n\t\thead := item.HeadCID\n\t\tfor i, snap := range item.Snaps {\n\t\t\tvar expected *string\n\t\t\tif head != \"\" {\n\t\t\t\th := head\n\t\t\t\texpected = \u0026h\n\t\t\t}\n\t\t\tstatus := \"\"\n\t\t\tif i == len(item.Snaps)-1 {\n\t\t\t\tstatus = item.Status\n\t\t\t}\n\t\t\tcommit := \"\"\n\t\t\tif commitOf != nil {\n\t\t\t\tcommit = commitOf(item.ID, snap.Version)\n\t\t\t}\n\t\t\treq := VersionRequest(snap, expected, status, commit, project)\n\t\t\treq.Source = item.Source\n\t\t\th, _, err := c.PutVersion(ctx, item.ID, req)\n\t\t\tif err != nil {\n\t\t\t\treturn fmt.Errorf(\"%s version %d: %w\", item.ID, snap.Version, err)\n\t\t\t}\n\t\t\thead = h.CID\n\t\t\tif progress != nil {\n\t\t\t\tprogress(item.ID, snap.Version)\n\t\t\t}\n\t\t}\n\t\tif item.HeadStatus != \"\" || item.SetProject != \"\" || item.SetSource != nil {\n\t\t\tif _, err := c.PutHead(ctx, item.ID, PutHeadRequest{\n\t\t\t\tExpectedHeadCid: head,\n\t\t\t\tVersion:         item.HeadVersion,\n\t\t\t\tStatus:          item.HeadStatus,\n\t\t\t\tSource:          item.Source,\n\t\t\t\tProject:         project,\n\t\t\t}); err != nil {\n\t\t\t\treturn fmt.Errorf(\"%s head: %w\", item.ID, err)\n\t\t\t}\n\t\t\tif progress != nil {\n\t\t\t\tprogress(item.ID, 0)\n\t\t\t}\n\t\t}\n\t}\n\treturn nil\n}",
+            "code": "func ApplyPublish(ctx context.Context, p *PublishPlan, c *Client, project string, commitOf func(id string, version int) string, progress func(id string, version int)) error {\n\tfor _, item := range p.Items {\n\t\thead := item.HeadCID\n\t\tfor i, snap := range item.Snaps {\n\t\t\tvar expected *string\n\t\t\tif head != \"\" {\n\t\t\t\th := head\n\t\t\t\texpected = \u0026h\n\t\t\t}\n\t\t\tstatus := \"\"\n\t\t\tif i == len(item.Snaps)-1 {\n\t\t\t\tstatus = item.Status\n\t\t\t}\n\t\t\tcommit := \"\"\n\t\t\tif commitOf != nil {\n\t\t\t\tcommit = commitOf(item.ID, snap.Version)\n\t\t\t}\n\t\t\treq := VersionRequest(snap, expected, status, commit, project)\n\t\t\treq.Source = item.Source\n\t\t\tvar got *Head\n\t\t\terr := c.paced(ctx, func() error {\n\t\t\t\tvar perr error\n\t\t\t\tgot, _, perr = c.PutVersion(ctx, item.ID, req)\n\t\t\t\treturn perr\n\t\t\t})\n\t\t\tif err != nil {\n\t\t\t\treturn fmt.Errorf(\"%s version %d: %w\", item.ID, snap.Version, err)\n\t\t\t}\n\t\t\thead = got.CID\n\t\t\tif progress != nil {\n\t\t\t\tprogress(item.ID, snap.Version)\n\t\t\t}\n\t\t}\n\t\tif item.HeadStatus != \"\" || item.SetProject != \"\" || item.SetSource != nil {\n\t\t\tvar hh *Head\n\t\t\terr := c.paced(ctx, func() error {\n\t\t\t\tvar perr error\n\t\t\t\thh, perr = c.PutHead(ctx, item.ID, PutHeadRequest{\n\t\t\t\t\tExpectedHeadCid: head,\n\t\t\t\t\tVersion:         item.HeadVersion,\n\t\t\t\t\tStatus:          item.HeadStatus,\n\t\t\t\t\tSource:          item.Source,\n\t\t\t\t\tProject:         project,\n\t\t\t\t})\n\t\t\t\treturn perr\n\t\t\t})\n\t\t\tif err != nil {\n\t\t\t\treturn fmt.Errorf(\"%s head: %w\", item.ID, err)\n\t\t\t}\n\t\t\t_ = hh\n\t\t\tif progress != nil {\n\t\t\t\tprogress(item.ID, 0)\n\t\t\t}\n\t\t}\n\t}\n\treturn nil\n}",
             "file": "remote/publish.go",
             "name": "ApplyPublish"
           },
-          "kwargs_hash": "sha256:fe8057369a5390d98370487615774264457c76d4a826b740bfa6d6f7fff4b27d",
-          "body": "sha256:47312b53d7c5ca7c3395cd3c82539ccdf694a8323d90f28e614f99d3058bae2e"
+          "kwargs_hash": "sha256:fe88f5ee8869c0e31e2c8475c5e50794e2ba4e342d54f64d4034c0eeb0734ec8",
+          "body": "sha256:3cde958adb2aff80e6c221d57b73db263c78b5311ff90eee6809a7dc668cda05"
         }
       ]
     }
