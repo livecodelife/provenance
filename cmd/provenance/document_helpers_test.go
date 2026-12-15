@@ -6,7 +6,6 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
-	"syscall"
 	"testing"
 
 	"github.com/livecodelife/provenance/record"
@@ -140,13 +139,6 @@ func sameTreeOf(t *testing.T, before, after map[string]string) {
 			t.Errorf("%s was created", k)
 		}
 	}
-}
-
-// withUmask sets the process umask for one test.
-func withUmask(t *testing.T, mask int) {
-	t.Helper()
-	old := syscall.Umask(mask)
-	t.Cleanup(func() { syscall.Umask(old) })
 }
 
 // missingConfig is a -c value that cannot be opened: a command that reaches

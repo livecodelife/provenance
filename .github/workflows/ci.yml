@@ -47,3 +47,26 @@ jobs:
           sedum check --range "$base..HEAD"
 
       - run: provenance lint
+
+  windows:
+    # Windows builds are released (see .goreleaser.yml). Building, vetting and
+    # the Windows-specific packages must pass. The rest of the suite was
+    # written on Linux and macOS (POSIX file modes, sh on PATH), so it runs
+    # without blocking until it is known to pass on Windows.
+    name: Windows build and tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - run: go build ./...
+      - run: go vet ./...
+      - run: go test ./shellenv/... ./lint/...
+
+      - name: Full test suite (not yet required on Windows)
+        continue-on-error: true
+        run: go test ./...
