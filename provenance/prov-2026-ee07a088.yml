@@ -1,7 +1,7 @@
 id: prov-2026-ee07a088
 title: 'Windows release: build, install and run provenance on Windows'
 type: blueprint
-status: open
+status: implemented
 version: 1
 reason: ""
 created_at: "2026-12-15"
@@ -39,10 +39,10 @@ affected_scope:
   - lint/walk_paths_test.go
 forbidden_scope: []
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 60570bdbe9e454097d78f60b62c73c5423d122a4
 associated_specs:
   - path: shellenv/shellenv_test.go
-    run_command: go test ./shellenv/
+    run_command: go test ./shellenv/ -count=1
   - path: lint/walk_paths_test.go
     run_command: go test ./lint/ -run TestWalkedFilesAreSlashSeparatedRepoPaths
   - path: cmd/provenance/windows_release_test.go
@@ -50,7 +50,7 @@ associated_specs:
   - path: cmd/provenance/plugin_windows_paths_test.go
     run_command: go test ./cmd/provenance -run 'TestPluginPreEditHookTakesWindowsPaths|TestPluginKeepsHookScriptsLF'
   - path: cmd/provenance/shellenv_windows.go
-    run_command: GOOS=windows GOARCH=amd64 go vet ./... && GOOS=windows GOARCH=arm64 go vet ./...
+    run_command: test -f {{path}} && GOOS=windows GOARCH=amd64 go vet ./... && GOOS=windows GOARCH=arm64 go vet ./...
 associated_traces: []
 monitors: []
 tags: []
