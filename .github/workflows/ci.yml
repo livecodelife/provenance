@@ -56,7 +56,15 @@ jobs:
     name: Windows build and tests
     runs-on: windows-latest
     steps:
+      # generators/ holds sedum templates whose file names contain "*", which
+      # Windows can't create, so a full checkout fails. generators/ is its own
+      # Go module and nothing in the root module reads it, so leave it out here.
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/generators/
+          sparse-checkout-cone-mode: false
 
       - uses: actions/setup-go@v5
         with:
