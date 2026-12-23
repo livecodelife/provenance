@@ -56,6 +56,11 @@ jobs:
     name: Windows build and tests
     runs-on: windows-latest
     steps:
+      # Git for Windows rejects every path in the commit that Windows can't
+      # use, even paths the sparse checkout leaves out. Turn that check off
+      # for this job only; the sparse checkout keeps generators/ off disk.
+      - run: git config --system core.protectNTFS false
+
       # generators/ holds sedum templates whose file names contain "*", which
       # Windows can't create, so a full checkout fails. generators/ is its own
       # Go module and nothing in the root module reads it, so leave it out here.
