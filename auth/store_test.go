@@ -4,7 +4,6 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
-	"runtime"
 	"testing"
 )
 
@@ -17,12 +16,9 @@ func TestFileStoreModesAndRefusal(t *testing.T) {
 	if err := s.Save(&Credential{Server: "https://x", RefreshToken: "R"}); err != nil {
 		t.Fatal(err)
 	}
-	// Windows reports synthesized Unix bits (0666 for every writable file), so
-	// the modes and the loose-mode refusal are only meaningful elsewhere.
-	windows := runtime.GOOS == "windows"
 	fi, _ := os.Stat(s.Path)
 	di, _ := os.Stat(filepath.Dir(s.Path))
-	if !windows && (fi.Mode().Perm() != 0o600 || di.Mode().Perm() != 0o700) {
+	if fi.Mode().Perm() != 0o600 || di.Mode().Perm() != 0o700 {
 		t.Fatalf("modes file=%o dir=%o", fi.Mode().Perm(), di.Mode().Perm())
 	}
 	entries, _ := os.ReadDir(filepath.Dir(s.Path))
@@ -30,12 +26,8 @@ func TestFileStoreModesAndRefusal(t *testing.T) {
 		t.Fatalf("temp file left behind: %v", entries)
 	}
 	os.Chmod(s.Path, 0o644)
-	_, _, err := s.Load()
-	if !windows && err == nil {
+	if _, _, err := s.Load(); err == nil {
 		t.Fatal("loose mode must be refused")
-	}
-	if windows && err != nil {
-		t.Fatalf("Windows must not refuse a file for its synthesized mode: %v", err)
 	}
 	os.Chmod(s.Path, 0o600)
 	if c, src, err := s.Load(); err != nil || c.RefreshToken != "R" || src != SourceFile {

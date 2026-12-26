@@ -2,9 +2,34 @@ package auth
 
 import (
 	"io/fs"
+	"os"
+	"path/filepath"
 	"runtime"
 	"testing"
 )
+
+// TestFileStoreLoadModeRuleByOS checks FileStore.Load against a credential file
+// whose mode lets other users read it: refused outside Windows, accepted on
+// Windows, where Go reports synthesized bits (0666) for every writable file.
+func TestFileStoreLoadModeRuleByOS(t *testing.T) {
+	s := FileStore{Path: filepath.Join(t.TempDir(), "d", "credentials")}
+	if err := s.Save(&Credential{Server: "https://x", RefreshToken: "R"}); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(s.Path, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	c, src, err := s.Load()
+	if runtime.GOOS == "windows" {
+		if err != nil || c == nil || c.RefreshToken != "R" || src != SourceFile {
+			t.Fatalf("Windows load = %+v %v %v, want the saved credential from the file", c, src, err)
+		}
+		return
+	}
+	if err == nil {
+		t.Fatalf("a 0644 credential file must be refused outside Windows, got %+v", c)
+	}
+}
 
 func TestPermissionsTooOpen(t *testing.T) {
 	cases := []struct {
