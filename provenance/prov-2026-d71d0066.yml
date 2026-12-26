@@ -1,9 +1,9 @@
 id: prov-2026-d71d0066
 title: provenance install-skills and install-plugin
 type: imprint
-status: implemented
-version: 6
-reason: The install tests check the hook's executable bit and the discover command's 0644 mode only outside Windows, where Go reports synthesized 0666 bits, and run the session-start hook with bash, its interpreter.
+status: open
+version: 7
+reason: TestPluginHooksSanitize encodes the hook's input with json.Marshal, as Claude Code does, so a Windows repository path's backslashes are escaped instead of making the input invalid JSON.
 created_at: "2026-10-16"
 author: calebcowen@gmail.com
 intent: |-
@@ -238,7 +238,7 @@ forbidden_scope: []
 implements: prov-2026-42c95515
 implements_version: 2
 related: []
-sealed_at_sha: e8439f9a1f20ee3974178258452d3e1a64f7168b
+sealed_at_sha: ""
 associated_specs:
   - path: cmd/provenance/install_test.go
     run_command: go test ./cmd/provenance/ -run 'Install|Assets|PluginHooks' -count=1

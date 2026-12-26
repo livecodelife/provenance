@@ -107,7 +107,10 @@ func TestPluginHooksSanitize(t *testing.T) {
 	c := exec.Command("bash", hook)
 	c.Dir = root
 	c.Env = append(os.Environ(), "PROVENANCE="+fake)
-	c.Stdin = strings.NewReader(`{"cwd":"` + root + `"}`)
+	// Encode the input as Claude Code does: a Windows root holds backslashes,
+	// which must be escaped in JSON.
+	input, _ := json.Marshal(map[string]string{"cwd": root})
+	c.Stdin = strings.NewReader(string(input))
 	out, err := c.Output()
 	if err != nil {
 		t.Fatal(err)
