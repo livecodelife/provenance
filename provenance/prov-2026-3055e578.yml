@@ -1,7 +1,7 @@
 id: prov-2026-3055e578
 title: auth.FileStore.Load
 type: imprint
-status: open
+status: implemented
 version: 3
 reason: auth/store_test.go is back to its earlier content (the Windows coverage moved to auth/perm_test.go under prov-2026-c05ded3d), so the spec hash recorded at version 2 is refreshed
 created_at: "2026-10-22"
@@ -37,7 +37,7 @@ forbidden_scope:
 implements: prov-2026-ee401a6a
 implements_version: 9
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 5a957de7bd9e10947fe95c748ae59ef2a04d69a4
 associated_specs:
   - path: auth/store_test.go
     run_command: go test ./auth/ -run 'FileStore|KeyringStore' -count=1
