@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -57,7 +58,8 @@ func TestInstallPlugin(t *testing.T) {
 	}
 	hook := filepath.Join(root, ".claude", "plugins", "provenance", "hooks", "session-start.sh")
 	info, err := os.Stat(hook)
-	if err != nil || info.Mode().Perm()&0o111 == 0 {
+	// Windows has no executable bit (Go reports 0666); the hook runs through bash there.
+	if err != nil || (runtime.GOOS != "windows" && info.Mode().Perm()&0o111 == 0) {
 		t.Fatalf("hook not installed executable: %v", err)
 	}
 	writeFile(t, hook, "#!/bin/sh\necho mine\n")
@@ -100,7 +102,9 @@ func TestPluginHooksSanitize(t *testing.T) {
 		t.Fatal(err)
 	}
 	hook := filepath.Join(root, ".claude", "plugins", "provenance", "hooks", "session-start.sh")
-	c := exec.Command(hook)
+	// Run it with bash, its interpreter, as Claude Code does: Windows cannot
+	// start a .sh file itself.
+	c := exec.Command("bash", hook)
 	c.Dir = root
 	c.Env = append(os.Environ(), "PROVENANCE="+fake)
 	c.Stdin = strings.NewReader(`{"cwd":"` + root + `"}`)

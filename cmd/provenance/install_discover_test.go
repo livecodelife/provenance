@@ -4,6 +4,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -93,7 +94,8 @@ func TestInstallPluginWritesDiscover(t *testing.T) {
 	}
 	dest := filepath.Join(root, filepath.FromSlash(rel))
 	info, err := os.Stat(dest)
-	if err != nil || info.Mode().Perm() != 0o644 {
+	// Windows reports synthesized bits (0666), so the mode is only checked elsewhere.
+	if err != nil || (runtime.GOOS != "windows" && info.Mode().Perm() != 0o644) {
 		t.Errorf("%s must be written with mode 0644 (err %v)", rel, err)
 	}
 	if again := mustRun(t, "-c", cfg, "install-plugin"); !strings.Contains(again, "0 written") {
