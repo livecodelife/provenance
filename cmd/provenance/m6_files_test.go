@@ -4,6 +4,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -17,7 +18,8 @@ func TestM6PiecesExist(t *testing.T) {
 		t.Fatal(err)
 	}
 	info, err := os.Stat(filepath.Join(root, "scripts", "m6.sh"))
-	if err != nil || info.Mode()&0o111 == 0 {
+	// Windows has no executable bit; there the script is run with sh.
+	if err != nil || (runtime.GOOS != "windows" && info.Mode()&0o111 == 0) {
 		t.Fatalf("scripts/m6.sh must exist and be executable: %v", err)
 	}
 	runbook, err := os.ReadFile(filepath.Join(root, "docs", "M6.md"))
