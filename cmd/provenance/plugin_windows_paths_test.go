@@ -38,7 +38,8 @@ func TestPluginPreEditHookTakesWindowsPaths(t *testing.T) {
 	})
 	hook := filepath.Join(root, ".claude", "plugins", "provenance", "hooks", "pre-edit.sh")
 	runHook := func() string {
-		c := exec.Command(hook)
+		// Windows cannot start a .sh file itself; Claude Code runs these bash hooks with bash.
+		c := exec.Command("bash", hook)
 		c.Dir = root
 		c.Env = append(os.Environ(), "PROVENANCE="+fake, "CLAUDE_PLUGIN_DATA="+data)
 		c.Stdin = strings.NewReader(string(in))
