@@ -1,7 +1,7 @@
 id: prov-2026-4b5f867c
 title: 'M6: scripted joint check across CLI, UI and account'
 type: blueprint
-status: open
+status: implemented
 version: 3
 reason: TestM6PiecesExist checks scripts/m6.sh's executable bit only outside Windows, which has none; cmd/provenance/m6_files_test.go joins the scope so the change is covered.
 created_at: "2026-10-17"
@@ -28,7 +28,7 @@ affected_scope:
   - cmd/provenance/m6_files_test.go
 forbidden_scope: []
 related: []
-sealed_at_sha: ""
+sealed_at_sha: e8439f9a1f20ee3974178258452d3e1a64f7168b
 associated_specs:
   - path: cmd/provenance/m6_files_test.go
     run_command: go test ./cmd/provenance/ -count=1 -run TestM6PiecesExist

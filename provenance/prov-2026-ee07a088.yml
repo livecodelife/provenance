@@ -1,7 +1,7 @@
 id: prov-2026-ee07a088
 title: 'Windows release: build, install and run provenance on Windows'
 type: blueprint
-status: open
+status: implemented
 version: 2
 reason: 'The pre-edit hook test runs the hook with bash, its interpreter, as Claude Code does: Windows cannot start a .sh file itself.'
 created_at: "2026-12-15"
@@ -39,7 +39,7 @@ affected_scope:
   - lint/walk_paths_test.go
 forbidden_scope: []
 related: []
-sealed_at_sha: ""
+sealed_at_sha: e8439f9a1f20ee3974178258452d3e1a64f7168b
 associated_specs:
   - path: shellenv/shellenv_test.go
     run_command: go test ./shellenv/ -count=1
