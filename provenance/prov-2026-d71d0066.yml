@@ -1,7 +1,7 @@
 id: prov-2026-d71d0066
 title: provenance install-skills and install-plugin
 type: imprint
-status: open
+status: implemented
 version: 8
 reason: 'installBase also refuses a --path that is rooted or has a volume name, and checks the rest with filepath.IsLocal: on Windows filepath.IsAbs reports false for \etc and C:foo, so install-skills --path /etc wrote <repo>\etc.'
 reason_kind: fix
@@ -238,7 +238,7 @@ forbidden_scope: []
 implements: prov-2026-42c95515
 implements_version: 2
 related: []
-sealed_at_sha: ""
+sealed_at_sha: cd53b6b2f2fdc474c040c4b72cc3dcb3465e7d3c
 associated_specs:
   - path: cmd/provenance/install_test.go
     run_command: go test ./cmd/provenance/ -run 'Install|Assets|PluginHooks' -count=1
