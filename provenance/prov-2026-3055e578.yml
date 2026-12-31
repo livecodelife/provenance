@@ -1,7 +1,7 @@
 id: prov-2026-3055e578
 title: auth.FileStore.Load
 type: imprint
-status: open
+status: implemented
 version: 4
 reason: Load reads the credential file with readFile (prov-2026-30fce6ba), which retries on Windows while another process holds the file, so a load during a concurrent Save does not fail.
 reason_kind: fix
@@ -39,7 +39,7 @@ forbidden_scope:
 implements: prov-2026-ee401a6a
 implements_version: 9
 related: []
-sealed_at_sha: ""
+sealed_at_sha: b5bc65705eeca1f13bc55fc90834c660073ed7b7
 associated_specs:
   - path: auth/store_test.go
     run_command: go test ./auth/ -run 'FileStore|KeyringStore' -count=1

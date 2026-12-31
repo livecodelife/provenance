@@ -1,7 +1,7 @@
 id: prov-2026-ef1c214e
 title: auth.FileStore.Save
 type: imprint
-status: open
+status: implemented
 version: 2
 reason: Save renames the temporary file onto the credential file with renameFile (prov-2026-210b01a4), which retries on Windows while another process holds the file, so concurrent token refreshes no longer fail with Access is denied.
 reason_kind: fix
@@ -45,7 +45,7 @@ forbidden_scope:
 implements: prov-2026-ee401a6a
 implements_version: 9
 related: []
-sealed_at_sha: ""
+sealed_at_sha: b5bc65705eeca1f13bc55fc90834c660073ed7b7
 associated_specs:
   - path: auth/store_test.go
     run_command: go test ./auth/ -run 'FileStore|KeyringStore' -count=1
