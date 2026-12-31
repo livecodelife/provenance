@@ -14,14 +14,14 @@ func newInstallPluginCmd() *cobra.Command {
 		return runInstallPlugin(cmd.OutOrStdout(), cmd, args)
 	}
 	// /sedum:setRun
-	// sedum:setArgs:none {"v":2,"tier":"owned","record":"prov-2026-d71d0066","gen":"sha256:cae7a2d3a080d43f1ba12537ce93365db84c39195d99ec904268e9c15daab6a9","pkg":"sha256:ca644378490be5811d57a9072cb3caf3c807f5d2c6deee0170e1bc58e0c2d3f9","id":{"bin":"provenance","command":"install-plugin"},"kwargs":"sha256:9c0a9d9d9b06adf4a9aa3766469f6f130f15cadf1f4a6cc00d7a733e657fffcd","body":"sha256:778b1e3eb6004fe613ecb8793efaf401a29f1afdc382707cea55c05601aefd79"}
+	// sedum:setArgs:none {"v":2,"tier":"owned","record":"prov-2026-d71d0066","gen":"sha256:fc697758d8f03da0af725d0bf09c6e8486ef04b8019a3bfc70fbe6d3d7bdbfe1","pkg":"sha256:ca644378490be5811d57a9072cb3caf3c807f5d2c6deee0170e1bc58e0c2d3f9","id":{"bin":"provenance","command":"install-plugin"},"kwargs":"sha256:9c0a9d9d9b06adf4a9aa3766469f6f130f15cadf1f4a6cc00d7a733e657fffcd","body":"sha256:778b1e3eb6004fe613ecb8793efaf401a29f1afdc382707cea55c05601aefd79"}
 	cmd.Args = cobra.NoArgs
 	// /sedum:setArgs:none
 	// sedum:anchor:flags
-	// sedum:addFlag:string {"v":2,"tier":"owned","record":"prov-2026-d71d0066","gen":"sha256:cae7a2d3a080d43f1ba12537ce93365db84c39195d99ec904268e9c15daab6a9","pkg":"sha256:d873fc5f71035cf617eb56ca6ca05ce36f39842f4f774d2fb6b6816cf95ccc9b","id":{"bin":"provenance","command":"install-plugin","flag":"path"},"kwargs":"sha256:6e1735b27f3ff91861c1480caef22842d08846849767057a65396615c05cadf9","body":"sha256:c91f1158db83069175fd91ec2654ca1b1812b132a333bdd964ca92f06b2adb03"}
+	// sedum:addFlag:string {"v":2,"tier":"owned","record":"prov-2026-d71d0066","gen":"sha256:fc697758d8f03da0af725d0bf09c6e8486ef04b8019a3bfc70fbe6d3d7bdbfe1","pkg":"sha256:d873fc5f71035cf617eb56ca6ca05ce36f39842f4f774d2fb6b6816cf95ccc9b","id":{"bin":"provenance","command":"install-plugin","flag":"path"},"kwargs":"sha256:6e1735b27f3ff91861c1480caef22842d08846849767057a65396615c05cadf9","body":"sha256:c91f1158db83069175fd91ec2654ca1b1812b132a333bdd964ca92f06b2adb03"}
 	cmd.Flags().String("path", "", "Target plugins directory relative to the repository root (default: .claude/plugins)")
 	// /sedum:addFlag:string
-	// sedum:addFlag:bool {"v":2,"tier":"owned","record":"prov-2026-d71d0066","gen":"sha256:cae7a2d3a080d43f1ba12537ce93365db84c39195d99ec904268e9c15daab6a9","pkg":"sha256:d873fc5f71035cf617eb56ca6ca05ce36f39842f4f774d2fb6b6816cf95ccc9b","id":{"bin":"provenance","command":"install-plugin","flag":"force"},"kwargs":"sha256:a9e51fee0821b77a4bc95641118bb371393e7a9faca0bd6ceeab545974c7547c","body":"sha256:d9034ed699def2ce79a49ab206ac85c2439e521ec8468e054a5d469c9b8f05e1"}
+	// sedum:addFlag:bool {"v":2,"tier":"owned","record":"prov-2026-d71d0066","gen":"sha256:fc697758d8f03da0af725d0bf09c6e8486ef04b8019a3bfc70fbe6d3d7bdbfe1","pkg":"sha256:d873fc5f71035cf617eb56ca6ca05ce36f39842f4f774d2fb6b6816cf95ccc9b","id":{"bin":"provenance","command":"install-plugin","flag":"force"},"kwargs":"sha256:a9e51fee0821b77a4bc95641118bb371393e7a9faca0bd6ceeab545974c7547c","body":"sha256:d9034ed699def2ce79a49ab206ac85c2439e521ec8468e054a5d469c9b8f05e1"}
 	cmd.Flags().Bool("force", false, "Overwrite existing files that differ")
 	// /sedum:addFlag:bool
 	// sedum:anchor:subcommands

@@ -41,7 +41,12 @@ func TestInstallSkills(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(root, "tools", "skills", "provenance", "SKILL.md")); err != nil {
 		t.Fatalf("--path: %v", err)
 	}
-	for _, bad := range []string{"../outside", "/etc"} {
+	bad := []string{"../outside", "/etc"}
+	if runtime.GOOS == "windows" {
+		// Rooted and drive-relative: filepath.IsAbs reports false for both.
+		bad = append(bad, `\etc`, "C:foo")
+	}
+	for _, bad := range bad {
 		if _, err := run(t, "-c", cfg, "install-skills", "--path", bad); err == nil {
 			t.Errorf("--path %s must be refused", bad)
 		}
