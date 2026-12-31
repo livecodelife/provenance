@@ -653,6 +653,9 @@ func TestIndexCacheUnwritableCacheDirectoryDegradesSilently(t *testing.T) {
 }
 
 func TestIndexCacheReadOnlyCacheDirectoryDegradesSilently(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("a directory's read-only mode does not stop file creation on Windows")
+	}
 	if os.Geteuid() == 0 {
 		t.Skip("permissions do not bind root")
 	}
