@@ -303,7 +303,7 @@ func TestApplyOrderAndOnlyChanges(t *testing.T) {
 		t.Error("Apply must never write the versions manifest")
 	}
 	for k := range after {
-		if _, ok := before[k]; !ok && !isUnder(k, "provenance/.versions/"+aOpen1) && !isUnder(k, "provenance/.versions/"+aOpen2) {
+		if _, ok := before[k]; !ok && !isUnder(filepath.ToSlash(k), "provenance/.versions/"+aOpen1) && !isUnder(filepath.ToSlash(k), "provenance/.versions/"+aOpen2) {
 			t.Errorf("unexpected new file %s", k)
 		}
 	}
