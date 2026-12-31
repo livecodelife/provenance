@@ -1,0 +1,29 @@
+id: prov-2026-44fce5f4
+version: 2
+content_hash: sha256:b3db193281b269f8bc4b73a3e42ac9d55d91215ae0557c6108592d234ab379e4
+parent_hash: sha256:e2f3f0df4b3626a431b1f71c1c3db4da891dd8e9e63037fc31bc96f79186c605
+reason: TestApplyOrderAndOnlyChanges compares the new files' paths with forward slashes, so a Windows path's backslashes still match the provenance/.versions/<id> prefix of the records Apply revises.
+author: calebcowen@gmail.com
+created_at: "2026-12-31T22:39:10Z"
+spec_hashes:
+  - sha256:3bfcbb24f2d124df1563b50eaa9ffa36a6a4035349a2922be12f7bdfeab8c4e2
+content:
+  id: prov-2026-44fce5f4
+  title: ApplyOptions type
+  type: imprint
+  created_at: "2026-10-26"
+  author: calebcowen@gmail.com
+  intent: The ApplyOptions type holds the options of the Apply function.
+  constraints:
+    - The type is exported from package document and needs no imports.
+    - ApplyOptions has the field Reason, a string.
+    - ApplyOptions has the field Author, a string.
+    - ApplyOptions has the field SkipConflicts, a bool.
+  affected_scope:
+    - document/apply.go
+  implements: prov-2026-06e5c9b4
+  implements_version: 1
+  associated_specs:
+    - path: document/apply_test.go
+  tags:
+    - document
