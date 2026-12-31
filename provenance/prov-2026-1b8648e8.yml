@@ -1,9 +1,9 @@
 id: prov-2026-1b8648e8
 title: stagedGrepIDs
 type: imprint
-status: implemented
-version: 1
-reason: ""
+status: open
+version: 2
+reason: The sparse-checkout check tests write core.hooksPath in their .gitconfig with forward slashes, since git reads a backslash in a config value as an escape and the Windows path made the config invalid.
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: The stagedGrepIDs function lists the ids of the records in the git index whose files match a git grep search.
@@ -27,7 +27,7 @@ forbidden_scope: []
 implements: prov-2026-409e803e
 implements_version: 14
 related: []
-sealed_at_sha: 77bae86266cc3e1b4dfe0853c3133e43f7d72d07
+sealed_at_sha: ""
 associated_specs:
   - path: cmd/provenance/check_sparse_test.go
     run_command: go test ./cmd/provenance -count=1 -run TestStagedGrepIDs
