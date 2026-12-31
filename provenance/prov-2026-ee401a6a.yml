@@ -1,9 +1,9 @@
 id: prov-2026-ee401a6a
 title: Sign in, sign out, whoami, token management and session rules
 type: blueprint
-status: implemented
-version: 9
-reason: Describe the behaviour in single-requirement constraints instead of code and milestone prose
+status: open
+version: 10
+reason: authEnv points USERPROFILE at the test's home as well as HOME, so on Windows, where os.UserHomeDir reads USERPROFILE, each sign-in test reads and writes its own credential file instead of one shared across the test process.
 created_at: "2026-10-16"
 author: calebcowen@gmail.com
 intent: A user should be able to sign in to Provisio from the command line, sign out, see who is signed in, manage personal tokens, and have later network commands use the stored sign-in with automatic refresh, while local commands never touch credentials or the network.
@@ -188,7 +188,7 @@ affected_scope:
   - cmd/provenance/token_*
 forbidden_scope: []
 related: []
-sealed_at_sha: bf61f1029eca2a18c244039f40859c91147a8411
+sealed_at_sha: ""
 associated_specs:
   - path: cmd/provenance/auth_secret_test.go
     run_command: go test ./cmd/provenance/ -count=1 -run NoSecretReachesOutput
@@ -196,6 +196,8 @@ associated_specs:
     run_command: go test ./cmd/provenance/ -count=1 -run LocalCommandsNeedNoCredential
   - path: cmd/provenance/session_scope_test.go
     run_command: go test ./cmd/provenance/ -count=1 -run 'InsufficientScope|OtherForbidden'
+  - path: cmd/provenance/auth_helpers_test.go
+    run_command: go test ./cmd/provenance/ -count=1 -run 'Login|Logout|Whoami|Token|WithSession|ExitCodeAndSessionError|NoSecretReachesOutput'
 associated_traces: []
 monitors: []
 tags: []
