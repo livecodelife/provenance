@@ -51,7 +51,7 @@ func spIsolate(t *testing.T) {
 		t.Fatal(err)
 	}
 	cfg := filepath.Join(home, ".gitconfig")
-	body := "[user]\n\temail = test@example.com\n\tname = Test\n[core]\n\thooksPath = " + hooks + "\n[init]\n\tdefaultBranch = main\n[commit]\n\tgpgsign = false\n"
+	body := "[user]\n\temail = test@example.com\n\tname = Test\n[core]\n\thooksPath = " + filepath.ToSlash(hooks) + "\n[init]\n\tdefaultBranch = main\n[commit]\n\tgpgsign = false\n"
 	if err := os.WriteFile(cfg, []byte(body), 0o644); err != nil {
 		t.Fatal(err)
 	}
