@@ -1,6 +1,6 @@
-time=2026-12-31T23:42:07.825Z level=INFO msg="loaded generator packages" count=2 extensions=[.go]
-time=2026-12-31T23:42:07.970Z level=INFO msg="ingested provenance records" count=1 paths=1
-time=2026-12-31T23:42:07.970Z level=INFO msg="resolved path" path=auth/store.go package=go template={pkg}/{name}.go default=false captures="map[name:store pkg:auth]"
-time=2026-12-31T23:42:07.971Z level=INFO msg="file already exists and carries everything its template declares, left as it is" path=auth/store.go package=go template={pkg}/{name}.go
-time=2026-12-31T23:42:07.972Z level=INFO msg="classified record" record=prov-2026-ef1c214e mode=skip stale=0 rerender=0 stale_seeded=0 edited=0 unverifiable=0 foreign=0
-time=2026-12-31T23:42:08.268Z level=INFO msg="check complete; nothing written"
+time=2026-12-31T23:42:18.322Z level=INFO msg="loaded generator packages" count=2 extensions=[.go]
+time=2026-12-31T23:42:18.452Z level=INFO msg="ingested provenance records" count=1 paths=1
+time=2026-12-31T23:42:18.452Z level=INFO msg="resolved path" path=auth/store.go package=go template={pkg}/{name}.go default=false captures="map[name:store pkg:auth]"
+time=2026-12-31T23:42:18.453Z level=INFO msg="file already exists and carries everything its template declares, left as it is" path=auth/store.go package=go template={pkg}/{name}.go
+time=2026-12-31T23:42:18.455Z level=INFO msg="classified record" record=prov-2026-3055e578 mode=skip stale=0 rerender=0 stale_seeded=0 edited=0 unverifiable=0 foreign=0
+time=2026-12-31T23:42:18.720Z level=INFO msg="check complete; nothing written"
