@@ -1,8 +1,8 @@
 id: prov-2026-a37205a1
 title: 'repo.git: drop GIT_* unless it points at the repo being acted on'
-status: implemented
-version: 2
-reason: drop message ids, provisio-mgr attributions and history phrasing from the record text
+status: open
+version: 3
+reason: The CLI tests' TestMain also sets TEMP and TMP to the temp root and USERPROFILE to the test home, which Windows reads for the temp dir and the home dir, and writes core.hooksPath in the test .gitconfig with forward slashes, since git reads a backslash in a config value as an escape.
 created_at: "2026-10-15"
 author: calebcowen@gmail.com
 intent: |
@@ -25,7 +25,7 @@ type: imprint
 implements: prov-2026-60e72d0e
 implements_version: 1
 related: []
-sealed_at_sha: b589f3d745cbc3596a2c0acc63dfa60637dc3cea
+sealed_at_sha: ""
 associated_specs:
   - path: cmd/provenance/common_test.go
     run_command: go test ./cmd/provenance/ -run GitEnv -count=1
