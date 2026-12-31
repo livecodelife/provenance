@@ -1,20 +1,6 @@
-time=2026-12-31T22:58:34.278Z level=INFO msg="loaded generator packages" count=2 extensions=[.go]
-time=2026-12-31T22:58:34.403Z level=INFO msg="ingested provenance records" count=1 paths=8
-time=2026-12-31T22:58:34.403Z level=INFO msg="resolved path" path=assets/embed.go package=go template={pkg}/{name}.go default=false captures="map[name:embed pkg:assets]"
-time=2026-12-31T22:58:34.403Z level=INFO msg="left unmanaged" path=cmd/provenance/install_agents_test.go declared_by=cobra entry=cmd/*/*_test.go
-time=2026-12-31T22:58:34.403Z level=INFO msg="left unmanaged" path=cmd/provenance/install_discover_test.go declared_by=cobra entry=cmd/*/*_test.go
-time=2026-12-31T22:58:34.403Z level=INFO msg="resolved path" path=cmd/provenance/install_plugin_cmd.go package=cobra template=cmd/{bin}/{name}_cmd.go default=false captures="map[bin:provenance name:install_plugin]"
-time=2026-12-31T22:58:34.403Z level=INFO msg="resolved path" path=cmd/provenance/install_run.go package=go template=cmd/{bin}/{name}.go default=false captures="map[bin:provenance name:install_run]"
-time=2026-12-31T22:58:34.403Z level=INFO msg="resolved path" path=cmd/provenance/install_skills_cmd.go package=cobra template=cmd/{bin}/{name}_cmd.go default=false captures="map[bin:provenance name:install_skills]"
-time=2026-12-31T22:58:34.403Z level=INFO msg="left unmanaged" path=cmd/provenance/install_test.go declared_by=cobra entry=cmd/*/*_test.go
-time=2026-12-31T22:58:34.403Z level=INFO msg="resolved path" path=cmd/provenance/main.go package=cobra template=cmd/{bin}/main.go default=false captures=map[bin:provenance]
-time=2026-12-31T22:58:34.404Z level=INFO msg="file already exists and carries everything its template declares, left as it is" path=assets/embed.go package=go template={pkg}/{name}.go
-time=2026-12-31T22:58:34.404Z level=INFO msg="left unmanaged" path=cmd/provenance/install_agents_test.go declared_by=cobra entry=cmd/*/*_test.go
-time=2026-12-31T22:58:34.404Z level=INFO msg="left unmanaged" path=cmd/provenance/install_discover_test.go declared_by=cobra entry=cmd/*/*_test.go
-time=2026-12-31T22:58:34.404Z level=INFO msg="file already exists and carries everything its template declares, left as it is" path=cmd/provenance/install_plugin_cmd.go package=cobra template=cmd/{bin}/{name}_cmd.go
-time=2026-12-31T22:58:34.405Z level=INFO msg="file already exists and carries everything its template declares, left as it is" path=cmd/provenance/install_run.go package=go template=cmd/{bin}/{name}.go
-time=2026-12-31T22:58:34.405Z level=INFO msg="file already exists and carries everything its template declares, left as it is" path=cmd/provenance/install_skills_cmd.go package=cobra template=cmd/{bin}/{name}_cmd.go
-time=2026-12-31T22:58:34.405Z level=INFO msg="left unmanaged" path=cmd/provenance/install_test.go declared_by=cobra entry=cmd/*/*_test.go
-time=2026-12-31T22:58:34.406Z level=INFO msg="file already exists and carries everything its template declares, left as it is" path=cmd/provenance/main.go package=cobra template=cmd/{bin}/main.go
-time=2026-12-31T22:58:34.410Z level=INFO msg="classified record" record=prov-2026-d71d0066 mode=re-select stale=6 rerender=0 stale_seeded=0 edited=0 unverifiable=0 foreign=0
-time=2026-12-31T22:58:34.672Z level=INFO msg="check complete; nothing written"
+time=2026-12-31T23:42:07.825Z level=INFO msg="loaded generator packages" count=2 extensions=[.go]
+time=2026-12-31T23:42:07.970Z level=INFO msg="ingested provenance records" count=1 paths=1
+time=2026-12-31T23:42:07.970Z level=INFO msg="resolved path" path=auth/store.go package=go template={pkg}/{name}.go default=false captures="map[name:store pkg:auth]"
+time=2026-12-31T23:42:07.971Z level=INFO msg="file already exists and carries everything its template declares, left as it is" path=auth/store.go package=go template={pkg}/{name}.go
+time=2026-12-31T23:42:07.972Z level=INFO msg="classified record" record=prov-2026-ef1c214e mode=skip stale=0 rerender=0 stale_seeded=0 edited=0 unverifiable=0 foreign=0
+time=2026-12-31T23:42:08.268Z level=INFO msg="check complete; nothing written"

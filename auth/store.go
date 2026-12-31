@@ -155,7 +155,7 @@ type Store interface {
 }
 
 // /sedum:setType
-// sedum:setMethod {"v":2,"tier":"owned","record":"prov-2026-ef1c214e","gen":"sha256:0b1a771e73121250c9df3048cf896354b367f346693b389c16d73f3c09a57699","pkg":"sha256:8ea07fc52bbc260836983438ef08ad02746b86a1028c8b1a51b60eeb7b83cc2b","id":{"file":"auth/store.go","name":"Save","receiver":"FileStore"},"kwargs":"sha256:d784b189e0c12f0709704af3fbb42c5f8ebe568adaebc0c5ef43b0539544d850","body":"sha256:2b33bd842d5c2e587ddeebb2927a0c76162a2acb87e72b9fbeaf6b044dd84b8f"}
+// sedum:setMethod {"v":2,"tier":"owned","record":"prov-2026-ef1c214e","gen":"sha256:a226d88f90a586d219a112cc108dde75a7ee848f00ad572cd0a119d145ab964a","pkg":"sha256:8ea07fc52bbc260836983438ef08ad02746b86a1028c8b1a51b60eeb7b83cc2b","id":{"file":"auth/store.go","name":"Save","receiver":"FileStore"},"kwargs":"sha256:26ac6f5c4a7ffae897b6d931102bc4f18bc7be1b81ea03c01a501c344d368578","body":"sha256:ebb30c994cb37be78392819ad1140ac8a18269aab244d67949053aaf5ccaff1b"}
 func (s FileStore) Save(c *Credential) error {
 	dir := filepath.Dir(s.Path)
 	if err := os.MkdirAll(dir, 0700); err != nil {
@@ -181,7 +181,7 @@ func (s FileStore) Save(c *Credential) error {
 	if err := tmp.Close(); err != nil {
 		return err
 	}
-	return os.Rename(tmp.Name(), s.Path)
+	return renameFile(tmp.Name(), s.Path)
 }
 
 // /sedum:setMethod

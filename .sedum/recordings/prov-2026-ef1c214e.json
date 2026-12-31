@@ -10,7 +10,7 @@
   "records": [
     {
       "record_id": "prov-2026-ef1c214e",
-      "gen": "sha256:0b1a771e73121250c9df3048cf896354b367f346693b389c16d73f3c09a57699",
+      "gen": "sha256:a226d88f90a586d219a112cc108dde75a7ee848f00ad572cd0a119d145ab964a",
       "created_at": "2026-10-22",
       "files": [
         {
@@ -30,7 +30,7 @@
             {
               "action": "setMethod",
               "kwargs": {
-                "code": "func (s FileStore) Save(c *Credential) error {\n\tdir := filepath.Dir(s.Path)\n\tif err := os.MkdirAll(dir, 0700); err != nil {\n\t\treturn err\n\t}\n\tdata, err := json.Marshal(c)\n\tif err != nil {\n\t\treturn err\n\t}\n\ttmp, err := os.CreateTemp(dir, \".credentials-*\")\n\tif err != nil {\n\t\treturn err\n\t}\n\tdefer os.Remove(tmp.Name())\n\tif err := tmp.Chmod(0600); err != nil {\n\t\ttmp.Close()\n\t\treturn err\n\t}\n\tif _, err := tmp.Write(data); err != nil {\n\t\ttmp.Close()\n\t\treturn err\n\t}\n\tif err := tmp.Close(); err != nil {\n\t\treturn err\n\t}\n\treturn os.Rename(tmp.Name(), s.Path)\n}",
+                "code": "func (s FileStore) Save(c *Credential) error {\n\tdir := filepath.Dir(s.Path)\n\tif err := os.MkdirAll(dir, 0700); err != nil {\n\t\treturn err\n\t}\n\tdata, err := json.Marshal(c)\n\tif err != nil {\n\t\treturn err\n\t}\n\ttmp, err := os.CreateTemp(dir, \".credentials-*\")\n\tif err != nil {\n\t\treturn err\n\t}\n\tdefer os.Remove(tmp.Name())\n\tif err := tmp.Chmod(0600); err != nil {\n\t\ttmp.Close()\n\t\treturn err\n\t}\n\tif _, err := tmp.Write(data); err != nil {\n\t\ttmp.Close()\n\t\treturn err\n\t}\n\tif err := tmp.Close(); err != nil {\n\t\treturn err\n\t}\n\treturn renameFile(tmp.Name(), s.Path)\n}",
                 "file": "auth/store.go",
                 "name": "Save",
                 "receiver": "FileStore"
@@ -52,13 +52,13 @@
             "receiver": "FileStore"
           },
           "kwargs": {
-            "code": "func (s FileStore) Save(c *Credential) error {\n\tdir := filepath.Dir(s.Path)\n\tif err := os.MkdirAll(dir, 0700); err != nil {\n\t\treturn err\n\t}\n\tdata, err := json.Marshal(c)\n\tif err != nil {\n\t\treturn err\n\t}\n\ttmp, err := os.CreateTemp(dir, \".credentials-*\")\n\tif err != nil {\n\t\treturn err\n\t}\n\tdefer os.Remove(tmp.Name())\n\tif err := tmp.Chmod(0600); err != nil {\n\t\ttmp.Close()\n\t\treturn err\n\t}\n\tif _, err := tmp.Write(data); err != nil {\n\t\ttmp.Close()\n\t\treturn err\n\t}\n\tif err := tmp.Close(); err != nil {\n\t\treturn err\n\t}\n\treturn os.Rename(tmp.Name(), s.Path)\n}",
+            "code": "func (s FileStore) Save(c *Credential) error {\n\tdir := filepath.Dir(s.Path)\n\tif err := os.MkdirAll(dir, 0700); err != nil {\n\t\treturn err\n\t}\n\tdata, err := json.Marshal(c)\n\tif err != nil {\n\t\treturn err\n\t}\n\ttmp, err := os.CreateTemp(dir, \".credentials-*\")\n\tif err != nil {\n\t\treturn err\n\t}\n\tdefer os.Remove(tmp.Name())\n\tif err := tmp.Chmod(0600); err != nil {\n\t\ttmp.Close()\n\t\treturn err\n\t}\n\tif _, err := tmp.Write(data); err != nil {\n\t\ttmp.Close()\n\t\treturn err\n\t}\n\tif err := tmp.Close(); err != nil {\n\t\treturn err\n\t}\n\treturn renameFile(tmp.Name(), s.Path)\n}",
             "file": "auth/store.go",
             "name": "Save",
             "receiver": "FileStore"
           },
-          "kwargs_hash": "sha256:d784b189e0c12f0709704af3fbb42c5f8ebe568adaebc0c5ef43b0539544d850",
-          "body": "sha256:2b33bd842d5c2e587ddeebb2927a0c76162a2acb87e72b9fbeaf6b044dd84b8f"
+          "kwargs_hash": "sha256:26ac6f5c4a7ffae897b6d931102bc4f18bc7be1b81ea03c01a501c344d368578",
+          "body": "sha256:ebb30c994cb37be78392819ad1140ac8a18269aab244d67949053aaf5ccaff1b"
         }
       ]
     }
