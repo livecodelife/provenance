@@ -1,0 +1,41 @@
+id: prov-2026-83941993
+version: 2
+content_hash: sha256:9c3e5f4c9f4a50a5d24e742a7039d05eb7159a23530e8abce47c748b7781b640
+parent_hash: sha256:3fae2af34bd4b76b6bc82af3bf3a8c6a364fc96166a4cc116e52c3abbb7c08fa
+reason: TestFileStoreModesAndRefusal is skipped on Windows, where Go reports synthesized 0666 and 0777 modes for the credential file and its directory; TestFileStoreLoadModeRuleByOS in perm_test.go covers the Windows mode rule.
+author: calebcowen@gmail.com
+created_at: "2026-12-31T22:38:50Z"
+spec_hashes:
+  - sha256:07ff5f22c32d236af5e90f25734cfc5d4056c625c0506146b7d9a514d5ac2108
+content:
+  id: prov-2026-83941993
+  title: auth.KeyringStore.Save
+  type: imprint
+  created_at: "2026-10-22"
+  author: calebcowen@gmail.com
+  intent: Save stores the credential in the keychain, or in the Fallback store when the keychain fails.
+  constraints:
+    - Save is an exported method with a value receiver of type KeyringStore, taking c, a pointer to Credential, and returning an error.
+    - It encodes c as JSON with json.Marshal, which takes a value and returns a byte slice and an error.
+    - If json.Marshal fails, Save returns that error unchanged.
+    - If json.Marshal fails, Save touches neither the keychain nor the Fallback store.
+    - It calls the Keyring field Set method with the keyringService constant as service, the keyringUser constant as user and the encoded JSON converted to a string as value.
+    - Keyring.Set takes service, user and value, all strings, and returns an error.
+    - If Set returns an error, it returns the result of the Fallback field Save method called with c.
+    - Store.Save, called on the Fallback field, takes c, a pointer to Credential, and returns an error.
+    - If Set succeeds, it returns the result of the Fallback field Delete method, so no file copy of the credential remains.
+    - Store.Delete, called on the Fallback field, takes no arguments and returns an error.
+    - keyringService and keyringUser are untyped string constants defined elsewhere in package auth.
+    - Credential is defined elsewhere in package auth.
+    - json.Marshal comes from package encoding/json.
+    - This unit does not change the file's imports.
+  affected_scope:
+    - auth/store.go
+  forbidden_scope:
+    - auth/client.go
+    - auth/lock.go
+    - auth/session.go
+  implements: prov-2026-ee401a6a
+  implements_version: 9
+  associated_specs:
+    - path: auth/store_test.go
