@@ -2,8 +2,9 @@ id: prov-2026-d71d0066
 title: provenance install-skills and install-plugin
 type: imprint
 status: implemented
-version: 5
-reason: The plugin also ships a /discover slash command (commands/discover.md) that drafts records for an existing codebase one folder at a time using the two record agents, is installed like the other plugin files, names only real provenance commands, and is mentioned in the skill
+version: 8
+reason: 'installBase also refuses a --path that is rooted or has a volume name, and checks the rest with filepath.IsLocal: on Windows filepath.IsAbs reports false for \etc and C:foo, so install-skills --path /etc wrote <repo>\etc.'
+reason_kind: fix
 created_at: "2026-10-16"
 author: calebcowen@gmail.com
 intent: |-
@@ -30,7 +31,7 @@ intent: |-
     - path (string): "Target plugins directory relative to the repository root (default: .claude/plugins)"
     - force (bool): "Overwrite existing files that differ"
 
-  Logic, cmd/provenance/install_run.go (go package, package main). Each command prints a plan (every file it would write and its state: create, unchanged, overwrite or CONFLICT) BEFORE writing anything; an existing different file is a CONFLICT and nothing at all is written unless --force is given; an absolute --path or one escaping the repository root is refused; hook scripts (.sh) are written 0755. runInstallSkills and runInstallPlugin have the signature run<Command>(out io.Writer, cmd *cobra.Command, args []string) error.
+  Logic, cmd/provenance/install_run.go (go package, package main). Each command prints a plan (every file it would write and its state: create, unchanged, overwrite or CONFLICT) BEFORE writing anything; an existing different file is a CONFLICT and nothing at all is written unless --force is given; a --path that is absolute, rooted (starts with a separator) or has a volume name (on Windows \etc and C:foo, which filepath.IsAbs does not report), or that filepath.IsLocal rejects (one escaping the repository root, or a reserved Windows device name), is refused; hook scripts (.sh) are written 0755. runInstallSkills and runInstallPlugin have the signature run<Command>(out io.Writer, cmd *cobra.Command, args []string) error.
 
   Imports, each its own addImport, exactly these: errors, fmt, io, io/fs, os, path/filepath, sort, strings, github.com/spf13/cobra, github.com/livecodelife/provenance/assets.
 
@@ -49,14 +50,13 @@ intent: |-
         	if base == "" {
         		base = def
         	}
-        	if filepath.IsAbs(base) {
+        	if filepath.IsAbs(base) || filepath.VolumeName(base) != "" || strings.HasPrefix(base, "/") || strings.HasPrefix(base, string(filepath.Separator)) {
         		return "", fmt.Errorf("--path %q must be relative to the repository root", base)
         	}
-        	clean := filepath.Clean(base)
-        	if clean == ".." || strings.HasPrefix(clean, ".."+string(filepath.Separator)) {
+        	if !filepath.IsLocal(base) {
         		return "", fmt.Errorf("--path %q must stay inside the repository", base)
         	}
-        	return clean, nil
+        	return filepath.Clean(base), nil
         }
     - setFunction name installPlan, code exactly:
         func installPlan(r *repo, root, base string) ([]installItem, error) {
@@ -238,7 +238,7 @@ forbidden_scope: []
 implements: prov-2026-42c95515
 implements_version: 2
 related: []
-sealed_at_sha: 11996097b994d0bb73507bbe5bf0021320fb3e0e
+sealed_at_sha: cd53b6b2f2fdc474c040c4b72cc3dcb3465e7d3c
 associated_specs:
   - path: cmd/provenance/install_test.go
     run_command: go test ./cmd/provenance/ -run 'Install|Assets|PluginHooks' -count=1

@@ -1,0 +1,37 @@
+id: prov-2026-a37205a1
+version: 3
+content_hash: sha256:20b1428d56a15596f0f1c2d3fdca9272a893a6d57bb527dc8766b5099073d7f3
+parent_hash: sha256:ea0d61ad0f45ed8b81f496514db36c69bf3cc343f2a1fb2420855c5c6c50eda4
+reason: The CLI tests' TestMain also sets TEMP and TMP to the temp root and USERPROFILE to the test home, which Windows reads for the temp dir and the home dir, and writes core.hooksPath in the test .gitconfig with forward slashes, since git reads a backslash in a config value as an escape.
+author: calebcowen@gmail.com
+created_at: "2026-12-31T22:03:27Z"
+spec_hashes:
+  - sha256:7e62200409b9386993325aeecfefc0d7dcd25bac1c1a207b1f1d93325c7dff42
+content:
+  id: prov-2026-a37205a1
+  title: 'repo.git: drop GIT_* unless it points at the repo being acted on'
+  type: imprint
+  created_at: "2026-10-15"
+  author: calebcowen@gmail.com
+  intent: |
+    repo.git() and repo.commit() in cmd/provenance/common_run.go run git with
+    an environment from repo.gitEnv(). A hook exports GIT_DIR, GIT_INDEX_FILE
+    and friends for the repository being committed. gitEnv keeps them only
+    when that repository (GIT_DIR, or the one holding the working directory
+    when GIT_DIR is unset) is r.Root's own git dir, resolved with GIT_* removed.
+    Otherwise it drops every GIT_* variable. check --staged under the
+    pre-commit hook still reads the index being committed (git commit -a and
+    git commit <paths> use a temporary one), and a command acting on another
+    repository never touches the hooked one (the 2026-10-15 incident).
+  constraints:
+    - 'TestGitEnvFromHook: with GIT_DIR/GIT_INDEX_FILE aimed at a decoy repo, a commit on another repo lands there and the decoy HEAD does not move; acting on the hooked repo itself keeps GIT_INDEX_FILE.'
+  affected_scope:
+    - cmd/provenance/common_run.go
+    - cmd/provenance/common_test.go
+  implements: prov-2026-60e72d0e
+  implements_version: 1
+  associated_specs:
+    - path: cmd/provenance/common_test.go
+  tags:
+    - cli
+    - safety

@@ -141,7 +141,9 @@ func (l *linter) fileNames() []string {
 					rel = r
 				}
 			}
-			l.walked.files = append(l.walked.files, rel)
+			// Scope patterns are "/"-separated repository paths; on Windows
+			// the walk yields "\", which would match no pattern.
+			l.walked.files = append(l.walked.files, filepath.ToSlash(rel))
 			return nil
 		})
 	})

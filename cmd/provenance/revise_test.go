@@ -3,6 +3,7 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -19,12 +20,26 @@ func openedRepo(t *testing.T, id string) (root, cfg string) {
 }
 
 // editorScript sets $EDITOR to a script that runs sed with expr on the file.
+// The file name keeps only characters every platform allows (Windows refuses
+// ^, $, :, * and others). Windows cannot start a .sh file itself, so there
+// $EDITOR is a .cmd file that runs the script with sh.
 func editorScript(t *testing.T, dir, expr string) {
 	t.Helper()
-	p := filepath.Join(dir, "editor-"+strings.NewReplacer("/", "_", " ", "_").Replace(expr)+".sh")
+	name := "editor-" + strings.Map(func(r rune) rune {
+		if r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '-' || r == '.' {
+			return r
+		}
+		return '_'
+	}, expr)
+	p := filepath.Join(dir, name+".sh")
 	writeFile(t, p, "#!/bin/sh\nsed -i.bak '"+expr+"' \"$1\" && rm -f \"$1.bak\"\n")
 	if err := os.Chmod(p, 0o755); err != nil {
 		t.Fatal(err)
+	}
+	if runtime.GOOS == "windows" {
+		cmd := filepath.Join(dir, name+".cmd")
+		writeFile(t, cmd, "@sh \"%~dp0"+name+".sh\" %*\r\n")
+		p = cmd
 	}
 	t.Setenv("EDITOR", p)
 }

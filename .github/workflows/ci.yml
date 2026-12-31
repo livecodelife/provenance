@@ -47,3 +47,53 @@ jobs:
           sedum check --range "$base..HEAD"
 
       - run: provenance lint
+
+  windows:
+    # Windows builds are released (see .goreleaser.yml). Building, vetting and
+    # the Windows-specific packages must pass. The rest of the suite was
+    # written on Linux and macOS (POSIX file modes, sh on PATH), so it runs
+    # without blocking until it is known to pass on Windows.
+    name: Windows build and tests
+    runs-on: windows-latest
+    steps:
+      # The tests compare paths under the temp folder after resolving them, and
+      # the default %TEMP% uses the 8.3 short name (C:\Users\RUNNER~1), which
+      # resolves to the long one. The runner's own temp folder has no short
+      # name. (The runner context is only available in steps, so set it here.)
+      - shell: pwsh
+        run: |
+          "TEMP=$env:RUNNER_TEMP" >> $env:GITHUB_ENV
+          "TMP=$env:RUNNER_TEMP" >> $env:GITHUB_ENV
+
+      # Git for Windows rejects every path in the commit that Windows can't
+      # use, even paths the sparse checkout leaves out. Turn that check off
+      # for this job only; the sparse checkout keeps generators/ off disk.
+      - run: git config --system core.protectNTFS false
+
+      # generators/ holds sedum templates whose file names contain "*", which
+      # Windows can't create, so a full checkout fails. generators/ is its own
+      # Go module and nothing in the root module reads it, so leave it out here.
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/generators/
+          sparse-checkout-cone-mode: false
+
+      # The tests run git with GIT_CONFIG_NOSYSTEM=1, which hides the system
+      # setting above, and go build's VCS stamping runs git status here. Set
+      # the same check off in this repository's own config too.
+      - run: git config --local core.protectNTFS false
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - run: go build ./...
+      - run: go vet ./...
+      - run: go test ./shellenv/... ./lint/...
+
+      - name: Full test suite (not yet required on Windows)
+        continue-on-error: true
+        run: go test ./...

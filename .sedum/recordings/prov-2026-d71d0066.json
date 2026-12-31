@@ -15,7 +15,7 @@
   "records": [
     {
       "record_id": "prov-2026-d71d0066",
-      "gen": "sha256:cae7a2d3a080d43f1ba12537ce93365db84c39195d99ec904268e9c15daab6a9",
+      "gen": "sha256:fc697758d8f03da0af725d0bf09c6e8486ef04b8019a3bfc70fbe6d3d7bdbfe1",
       "created_at": "2026-10-16",
       "files": [
         {
@@ -191,7 +191,7 @@
             {
               "action": "setFunction",
               "kwargs": {
-                "code": "func installBase(flag, def string) (string, error) {\n\tbase := flag\n\tif base == \"\" {\n\t\tbase = def\n\t}\n\tif filepath.IsAbs(base) {\n\t\treturn \"\", fmt.Errorf(\"--path %q must be relative to the repository root\", base)\n\t}\n\tclean := filepath.Clean(base)\n\tif clean == \"..\" || strings.HasPrefix(clean, \"..\"+string(filepath.Separator)) {\n\t\treturn \"\", fmt.Errorf(\"--path %q must stay inside the repository\", base)\n\t}\n\treturn clean, nil\n}",
+                "code": "func installBase(flag, def string) (string, error) {\n\tbase := flag\n\tif base == \"\" {\n\t\tbase = def\n\t}\n\tif filepath.IsAbs(base) || filepath.VolumeName(base) != \"\" || strings.HasPrefix(base, \"/\") || strings.HasPrefix(base, string(filepath.Separator)) {\n\t\treturn \"\", fmt.Errorf(\"--path %q must be relative to the repository root\", base)\n\t}\n\tif !filepath.IsLocal(base) {\n\t\treturn \"\", fmt.Errorf(\"--path %q must stay inside the repository\", base)\n\t}\n\treturn filepath.Clean(base), nil\n}",
                 "file": "cmd/provenance/install_run.go",
                 "name": "installBase"
               }
@@ -572,12 +572,12 @@
             "name": "installBase"
           },
           "kwargs": {
-            "code": "func installBase(flag, def string) (string, error) {\n\tbase := flag\n\tif base == \"\" {\n\t\tbase = def\n\t}\n\tif filepath.IsAbs(base) {\n\t\treturn \"\", fmt.Errorf(\"--path %q must be relative to the repository root\", base)\n\t}\n\tclean := filepath.Clean(base)\n\tif clean == \"..\" || strings.HasPrefix(clean, \"..\"+string(filepath.Separator)) {\n\t\treturn \"\", fmt.Errorf(\"--path %q must stay inside the repository\", base)\n\t}\n\treturn clean, nil\n}",
+            "code": "func installBase(flag, def string) (string, error) {\n\tbase := flag\n\tif base == \"\" {\n\t\tbase = def\n\t}\n\tif filepath.IsAbs(base) || filepath.VolumeName(base) != \"\" || strings.HasPrefix(base, \"/\") || strings.HasPrefix(base, string(filepath.Separator)) {\n\t\treturn \"\", fmt.Errorf(\"--path %q must be relative to the repository root\", base)\n\t}\n\tif !filepath.IsLocal(base) {\n\t\treturn \"\", fmt.Errorf(\"--path %q must stay inside the repository\", base)\n\t}\n\treturn filepath.Clean(base), nil\n}",
             "file": "cmd/provenance/install_run.go",
             "name": "installBase"
           },
-          "kwargs_hash": "sha256:6b86abcadeec3c8df126e88fc7e4dd74db061b4be46801505e9098c142030b2f",
-          "body": "sha256:b2b8fbbbbe844ac94d83bd3385d1b7e39d4eb89217a5428220ebfdc118fc3b3e"
+          "kwargs_hash": "sha256:fa480b0a09568ac7017613e0d535e2cafccae61c658ca841936d87309f429025",
+          "body": "sha256:995ae081ae406acbe9ec4861f43116d136b3df5774910438443792f35ccf15e1"
         },
         {
           "path": "cmd/provenance/install_run.go",

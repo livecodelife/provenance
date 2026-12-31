@@ -15,7 +15,7 @@ curl -fsSL https://raw.githubusercontent.com/livecodelife/provenance/main/instal
 ```
 
 The script downloads the prebuilt binary of the latest release for your
-platform (Linux or macOS, amd64 or arm64), checks it against the release's
+platform (Linux, macOS or Windows under Git Bash, amd64 or arm64), checks it against the release's
 `checksums.txt`, and installs it into `$HOME/.local/bin` with no sudo and no
 writes anywhere else. `PROVENANCE_BIN_DIR=<dir>` installs somewhere else and
 `PROVENANCE_VERSION=<x.y.z>` installs that release. `PROVENANCE_REF=<commit,
@@ -32,6 +32,32 @@ build id (the commit and the build date; `--json` prints version, commit and dat
 as one JSON object). The faster per-record commands and the scoped
 `check --staged` need this release or later. [docs/MIGRATING.md](docs/MIGRATING.md) explains what v2
 changes before you migrate.
+
+### Windows
+
+```powershell
+irm https://raw.githubusercontent.com/livecodelife/provenance/main/install.ps1 | iex
+```
+
+`install.ps1` is the PowerShell counterpart of `install.sh`, with the same
+`PROVENANCE_VERSION`, `PROVENANCE_BIN_DIR`, `PROVENANCE_REF` and
+`PROVENANCE_RELEASES_URL` variables. It downloads
+`provenance_<version>_windows_<amd64|arm64>.zip`, checks it against
+`checksums.txt`, and puts `provenance.exe` in
+`%LOCALAPPDATA%\Programs\provenance\bin`. It never edits `PATH`; it prints the
+command that adds the directory. From Git Bash, `install.sh` installs the same zip
+into `$HOME/.local/bin`.
+
+provenance needs [Git for Windows](https://git-scm.com/download/win). Spec
+commands (`run_command`), `pre_push_command` and `provenance sync` run through
+`sh -c`, and a spec's command is POSIX shell. When `sh` is not on `PATH`,
+provenance finds Git for Windows' `usr\bin` (from `git --exec-path`, the `git` on
+`PATH`, or `%ProgramFiles%\Git`) and puts it first on its own `PATH`, as Git does
+when it runs hooks, so a command behaves the same in a hook and at the prompt.
+There is no `cmd.exe` fallback: running POSIX shell through `cmd /c` would change
+what a spec means instead of failing. The git hooks are POSIX `sh` scripts, which
+Git for Windows runs with its own `sh`. The Claude Code plugin's hooks run in Git
+Bash and need `jq` on its `PATH`.
 By default the commands that talk to Provisio use the live service. To point
 them somewhere else, set `PROVISIO_AUTH_URL` (the sign-in service, for example
 `https://auth.provisio.dev`) and `PROVISIO_API_URL` (the record service, which

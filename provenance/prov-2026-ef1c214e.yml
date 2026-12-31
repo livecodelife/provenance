@@ -2,8 +2,9 @@ id: prov-2026-ef1c214e
 title: auth.FileStore.Save
 type: imprint
 status: implemented
-version: 1
-reason: ""
+version: 2
+reason: Save renames the temporary file onto the credential file with renameFile (prov-2026-210b01a4), which retries on Windows while another process holds the file, so concurrent token refreshes no longer fail with Access is denied.
+reason_kind: fix
 created_at: "2026-10-22"
 author: calebcowen@gmail.com
 intent: Save writes the credential to the file atomically, leaving a private file and no temporary file behind.
@@ -25,14 +26,14 @@ constraints:
   - If the write fails, Save returns its error unchanged.
   - 'Step 7: close the temporary file.'
   - If the close fails, Save returns its error unchanged.
-  - 'Step 8: rename the temporary file to the receiver Path with os.Rename and return the result of the rename.'
+  - 'Step 8: rename the temporary file to the receiver Path with renameFile and return the result of the rename.'
   - After a successful Save the directory holds only the credential file, with mode 0600, and the directory has mode 0700 when Save created it.
   - Credential is defined elsewhere in package auth.
   - filepath.Dir comes from package path/filepath.
   - os.MkdirAll comes from package os.
   - os.CreateTemp comes from package os.
   - os.Remove comes from package os.
-  - os.Rename comes from package os.
+  - renameFile takes the source and target paths and returns an error; it is defined elsewhere in package auth, in hand-written files, by record prov-2026-210b01a4 (os.Rename outside Windows, retried on Windows while another process holds the file).
   - json.Marshal comes from package encoding/json.
   - This unit does not change the file's imports.
 affected_scope:
@@ -44,7 +45,7 @@ forbidden_scope:
 implements: prov-2026-ee401a6a
 implements_version: 9
 related: []
-sealed_at_sha: 18881400386c81a7ff4986df2ac910190c652736
+sealed_at_sha: b5bc65705eeca1f13bc55fc90834c660073ed7b7
 associated_specs:
   - path: auth/store_test.go
     run_command: go test ./auth/ -run 'FileStore|KeyringStore' -count=1

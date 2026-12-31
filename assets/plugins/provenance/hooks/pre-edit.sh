@@ -13,9 +13,10 @@ command -v jq >/dev/null 2>&1 || exit 0
 PROV="${PROVENANCE:-provenance}"
 command -v "$PROV" >/dev/null 2>&1 || exit 0
 
-file=$(printf '%s' "$input" | jq -r '.tool_input.file_path // empty')
+# On Windows the paths arrive as C:\...; compare and strip them "/"-separated.
+file=$(printf '%s' "$input" | jq -r '.tool_input.file_path // empty' | tr '\\' '/')
 [ -n "$file" ] || exit 0
-cwd=$(printf '%s' "$input" | jq -r '.cwd // empty')
+cwd=$(printf '%s' "$input" | jq -r '.cwd // empty' | tr '\\' '/')
 [ -n "$cwd" ] && cd "$cwd" 2>/dev/null
 [ -f ".provenance.yml" ] || [ -f ".linespec.yml" ] || exit 0
 
@@ -24,7 +25,7 @@ cwd=$(printf '%s' "$input" | jq -r '.cwd // empty')
 session=$(printf '%s' "$input" | jq -r '.session_id // "nosession"')
 data_dir="${CLAUDE_PLUGIN_DATA:-${TMPDIR:-/tmp}}/provenance-plugin/${session}"
 mkdir -p "$data_dir" 2>/dev/null || exit 0
-marker="${data_dir}/$(printf '%s' "$file" | tr '/' '_')"
+marker="${data_dir}/$(printf '%s' "$file" | tr '/:' '__')"
 [ -e "$marker" ] && exit 0
 : > "$marker" 2>/dev/null || true
 

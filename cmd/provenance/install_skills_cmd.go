@@ -14,14 +14,14 @@ func newInstallSkillsCmd() *cobra.Command {
 		return runInstallSkills(cmd.OutOrStdout(), cmd, args)
 	}
 	// /sedum:setRun
-	// sedum:setArgs:none {"v":2,"tier":"owned","record":"prov-2026-d71d0066","gen":"sha256:cae7a2d3a080d43f1ba12537ce93365db84c39195d99ec904268e9c15daab6a9","pkg":"sha256:ca644378490be5811d57a9072cb3caf3c807f5d2c6deee0170e1bc58e0c2d3f9","id":{"bin":"provenance","command":"install-skills"},"kwargs":"sha256:189f47cf45dd3d9155feb9c05e6bb974aca6c7016801a01cf3f2018f346e141f","body":"sha256:778b1e3eb6004fe613ecb8793efaf401a29f1afdc382707cea55c05601aefd79"}
+	// sedum:setArgs:none {"v":2,"tier":"owned","record":"prov-2026-d71d0066","gen":"sha256:fc697758d8f03da0af725d0bf09c6e8486ef04b8019a3bfc70fbe6d3d7bdbfe1","pkg":"sha256:ca644378490be5811d57a9072cb3caf3c807f5d2c6deee0170e1bc58e0c2d3f9","id":{"bin":"provenance","command":"install-skills"},"kwargs":"sha256:189f47cf45dd3d9155feb9c05e6bb974aca6c7016801a01cf3f2018f346e141f","body":"sha256:778b1e3eb6004fe613ecb8793efaf401a29f1afdc382707cea55c05601aefd79"}
 	cmd.Args = cobra.NoArgs
 	// /sedum:setArgs:none
 	// sedum:anchor:flags
-	// sedum:addFlag:string {"v":2,"tier":"owned","record":"prov-2026-d71d0066","gen":"sha256:cae7a2d3a080d43f1ba12537ce93365db84c39195d99ec904268e9c15daab6a9","pkg":"sha256:d873fc5f71035cf617eb56ca6ca05ce36f39842f4f774d2fb6b6816cf95ccc9b","id":{"bin":"provenance","command":"install-skills","flag":"path"},"kwargs":"sha256:037358be6c5f670fa31f0fcba549203ae9b7d9f4c819ed22487fb1df168fa919","body":"sha256:6d3075776bdbef5e756d7f07741094adc66af56a8eb0e82cf208ee39cbc2862f"}
+	// sedum:addFlag:string {"v":2,"tier":"owned","record":"prov-2026-d71d0066","gen":"sha256:fc697758d8f03da0af725d0bf09c6e8486ef04b8019a3bfc70fbe6d3d7bdbfe1","pkg":"sha256:d873fc5f71035cf617eb56ca6ca05ce36f39842f4f774d2fb6b6816cf95ccc9b","id":{"bin":"provenance","command":"install-skills","flag":"path"},"kwargs":"sha256:037358be6c5f670fa31f0fcba549203ae9b7d9f4c819ed22487fb1df168fa919","body":"sha256:6d3075776bdbef5e756d7f07741094adc66af56a8eb0e82cf208ee39cbc2862f"}
 	cmd.Flags().String("path", "", "Target directory relative to the repository root (default: .claude/skills)")
 	// /sedum:addFlag:string
-	// sedum:addFlag:bool {"v":2,"tier":"owned","record":"prov-2026-d71d0066","gen":"sha256:cae7a2d3a080d43f1ba12537ce93365db84c39195d99ec904268e9c15daab6a9","pkg":"sha256:d873fc5f71035cf617eb56ca6ca05ce36f39842f4f774d2fb6b6816cf95ccc9b","id":{"bin":"provenance","command":"install-skills","flag":"force"},"kwargs":"sha256:be58ca897d636cc5e4eb18a689e7a401c33a4247b4d50354cc9b236d20f04a21","body":"sha256:d9034ed699def2ce79a49ab206ac85c2439e521ec8468e054a5d469c9b8f05e1"}
+	// sedum:addFlag:bool {"v":2,"tier":"owned","record":"prov-2026-d71d0066","gen":"sha256:fc697758d8f03da0af725d0bf09c6e8486ef04b8019a3bfc70fbe6d3d7bdbfe1","pkg":"sha256:d873fc5f71035cf617eb56ca6ca05ce36f39842f4f774d2fb6b6816cf95ccc9b","id":{"bin":"provenance","command":"install-skills","flag":"force"},"kwargs":"sha256:be58ca897d636cc5e4eb18a689e7a401c33a4247b4d50354cc9b236d20f04a21","body":"sha256:d9034ed699def2ce79a49ab206ac85c2439e521ec8468e054a5d469c9b8f05e1"}
 	cmd.Flags().Bool("force", false, "Overwrite existing files that differ")
 	// /sedum:addFlag:bool
 	// sedum:anchor:subcommands

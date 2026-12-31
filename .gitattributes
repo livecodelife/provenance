@@ -1,3 +1,6 @@
+# Check out text files with LF everywhere. Git for Windows converts to CRLF by
+# default, which breaks the embedded plugin files, the samples and install.ps1.
+* text=auto eol=lf
 provenance/.versions/** linguist-generated=true -diff
 provenance/.evidence/** linguist-generated=true -diff
 .provenance/versions.jsonl linguist-generated=true -diff

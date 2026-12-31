@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -40,7 +41,12 @@ func TestInstallSkills(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(root, "tools", "skills", "provenance", "SKILL.md")); err != nil {
 		t.Fatalf("--path: %v", err)
 	}
-	for _, bad := range []string{"../outside", "/etc"} {
+	bad := []string{"../outside", "/etc"}
+	if runtime.GOOS == "windows" {
+		// Rooted and drive-relative: filepath.IsAbs reports false for both.
+		bad = append(bad, `\etc`, "C:foo")
+	}
+	for _, bad := range bad {
 		if _, err := run(t, "-c", cfg, "install-skills", "--path", bad); err == nil {
 			t.Errorf("--path %s must be refused", bad)
 		}
@@ -57,7 +63,8 @@ func TestInstallPlugin(t *testing.T) {
 	}
 	hook := filepath.Join(root, ".claude", "plugins", "provenance", "hooks", "session-start.sh")
 	info, err := os.Stat(hook)
-	if err != nil || info.Mode().Perm()&0o111 == 0 {
+	// Windows has no executable bit (Go reports 0666); the hook runs through bash there.
+	if err != nil || (runtime.GOOS != "windows" && info.Mode().Perm()&0o111 == 0) {
 		t.Fatalf("hook not installed executable: %v", err)
 	}
 	writeFile(t, hook, "#!/bin/sh\necho mine\n")
@@ -100,10 +107,15 @@ func TestPluginHooksSanitize(t *testing.T) {
 		t.Fatal(err)
 	}
 	hook := filepath.Join(root, ".claude", "plugins", "provenance", "hooks", "session-start.sh")
-	c := exec.Command(hook)
+	// Run it with bash, its interpreter, as Claude Code does: Windows cannot
+	// start a .sh file itself.
+	c := exec.Command("bash", hook)
 	c.Dir = root
 	c.Env = append(os.Environ(), "PROVENANCE="+fake)
-	c.Stdin = strings.NewReader(`{"cwd":"` + root + `"}`)
+	// Encode the input as Claude Code does: a Windows root holds backslashes,
+	// which must be escaped in JSON.
+	input, _ := json.Marshal(map[string]string{"cwd": root})
+	c.Stdin = strings.NewReader(string(input))
 	out, err := c.Output()
 	if err != nil {
 		t.Fatal(err)

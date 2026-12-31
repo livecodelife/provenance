@@ -64,6 +64,8 @@ install_release() {
     case $(uname -s) in
     Linux) os=linux ;;
     Darwin) os=darwin ;;
+    # Git Bash, MSYS2 and Cygwin on Windows install the Windows zip.
+    MINGW* | MSYS* | CYGWIN*) os=windows ;;
     *) echo "No prebuilt provenance for $(uname -s)." >&2; return 1 ;;
     esac
     case $(uname -m) in
@@ -81,7 +83,13 @@ install_release() {
         *) echo "No release of provenance has been published yet." >&2; return 1 ;;
         esac
     fi
-    name=provenance_${version}_${os}_${arch}.tar.gz
+    exe=provenance
+    ext=tar.gz
+    if [ "$os" = windows ]; then
+        exe=provenance.exe
+        ext=zip
+    fi
+    name=provenance_${version}_${os}_${arch}.${ext}
     base=$RELEASES/download/v$version
 
     work=$(mktemp -d)
@@ -93,13 +101,23 @@ install_release() {
     [ -n "$want" ] || fail "checksums.txt has no entry for $name."
     got=$(sha256_of "$work/$name") || fail "sha256sum or shasum is required to verify the download."
     [ "$want" = "$got" ] || fail "checksum mismatch for $name (expected $want, got $got); nothing was installed."
-    tar -xzf "$work/$name" -C "$work" provenance || fail "could not unpack $name."
+    if [ "$ext" = zip ]; then
+        if command -v unzip >/dev/null 2>&1; then
+            unzip -q -o "$work/$name" "$exe" -d "$work" || fail "could not unpack $name."
+        elif command -v powershell.exe >/dev/null 2>&1; then
+            powershell.exe -NoProfile -Command "Expand-Archive -Force -LiteralPath '$(cygpath -w "$work/$name")' -DestinationPath '$(cygpath -w "$work")'" || fail "could not unpack $name."
+        else
+            fail "unzip or powershell.exe is required to unpack $name."
+        fi
+    else
+        tar -xzf "$work/$name" -C "$work" provenance || fail "could not unpack $name."
+    fi
 
     bindir=${PROVENANCE_BIN_DIR:-$HOME/.local/bin}
     mkdir -p "$bindir"
-    cp "$work/provenance" "$bindir/provenance.new"
-    chmod 755 "$bindir/provenance.new"
-    mv -f "$bindir/provenance.new" "$bindir/provenance"
+    cp "$work/$exe" "$bindir/$exe.new"
+    chmod 755 "$bindir/$exe.new"
+    mv -f "$bindir/$exe.new" "$bindir/$exe"
 }
 
 bindir=

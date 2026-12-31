@@ -10,7 +10,7 @@
   "records": [
     {
       "record_id": "prov-2026-3055e578",
-      "gen": "sha256:ac13be62e6d437ecbcf5c083c75b4fc254bf2a0b93097bb7f4893aa535c02e90",
+      "gen": "sha256:51aeba38396fc8930e97299cb181aecb921c6459cc9e94462ae7f4392f3d47ce",
       "created_at": "2026-10-22",
       "files": [
         {
@@ -44,7 +44,7 @@
             {
               "action": "setMethod",
               "kwargs": {
-                "code": "func (s FileStore) Load() (cred *Credential, src Source, err error) {\n\tinfo, err := os.Stat(s.Path)\n\tif err != nil {\n\t\tif errors.Is(err, os.ErrNotExist) {\n\t\t\treturn nil, src, ErrNoSession\n\t\t}\n\t\treturn nil, src, err\n\t}\n\tif perm := info.Mode().Perm(); perm\u00260o077 != 0 {\n\t\treturn nil, src, fmt.Errorf(\"%s is readable by other users (mode %04o); run: chmod 600 %s\", s.Path, perm, s.Path)\n\t}\n\tdata, err := os.ReadFile(s.Path)\n\tif err != nil {\n\t\treturn nil, src, err\n\t}\n\tvar c Credential\n\tif err := json.Unmarshal(data, \u0026c); err != nil {\n\t\treturn nil, src, fmt.Errorf(\"%s is not a valid credential file; run provenance login again\", s.Path)\n\t}\n\treturn \u0026c, SourceFile, nil\n}",
+                "code": "func (s FileStore) Load() (cred *Credential, src Source, err error) {\n\tinfo, err := os.Stat(s.Path)\n\tif err != nil {\n\t\tif errors.Is(err, os.ErrNotExist) {\n\t\t\treturn nil, src, ErrNoSession\n\t\t}\n\t\treturn nil, src, err\n\t}\n\tif perm := info.Mode().Perm(); permissionsTooOpen(perm) {\n\t\treturn nil, src, fmt.Errorf(\"%s is readable by other users (mode %04o); run: chmod 600 %s\", s.Path, perm, s.Path)\n\t}\n\tdata, err := readFile(s.Path)\n\tif err != nil {\n\t\treturn nil, src, err\n\t}\n\tvar c Credential\n\tif err := json.Unmarshal(data, \u0026c); err != nil {\n\t\treturn nil, src, fmt.Errorf(\"%s is not a valid credential file; run provenance login again\", s.Path)\n\t}\n\treturn \u0026c, SourceFile, nil\n}",
                 "file": "auth/store.go",
                 "name": "Load",
                 "receiver": "FileStore"
@@ -100,13 +100,13 @@
             "receiver": "FileStore"
           },
           "kwargs": {
-            "code": "func (s FileStore) Load() (cred *Credential, src Source, err error) {\n\tinfo, err := os.Stat(s.Path)\n\tif err != nil {\n\t\tif errors.Is(err, os.ErrNotExist) {\n\t\t\treturn nil, src, ErrNoSession\n\t\t}\n\t\treturn nil, src, err\n\t}\n\tif perm := info.Mode().Perm(); perm\u00260o077 != 0 {\n\t\treturn nil, src, fmt.Errorf(\"%s is readable by other users (mode %04o); run: chmod 600 %s\", s.Path, perm, s.Path)\n\t}\n\tdata, err := os.ReadFile(s.Path)\n\tif err != nil {\n\t\treturn nil, src, err\n\t}\n\tvar c Credential\n\tif err := json.Unmarshal(data, \u0026c); err != nil {\n\t\treturn nil, src, fmt.Errorf(\"%s is not a valid credential file; run provenance login again\", s.Path)\n\t}\n\treturn \u0026c, SourceFile, nil\n}",
+            "code": "func (s FileStore) Load() (cred *Credential, src Source, err error) {\n\tinfo, err := os.Stat(s.Path)\n\tif err != nil {\n\t\tif errors.Is(err, os.ErrNotExist) {\n\t\t\treturn nil, src, ErrNoSession\n\t\t}\n\t\treturn nil, src, err\n\t}\n\tif perm := info.Mode().Perm(); permissionsTooOpen(perm) {\n\t\treturn nil, src, fmt.Errorf(\"%s is readable by other users (mode %04o); run: chmod 600 %s\", s.Path, perm, s.Path)\n\t}\n\tdata, err := readFile(s.Path)\n\tif err != nil {\n\t\treturn nil, src, err\n\t}\n\tvar c Credential\n\tif err := json.Unmarshal(data, \u0026c); err != nil {\n\t\treturn nil, src, fmt.Errorf(\"%s is not a valid credential file; run provenance login again\", s.Path)\n\t}\n\treturn \u0026c, SourceFile, nil\n}",
             "file": "auth/store.go",
             "name": "Load",
             "receiver": "FileStore"
           },
-          "kwargs_hash": "sha256:e467312f8365465e66ab4e899abd64a072233441206c711b64fb69b45c712f71",
-          "body": "sha256:fe41a4f0c4bd74f4a0a74aca5388a29c8e66dc66ed8d888dfbb59c145db4b1da"
+          "kwargs_hash": "sha256:f560cf3eabef903bb24c6853022b5aa78298917cf717ec4923d143961632a3c0",
+          "body": "sha256:a4725f2f81fb320c710c98febe8668a488acf71bfe9933b6ba08b2b3025ecca8"
         }
       ]
     }

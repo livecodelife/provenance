@@ -2,8 +2,8 @@ id: prov-2026-d31f7ccf
 title: 'go: repo.gitEnv in cmd/provenance/common_run.go'
 type: imprint
 status: implemented
-version: 2
-reason: Add GIT_WORK_TREE only when the hook exports GIT_DIR without a work tree
+version: 3
+reason: The CLI tests' TestMain also sets TEMP and TMP to the temp root and USERPROFILE to the test home, which Windows reads for the temp dir and the home dir, and writes core.hooksPath in the test .gitconfig with forward slashes, since git reads a backslash in a config value as an escape.
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: 'The gitEnv method of repo returns the environment git subprocesses run with: a hook''s inherited GIT_ variables are kept only when the hooked repository is r.Root''s own repository, and then a missing GIT_WORK_TREE is supplied; otherwise they are dropped.'
@@ -58,7 +58,7 @@ forbidden_scope: []
 implements: prov-2026-70c7ab3b
 implements_version: 12
 related: []
-sealed_at_sha: 398f730689b29683edf137588a9d4fdcce5bd50b
+sealed_at_sha: 11a31f87a9aa7c6c3118c9c9b52313f798d71923
 associated_specs:
   - path: cmd/provenance/common_test.go
     run_command: go test ./cmd/provenance/ -run GitEnv -count=1

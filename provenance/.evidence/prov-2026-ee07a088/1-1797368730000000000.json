@@ -1,0 +1,16 @@
+{
+  "record_id": "prov-2026-ee07a088",
+  "version": 1,
+  "content_hash": "sha256:437f32253bc31694b9ca54317bab25ad9b03d68e2dac8e514492c06bb775d7cc",
+  "spec_hashes": [
+    "sha256:50ab9b68ddb06d8ea35190f54d246a4edeef0b7ccd14a4202d11d5b4785b8534",
+    "sha256:1041db05763914f83187fa0d4f4f33179f4d9812c671bb987dc7c9e3be177fc9",
+    "sha256:6014b6591bfd60d27af3b2938b6dfb6074b64db5153d4562b73a7d47ffdbec47",
+    "sha256:d8c17724aaa8018a77f01590cc5ef3ac5831d510900a1ee5a9f9d8140e96f003",
+    "sha256:7176ffad26274786a1a93baa746b246cd286e6f7a335deacb37f1bf4aa834e86"
+  ],
+  "code_hash": "",
+  "passed": true,
+  "at": "2026-12-15T21:05:30Z",
+  "runner": "provenance complete"
+}
