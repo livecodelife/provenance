@@ -1,0 +1,32 @@
+id: prov-2026-ba2fe91f
+version: 2
+content_hash: sha256:8cc15b40271122c438ff471daa5c4281da75a88139982f24120e78e9d5b0fdbc
+parent_hash: sha256:1e68d064e2fe44b7e45696f93247752ec28adc27efb1e8807e8cfcaa4fab80c9
+reason: TestFileStoreModesAndRefusal is skipped on Windows, where Go reports synthesized 0666 and 0777 modes for the credential file and its directory; TestFileStoreLoadModeRuleByOS in perm_test.go covers the Windows mode rule.
+author: calebcowen@gmail.com
+created_at: "2026-12-31T22:38:53Z"
+spec_hashes:
+  - sha256:07ff5f22c32d236af5e90f25734cfc5d4056c625c0506146b7d9a514d5ac2108
+content:
+  id: prov-2026-ba2fe91f
+  title: auth.keyringService
+  type: imprint
+  created_at: "2026-10-22"
+  author: calebcowen@gmail.com
+  intent: The keyringService group names the keychain entry under which the credential is stored.
+  constraints:
+    - The unit is one unexported constant group declaring two untyped string constants.
+    - keyringService has the value "provisio".
+    - keyringUser has the value "provenance-cli".
+    - The constants are declared in the order keyringService, keyringUser.
+    - This unit does not change the file's imports.
+  affected_scope:
+    - auth/store.go
+  forbidden_scope:
+    - auth/client.go
+    - auth/lock.go
+    - auth/session.go
+  implements: prov-2026-ee401a6a
+  implements_version: 9
+  associated_specs:
+    - path: auth/store_test.go
