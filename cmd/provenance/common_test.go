@@ -42,16 +42,21 @@ func TestMain(m *testing.M) {
 		panic(err)
 	}
 	gitconfig := filepath.Join(home, ".gitconfig")
-	body := "[user]\n\temail = test@example.com\n\tname = Test\n[core]\n\thooksPath = " + hooks + "\n[init]\n\tdefaultBranch = main\n"
+	// Forward slashes: git reads a backslash in a config value as an escape,
+	// so a Windows path written as is makes the config invalid.
+	body := "[user]\n\temail = test@example.com\n\tname = Test\n[core]\n\thooksPath = " + filepath.ToSlash(hooks) + "\n[init]\n\tdefaultBranch = main\n"
 	if err := os.WriteFile(gitconfig, []byte(body), 0o644); err != nil {
 		panic(err)
 	}
 	os.Setenv("HOME", home)
+	os.Setenv("USERPROFILE", home) // os.UserHomeDir on Windows
 	os.Setenv("XDG_CONFIG_HOME", home)
 	os.Setenv("GIT_CONFIG_GLOBAL", gitconfig)
 	os.Setenv("GIT_CONFIG_NOSYSTEM", "1")
 	os.Setenv("GIT_CEILING_DIRECTORIES", testTemp)
 	os.Setenv("TMPDIR", testTemp)
+	os.Setenv("TEMP", testTemp) // os.TempDir on Windows
+	os.Setenv("TMP", testTemp)
 	code := m.Run()
 	os.RemoveAll(testTemp)
 	os.Exit(code)
