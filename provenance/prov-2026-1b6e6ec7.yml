@@ -1,7 +1,7 @@
 id: prov-2026-1b6e6ec7
 title: readIndexFile
 type: imprint
-status: open
+status: implemented
 version: 4
 reason: TestIndexCacheReadOnlyCacheDirectoryDegradesSilently is skipped on Windows, where a directory's read-only mode does not stop files being created in it.
 created_at: "2026-12-01"
@@ -28,7 +28,7 @@ forbidden_scope: []
 implements: prov-2026-5f281eb1
 implements_version: 1
 related: []
-sealed_at_sha: ""
+sealed_at_sha: f9a6804665e7fb349d7f4006ab423c02907bd730
 associated_specs:
   - path: record/indexcache_test.go
     run_command: go test ./record -count=1 -race -run 'TestIndexCache|TestSharedIndexCache'
