@@ -2,8 +2,8 @@ id: prov-2026-c05ded3d
 title: 'auth.permissionsTooOpen: credential file permission rule per OS'
 type: imprint
 status: implemented
-version: 2
-reason: Keep auth/store_test.go unchanged (it is the spec of 26 sealed records, whose hashes an edit would move); the Windows and Unix Load behaviour is tested in auth/perm_test.go instead
+version: 3
+reason: TestFileStoreModesAndRefusal is skipped on Windows, where Go reports synthesized 0666 and 0777 modes for the credential file and its directory; TestFileStoreLoadModeRuleByOS in perm_test.go covers the Windows mode rule.
 created_at: "2026-12-26"
 author: calebcowen@gmail.com
 intent: permissionsTooOpen decides whether a stored credential file's permission bits let users other than its owner read it, per operating system, so that FileStore.Load refuses loose files on Unix and does not refuse every file on Windows.
@@ -14,7 +14,7 @@ constraints:
   - 'On Windows it always reports false: Go synthesizes the Unix bits there from the read-only attribute (0666 for every writable file), so they say nothing about who may read the file, which Windows decides by the ACL of the user''s own profile.'
   - TestPermissionsTooOpen in auth/perm_test.go checks those values on the platform it runs on.
   - TestFileStoreLoadModeRuleByOS in auth/perm_test.go saves a credential with FileStore.Save, sets the file's mode to 0644, and checks that FileStore.Load refuses it outside Windows and returns the saved credential with SourceFile on Windows.
-  - auth/store_test.go is not changed by this unit; it stays in affected_scope only so that the commit restoring it to its earlier content is covered.
+  - TestFileStoreModesAndRefusal in auth/store_test.go is skipped on Windows, where Go reports synthesized 0666 and 0777 modes for the credential file and its directory, so its 0600 and 0700 mode checks cannot hold; TestFileStoreLoadModeRuleByOS covers the Windows rule.
 affected_scope:
   - auth/perm_unix.go
   - auth/perm_windows.go
@@ -24,7 +24,7 @@ forbidden_scope: []
 implements: prov-2026-ee401a6a
 implements_version: 9
 related: []
-sealed_at_sha: 5a957de7bd9e10947fe95c748ae59ef2a04d69a4
+sealed_at_sha: f9a6804665e7fb349d7f4006ab423c02907bd730
 associated_specs:
   - path: auth/perm_test.go
     type: code

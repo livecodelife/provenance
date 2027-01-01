@@ -1,0 +1,30 @@
+id: prov-2026-1797a89e
+version: 3
+content_hash: sha256:cdd90205ef5f6693ddaf9a44218138e8bc8d02ea272f73050d1c6cf0304e7f2c
+parent_hash: sha256:3d4e61b24c6595559701f2c6b831b150bb96615b3c22d1594c763a8622a342c1
+reason: TestIndexCacheReadOnlyCacheDirectoryDegradesSilently is skipped on Windows, where a directory's read-only mode does not stop files being created in it.
+author: calebcowen@gmail.com
+created_at: "2026-12-31T22:39:20Z"
+spec_hashes:
+  - sha256:1b45724874fc1fa1dc8500f3af85f91151404dd411a4393ed9e7b1cb10fdf5c1
+content:
+  id: prov-2026-1797a89e
+  title: pathEntry type
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The pathEntry type is one file's path key and the content key it holds.
+  constraints:
+    - The declaration adds no imports
+    - pathEntry is an unexported struct type
+    - 'pathEntry has a field MTime of type int64: the file''s modification time in nanoseconds since the Unix epoch'
+    - 'pathEntry has a field Size of type int64: the file''s size in bytes'
+    - 'pathEntry has a field Key of type string: the content key of the value the file held'
+    - A content key is the letter r for a record or s for a snapshot, a colon, and the lowercase hexadecimal SHA-256 of the file's bytes
+    - pathEntry has no other fields
+  affected_scope:
+    - record/indexcache.go
+  implements: prov-2026-5f281eb1
+  implements_version: 1
+  associated_specs:
+    - path: record/indexcache_test.go

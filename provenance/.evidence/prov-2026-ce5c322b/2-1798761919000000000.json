@@ -1,0 +1,12 @@
+{
+  "record_id": "prov-2026-ce5c322b",
+  "version": 2,
+  "content_hash": "sha256:2391a8d54f171d295851bcc014d26a0cde340e3ca6a3394496d2b7bd057c048b",
+  "spec_hashes": [
+    "sha256:07ff5f22c32d236af5e90f25734cfc5d4056c625c0506146b7d9a514d5ac2108"
+  ],
+  "code_hash": "",
+  "passed": true,
+  "at": "2027-01-01T00:05:19Z",
+  "runner": "provenance complete"
+}

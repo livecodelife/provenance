@@ -1,0 +1,30 @@
+id: prov-2026-6525541a
+version: 3
+content_hash: sha256:a570af42d66c00ed538449477d84794664192534b7d7f3b81ef6e7d0042a0ccf
+parent_hash: sha256:4560d6ac62c527813b49f8eae865937b298b77f8f68b9181c1e52519f8e248f8
+reason: TestIndexCacheReadOnlyCacheDirectoryDegradesSilently is skipped on Windows, where a directory's read-only mode does not stop files being created in it.
+author: calebcowen@gmail.com
+created_at: "2026-12-31T22:39:24Z"
+spec_hashes:
+  - sha256:1b45724874fc1fa1dc8500f3af85f91151404dd411a4393ed9e7b1cb10fdf5c1
+content:
+  id: prov-2026-6525541a
+  title: indexFile type
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The indexFile type is the stored form of a parse cache.
+  constraints:
+    - The declaration adds no imports
+    - indexFile is an unexported struct type
+    - 'indexFile has a field Format of type int: the stored format number'
+    - 'indexFile has a field Paths of type map from string to pathEntry: the path entries, keyed by repository-relative path with forward slashes'
+    - 'indexFile has a field Values of type map from string to byte slice: the encoded parsed values, keyed by content key'
+    - indexFile has no other fields
+    - A value in Values is the encoding/json encoding of a Record value or of a Snapshot value, so empty and nil slices stay distinct
+  affected_scope:
+    - record/indexcache.go
+  implements: prov-2026-5f281eb1
+  implements_version: 1
+  associated_specs:
+    - path: record/indexcache_test.go

@@ -2,8 +2,8 @@ id: prov-2026-f379970e
 title: indexCachePath
 type: imprint
 status: implemented
-version: 2
-reason: The cache test stores JSON values
+version: 3
+reason: TestIndexCacheReadOnlyCacheDirectoryDegradesSilently is skipped on Windows, where a directory's read-only mode does not stop files being created in it.
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: The indexCachePath function computes where the cache file of a repository root lives, or reports that caching is off.
@@ -28,7 +28,7 @@ forbidden_scope: []
 implements: prov-2026-5f281eb1
 implements_version: 1
 related: []
-sealed_at_sha: a0469908b48e130b43e6c44a0f97b89f10838197
+sealed_at_sha: f9a6804665e7fb349d7f4006ab423c02907bd730
 associated_specs:
   - path: record/indexcache_test.go
     run_command: go test ./record -count=1 -race -run 'TestIndexCache|TestSharedIndexCache'

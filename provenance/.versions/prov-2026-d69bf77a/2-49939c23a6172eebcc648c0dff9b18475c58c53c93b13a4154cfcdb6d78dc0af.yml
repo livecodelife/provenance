@@ -1,0 +1,37 @@
+id: prov-2026-d69bf77a
+version: 2
+content_hash: sha256:49939c23a6172eebcc648c0dff9b18475c58c53c93b13a4154cfcdb6d78dc0af
+parent_hash: sha256:8b10b8a6dfcf783b3af1eb71705912945f329cc8b10011426f82afc46e521273
+reason: TestFileStoreModesAndRefusal is skipped on Windows, where Go reports synthesized 0666 and 0777 modes for the credential file and its directory; TestFileStoreLoadModeRuleByOS in perm_test.go covers the Windows mode rule.
+author: calebcowen@gmail.com
+created_at: "2026-12-31T22:38:56Z"
+spec_hashes:
+  - sha256:07ff5f22c32d236af5e90f25734cfc5d4056c625c0506146b7d9a514d5ac2108
+content:
+  id: prov-2026-d69bf77a
+  title: auth.DefaultFilePath
+  type: imprint
+  created_at: "2026-10-22"
+  author: calebcowen@gmail.com
+  intent: DefaultFilePath returns where the credential file lives by default, under the home directory.
+  constraints:
+    - DefaultFilePath is an exported package-level function taking no arguments and returning a string and an error.
+    - It finds the home directory with os.UserHomeDir, which takes no arguments and returns a string and an error.
+    - 'If os.UserHomeDir fails it returns an empty string and an error whose message is "cannot find the home directory: " followed by the underlying error message.'
+    - That error wraps the underlying error so that errors.Is and errors.Unwrap can reach it.
+    - On success it returns the path made of the home directory, then a directory named ".provisio", then a file named "credentials", and a nil error.
+    - The function does not create, read or stat any file or directory.
+    - os.UserHomeDir comes from package os.
+    - fmt.Errorf comes from package fmt.
+    - filepath.Join comes from package path/filepath.
+    - This unit does not change the file's imports.
+  affected_scope:
+    - auth/store.go
+  forbidden_scope:
+    - auth/client.go
+    - auth/lock.go
+    - auth/session.go
+  implements: prov-2026-ee401a6a
+  implements_version: 9
+  associated_specs:
+    - path: auth/store_test.go

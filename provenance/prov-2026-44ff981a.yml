@@ -2,8 +2,8 @@ id: prov-2026-44ff981a
 title: cache registry variables
 type: imprint
 status: implemented
-version: 2
-reason: The cache test stores JSON values
+version: 3
+reason: TestIndexCacheReadOnlyCacheDirectoryDegradesSilently is skipped on Windows, where a directory's read-only mode does not stop files being created in it.
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: The indexCaches and indexCachesMu variables hold the process-wide registry of open caches.
@@ -19,7 +19,7 @@ forbidden_scope: []
 implements: prov-2026-5f281eb1
 implements_version: 1
 related: []
-sealed_at_sha: aa7e56bde3187741d75cc1426fd7c646f65cb29e
+sealed_at_sha: f9a6804665e7fb349d7f4006ab423c02907bd730
 associated_specs:
   - path: record/indexcache_test.go
     run_command: go test ./record -count=1 -race -run 'TestIndexCache|TestSharedIndexCache'

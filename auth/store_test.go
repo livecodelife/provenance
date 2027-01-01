@@ -4,10 +4,14 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 )
 
 func TestFileStoreModesAndRefusal(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("Windows reports synthesized 0666/0777 modes; perm_test.go covers its mode rule")
+	}
 	dir := t.TempDir()
 	s := FileStore{Path: filepath.Join(dir, "d", "credentials")}
 	if _, _, err := s.Load(); !errors.Is(err, ErrNoSession) {

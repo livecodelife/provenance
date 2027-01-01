@@ -2,9 +2,9 @@ id: prov-2026-ef1c214e
 title: auth.FileStore.Save
 type: imprint
 status: implemented
-version: 2
-reason: Save renames the temporary file onto the credential file with renameFile (prov-2026-210b01a4), which retries on Windows while another process holds the file, so concurrent token refreshes no longer fail with Access is denied.
-reason_kind: fix
+version: 3
+reason: TestFileStoreModesAndRefusal is skipped on Windows, where Go reports synthesized 0666 and 0777 modes for the credential file and its directory; TestFileStoreLoadModeRuleByOS in perm_test.go covers the Windows mode rule.
+reason_kind: ""
 created_at: "2026-10-22"
 author: calebcowen@gmail.com
 intent: Save writes the credential to the file atomically, leaving a private file and no temporary file behind.
@@ -45,7 +45,7 @@ forbidden_scope:
 implements: prov-2026-ee401a6a
 implements_version: 9
 related: []
-sealed_at_sha: b5bc65705eeca1f13bc55fc90834c660073ed7b7
+sealed_at_sha: f9a6804665e7fb349d7f4006ab423c02907bd730
 associated_specs:
   - path: auth/store_test.go
     run_command: go test ./auth/ -run 'FileStore|KeyringStore' -count=1

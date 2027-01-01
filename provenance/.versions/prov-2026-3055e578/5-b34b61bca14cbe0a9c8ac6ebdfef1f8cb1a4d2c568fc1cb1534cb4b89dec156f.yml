@@ -1,0 +1,48 @@
+id: prov-2026-3055e578
+version: 5
+content_hash: sha256:b34b61bca14cbe0a9c8ac6ebdfef1f8cb1a4d2c568fc1cb1534cb4b89dec156f
+parent_hash: sha256:e7bfeeb7092e128e9844df8e57a37901ea2baf6babf198653dd7e8530e45b12d
+reason: TestFileStoreModesAndRefusal is skipped on Windows, where Go reports synthesized 0666 and 0777 modes for the credential file and its directory; TestFileStoreLoadModeRuleByOS in perm_test.go covers the Windows mode rule.
+author: calebcowen@gmail.com
+created_at: "2026-12-31T23:53:59Z"
+spec_hashes:
+  - sha256:07ff5f22c32d236af5e90f25734cfc5d4056c625c0506146b7d9a514d5ac2108
+content:
+  id: prov-2026-3055e578
+  title: auth.FileStore.Load
+  type: imprint
+  created_at: "2026-10-22"
+  author: calebcowen@gmail.com
+  intent: Load reads the credential from the file, refusing a file that other users can read.
+  constraints:
+    - Load is an exported method with a value receiver of type FileStore, taking no arguments and returning a pointer to Credential, a Source and an error.
+    - It first inspects the file at the receiver Path with os.Stat.
+    - If os.Stat fails with an error for which errors.Is(err, os.ErrNotExist) holds, it returns nil, an empty Source and the ErrNoSession error value itself, not wrapped.
+    - If os.Stat fails with any other error, it returns nil, an empty Source and that error unchanged.
+    - After a successful os.Stat it calls permissionsTooOpen with the file's permission bits (info.Mode().Perm()); if that reports true, it returns nil, an empty Source and a new error.
+    - 'The message of that error is the path, then " is readable by other users (mode ", then the permission bits as a four-digit zero-padded octal number, then "); run: chmod 600 ", then the path.'
+    - Only after the permission check passes does it read the whole file with readFile.
+    - If readFile fails it returns nil, an empty Source and that error unchanged.
+    - It decodes the file contents as JSON into a Credential with json.Unmarshal.
+    - If decoding fails it returns nil, an empty Source and a new error whose message is the path, then " is not a valid credential file; run provenance login again".
+    - That decoding error does not wrap or include the decoder error, so file contents never appear in it.
+    - On success it returns a pointer to the decoded Credential, the SourceFile constant and a nil error.
+    - ErrNoSession, Credential, Source and SourceFile are defined elsewhere in package auth.
+    - os.Stat and os.ErrNotExist come from package os.
+    - readFile takes a path and returns the file contents and an error; it is defined elsewhere in package auth, in hand-written files, by record prov-2026-30fce6ba (os.ReadFile outside Windows, retried on Windows while another process holds the file).
+    - errors.Is comes from package errors.
+    - fmt.Errorf comes from package fmt.
+    - json.Unmarshal comes from package encoding/json.
+    - This unit does not change the file's imports.
+    - permissionsTooOpen takes an fs.FileMode and returns a bool; it is defined by record prov-2026-c05ded3d (outside Windows it reports true for any group or other bit, on Windows it always reports false, because Go synthesizes the Unix bits there).
+    - permissionsTooOpen is defined elsewhere in package auth, in hand-written files; this unit only calls it.
+  affected_scope:
+    - auth/store.go
+  forbidden_scope:
+    - auth/client.go
+    - auth/lock.go
+    - auth/session.go
+  implements: prov-2026-ee401a6a
+  implements_version: 9
+  associated_specs:
+    - path: auth/store_test.go

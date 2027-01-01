@@ -18,6 +18,7 @@ func authEnv(t *testing.T) (*authtest.Fake, string) {
 	f := authtest.New(t)
 	home := t.TempDir()
 	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home) // os.UserHomeDir on Windows
 	t.Setenv(auth.EnvNoKeychain, "1")
 	t.Setenv(auth.EnvToken, "")
 	t.Setenv(auth.EnvServer, f.URL())

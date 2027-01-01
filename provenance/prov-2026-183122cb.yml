@@ -2,8 +2,8 @@ id: prov-2026-183122cb
 title: stagedScopeFiles
 type: imprint
 status: implemented
-version: 1
-reason: ""
+version: 2
+reason: The sparse-checkout check tests write core.hooksPath in their .gitconfig with forward slashes, since git reads a backslash in a config value as an escape and the Windows path made the config invalid.
 created_at: "2026-12-01"
 author: calebcowen@gmail.com
 intent: The stagedScopeFiles function lists the indexed files that the scope and the specs of some records name.
@@ -34,7 +34,7 @@ forbidden_scope: []
 implements: prov-2026-409e803e
 implements_version: 14
 related: []
-sealed_at_sha: b40fad1d1a63c74c7d6d4a9029ff0e0602b697b0
+sealed_at_sha: f9a6804665e7fb349d7f4006ab423c02907bd730
 associated_specs:
   - path: cmd/provenance/check_sparse_test.go
     run_command: go test ./cmd/provenance -count=1 -run TestStagedScopeFiles

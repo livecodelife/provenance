@@ -1,0 +1,39 @@
+id: prov-2026-9975d3b5
+version: 3
+content_hash: sha256:4d6ee2aa1b42412c15f187d6554ea033f8eb8f6f6cadb16e7edb094c0c7fdf20
+parent_hash: sha256:f82fa571c70dfb3233b936f5ecb202f08a92dd484a35b6c20fcfe7305beefc1b
+reason: TestIndexCacheReadOnlyCacheDirectoryDegradesSilently is skipped on Windows, where a directory's read-only mode does not stop files being created in it.
+author: calebcowen@gmail.com
+created_at: "2026-12-31T22:39:26Z"
+spec_hashes:
+  - sha256:1b45724874fc1fa1dc8500f3af85f91151404dd411a4393ed9e7b1cb10fdf5c1
+content:
+  id: prov-2026-9975d3b5
+  title: storeValue method of IndexCache
+  type: imprint
+  created_at: "2026-12-01"
+  author: calebcowen@gmail.com
+  intent: The storeValue method stores a parsed value under its content key when it round-trips.
+  constraints:
+    - The method is declared on the pointer receiver *IndexCache
+    - The method receives the content key as a string and the parsed value as a value of type any
+    - The method returns a boolean that is true when the value was stored
+    - The method adds no imports
+    - The method returns false on a disabled cache
+    - 'The method calls encodeStable (parameter: the value as any; returns a byte slice and a boolean)'
+    - The method returns false and stores nothing when encodeStable returns false
+    - The method stores the bytes in Values under the content key under the mutex
+    - The method adds the content key to the used map
+    - The method sets the dirty field to true
+    - The method returns true after storing
+    - idx is the IndexCache field of type pointer to indexFile, never nil
+    - Values is the field of indexFile of type map from string to byte slice
+    - used is the IndexCache field of type map from string to bool
+    - dirty is the IndexCache field of type bool
+    - mu is the IndexCache field of type sync.Mutex
+  affected_scope:
+    - record/indexcache.go
+  implements: prov-2026-5f281eb1
+  implements_version: 1
+  associated_specs:
+    - path: record/indexcache_test.go
